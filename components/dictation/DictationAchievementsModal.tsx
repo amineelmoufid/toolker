@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { DictationUserStats, AppLanguage } from '../../types';
 import { DICTATION_BADGES } from '../../services/dictationStorage';
 import { renderPhoneticSyllables } from './DictationCard';
+import ShadowMicButton from './ShadowMicButton';
 import { fetchDictationAudio } from './DictationLesson';
 import { playPcmBuffer } from '../../utils/audio';
 
@@ -186,21 +187,26 @@ export const DictationAchievementsModal: React.FC<DictationAchievementsModalProp
                             </div>
                           </div>
 
-                          <button
-                            onClick={() => handlePlayAudio(item.word, item.id || item.word)}
-                            disabled={playingWord === (item.id || item.word)}
-                            title="Hear pronunciation"
-                            className="w-8 h-8 rounded-lg bg-[#22242a] hover:bg-[#2e313d] border border-[#3e424e] flex items-center justify-center shrink-0 text-[#e89271] transition-all"
-                          >
-                            {playingWord === (item.id || item.word) ? (
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#e89271] animate-ping" />
-                            ) : (
-                              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                              </svg>
-                            )}
-                          </button>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              onClick={() => handlePlayAudio(item.word, item.id || item.word)}
+                              disabled={playingWord === (item.id || item.word)}
+                              title="Hear pronunciation (Read)"
+                              className="w-8 h-8 rounded-lg bg-[#22242a] hover:bg-[#2e313d] border border-[#3e424e] flex items-center justify-center text-[#e89271] transition-all"
+                            >
+                              {playingWord === (item.id || item.word) ? (
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#e89271] animate-ping" />
+                              ) : (
+                                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                                </svg>
+                              )}
+                            </button>
+
+                            {/* Shadowing Practice Button */}
+                            <ShadowMicButton variant="card" size="sm" targetText={item.word} />
+                          </div>
                         </div>
 
                         <p className="text-xs text-[#cfcbbe] mt-2 leading-relaxed">

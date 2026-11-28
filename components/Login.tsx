@@ -70,7 +70,7 @@ const Login: React.FC<LoginProps> = ({ onLogin }) => {
               CALLSIGN / OPERATOR NICKNAME
             </label>
             <input
-              type="password"
+              type="text"
               value={name}
               onChange={(e) => {
                 setName(e.target.value);

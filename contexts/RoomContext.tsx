@@ -25,7 +25,13 @@ import {
   registerRoomMember,
   unregisterRoomMember,
   subscribeToRoomMembers,
-  RoomMember
+  RoomMember,
+  RoomRecordingState,
+  syncRoomRecordingState,
+  subscribeToRoomRecordingState,
+  RoomAudioPlayStatus,
+  syncRoomAudioPlayStatus,
+  subscribeToRoomAudioPlayStatus
 } from '../services/firebase';
 
 export function getRoomIdFromUrl(): string | null {
@@ -52,7 +58,7 @@ export function getRoomIdFromUrl(): string | null {
 }
 
 export type RoomAction = {
-  type: 'PLAY' | 'PAUSE' | 'SEEK' | 'PLAYHEAD_PULSE' | 'AUDIO_SYNC' | 'SYNC_SENTENCE' | 'SYNC_VIDEO' | 'CHAT_MESSAGE' | 'SYNC_DICTATION' | 'SYNC_CAPTION' | 'TOGGLE_LINE_BY_LINE' | 'LINE_BOUNDARY_PAUSE' | 'SYNC_PLAYBACK' | 'ROOM_KILLED' | 'USER_JOINED' | 'PARTNER_RECORDING_STATE' | 'AUDIO_PLAY_STATUS';
+  type: 'PLAY' | 'PAUSE' | 'SEEK' | 'PLAYHEAD_PULSE' | 'AUDIO_SYNC' | 'SYNC_SENTENCE' | 'SYNC_VIDEO' | 'CHAT_MESSAGE' | 'SYNC_DICTATION' | 'SYNC_CAPTION' | 'TOGGLE_LINE_BY_LINE' | 'LINE_BOUNDARY_PAUSE' | 'SYNC_PLAYBACK' | 'ROOM_KILLED' | 'USER_JOINED' | 'PARTNER_RECORDING_STATE' | 'AUDIO_PLAY_STATUS' | 'TOGGLE_DICTATION' | 'SET_TEMPO';
   payload?: any;
 };
 
@@ -88,6 +94,10 @@ interface RoomContextProps {
   syncedPlayback: RoomPlaybackState | null;
   roomMembers: RoomMemberInfo[];
   activeUserCount: number;
+  partnerRecording: RoomRecordingState | null;
+  partnerAudioStatus: RoomAudioPlayStatus | null;
+  syncRecordingState: (isRecording: boolean) => void;
+  syncAudioPlayStatus: (isPlaying: boolean, progress: number, duration?: number) => void;
 }
 
 const RoomContext = createContext<RoomContextProps | undefined>(undefined);
@@ -110,6 +120,9 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [syncedDictation, setSyncedDictation] = useState<any | null>(null);
   const [syncedPlayback, setSyncedPlayback] = useState<RoomPlaybackState | null>(null);
   const [membersMap, setMembersMap] = useState<Record<string, { id: string; name: string; isHost?: boolean }>>({});
+  const [partnerRecording, setPartnerRecording] = useState<RoomRecordingState | null>(null);
+  const [partnerAudioStatus, setPartnerAudioStatus] = useState<RoomAudioPlayStatus | null>(null);
+  const lastAudioStatusBroadcastRef = useRef<number>(0);
   
   const peerRef = useRef<Peer | null>(null);
   const connRef = useRef<DataConnection | null>(null);
@@ -179,6 +192,12 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     if (action.type === 'SYNC_VIDEO') {
       setSyncedClip(action.payload);
+    }
+    if (action.type === 'PARTNER_RECORDING_STATE') {
+      setPartnerRecording(action.payload);
+    }
+    if (action.type === 'AUDIO_PLAY_STATUS') {
+      setPartnerAudioStatus(action.payload);
     }
     setLastAction(action as RoomAction);
   };
@@ -320,12 +339,38 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setLastAction({ type: 'SYNC_PLAYBACK', payload: playbackData });
     });
 
+    // 6. Dedicated Real-Time Recording State Rail (Never overwritten by playback or pulses)
+    const unsubscribeRecording = subscribeToRoomRecordingState(roomId, (recState) => {
+      if (!recState) {
+        setPartnerRecording(null);
+        return;
+      }
+      const mySenderId = tabSessionIdRef.current;
+      if (recState.senderId === mySenderId) return; // Do not process our own echo
+      setPartnerRecording(recState);
+      setLastAction({ type: 'PARTNER_RECORDING_STATE', payload: recState });
+    });
+
+    // 7. Dedicated Real-Time Audio Play Status Rail (Smooth circular timeline ring)
+    const unsubscribeAudioStatus = subscribeToRoomAudioPlayStatus(roomId, (audioStat) => {
+      if (!audioStat) {
+        setPartnerAudioStatus(null);
+        return;
+      }
+      const mySenderId = tabSessionIdRef.current;
+      if (audioStat.senderId === mySenderId) return; // Do not process our own echo
+      setPartnerAudioStatus(audioStat);
+      setLastAction({ type: 'AUDIO_PLAY_STATUS', payload: audioStat });
+    });
+
     return () => {
       unsubscribeData();
       unsubscribeUserAudios();
       unsubscribeDictation();
       unsubscribeActions();
       unsubscribePlayback();
+      unsubscribeRecording();
+      unsubscribeAudioStatus();
     };
   }, [roomId, peerId]);
 
@@ -506,6 +551,48 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
+  const syncRecordingState = (isRecording: boolean) => {
+    if (!roomId) return;
+    const senderId = tabSessionIdRef.current;
+    const myUserId = getStoredUserId();
+    const payload: RoomRecordingState = {
+      isRecording,
+      senderId,
+      userId: myUserId,
+      timestamp: Date.now()
+    };
+    syncRoomRecordingState(roomId, payload);
+    if (connRef.current && isPeerConnected) {
+      try {
+        connRef.current.send({ type: 'PARTNER_RECORDING_STATE', payload });
+      } catch (_) {}
+    }
+  };
+
+  const syncAudioPlayStatus = (isPlaying: boolean, progress: number, duration?: number) => {
+    if (!roomId) return;
+    const now = performance.now();
+    // Throttle progress updates to at most once per 100ms, but ALWAYS send start (progress===0) and stop (!isPlaying || progress===1)
+    if (isPlaying && progress > 0 && progress < 1 && (now - lastAudioStatusBroadcastRef.current) < 100) {
+      return;
+    }
+    lastAudioStatusBroadcastRef.current = now;
+    const senderId = tabSessionIdRef.current;
+    const payload: RoomAudioPlayStatus = {
+      isPlaying,
+      progress,
+      senderId,
+      duration,
+      timestamp: Date.now()
+    };
+    syncRoomAudioPlayStatus(roomId, payload);
+    if (connRef.current && isPeerConnected) {
+      try {
+        connRef.current.send({ type: 'AUDIO_PLAY_STATUS', payload });
+      } catch (_) {}
+    }
+  };
+
   const broadcastAction = (action: RoomAction) => {
     const actionId = 'act_' + Date.now() + '_' + Math.random().toString(36).substring(2, 9);
     const senderId = tabSessionIdRef.current;
@@ -663,7 +750,11 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       syncedDictation,
       syncedPlayback,
       roomMembers,
-      activeUserCount
+      activeUserCount,
+      partnerRecording,
+      partnerAudioStatus,
+      syncRecordingState,
+      syncAudioPlayStatus
     }}>
       {children}
     </RoomContext.Provider>

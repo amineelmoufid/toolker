@@ -48,34 +48,45 @@ const GuidedInput: React.FC<GuidedInputProps> = ({ targetText, onSuccess, showHe
   };
 
   const renderVisuals = () => {
-    const characters = targetText.split('');
     const typedChars = inputValue.split('');
+    const words = targetText.split(' ');
+    
+    let charOffset = 0;
+    const wordList = words.map(word => {
+      const startIndex = charOffset;
+      charOffset += word.length + 1; // +1 accounts for the space separator
+      return { word, startIndex };
+    });
 
     return (
-      <div className="flex flex-wrap items-center justify-center gap-x-1 gap-y-3 font-mono text-base sm:text-lg lg:text-xl font-bold uppercase tracking-wider">
-        {characters.map((char, index) => {
-          const isSpace = char === ' ';
-          const isPunctuation = /[.,!?'"]/.test(char);
-          const typedChar = typedChars[index];
-          
-          if (isSpace) {
-            return <span key={index} className="w-2 sm:w-3"></span>;
-          }
-
-          if (isPunctuation) {
-            return <span key={index} className="text-[#7a776e]">{char}</span>;
-          }
-
-          const isCompleted = forceComplete || showHelp || (typedChar && typedChar.toLowerCase() === char.toLowerCase());
-          const displayChar = isCompleted ? char : typedChar ? typedChar : '';
-          const isWrong = typedChar && typedChar.toLowerCase() !== char.toLowerCase() && !showHelp && !forceComplete;
+      <div className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-3 font-mono text-base sm:text-lg lg:text-xl font-bold uppercase tracking-wider">
+        {wordList.map(({ word, startIndex }, wordIndex) => {
+          const characters = word.split('');
 
           return (
-            <div key={index} className="relative flex flex-col items-center">
-              <span className={`h-6 sm:h-8 flex items-end justify-center ${isWrong ? 'text-[#cf573c]' : isCompleted ? 'text-[#3d7a4d]' : 'text-[#1c1d20]'}`}>
-                {displayChar}
-              </span>
-              <div className={`h-1 w-3 sm:w-4 mt-1 ${isCompleted ? 'bg-[#3d7a4d]' : isWrong ? 'bg-[#cf573c]' : 'bg-[#7a776e]'}`}></div>
+            <div key={wordIndex} className="inline-flex items-center gap-x-1 flex-nowrap">
+              {characters.map((char, charIdx) => {
+                const index = startIndex + charIdx;
+                const isPunctuation = /[.,!?'"]/.test(char);
+                const typedChar = typedChars[index];
+
+                if (isPunctuation) {
+                  return <span key={index} className="text-[#7a776e]">{char}</span>;
+                }
+
+                const isCompleted = forceComplete || showHelp || (typedChar && typedChar.toLowerCase() === char.toLowerCase());
+                const displayChar = isCompleted ? char : typedChar ? typedChar : '';
+                const isWrong = typedChar && typedChar.toLowerCase() !== char.toLowerCase() && !showHelp && !forceComplete;
+
+                return (
+                  <div key={index} className="relative flex flex-col items-center">
+                    <span className={`h-6 sm:h-8 flex items-end justify-center ${isWrong ? 'text-[#cf573c]' : isCompleted ? 'text-[#3d7a4d]' : 'text-[#1c1d20]'}`}>
+                      {displayChar}
+                    </span>
+                    <div className={`h-1 w-3 sm:w-4 mt-1 ${isCompleted ? 'bg-[#3d7a4d]' : isWrong ? 'bg-[#cf573c]' : 'bg-[#7a776e]'}`}></div>
+                  </div>
+                );
+              })}
             </div>
           );
         })}

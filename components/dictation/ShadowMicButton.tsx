@@ -2,11 +2,12 @@ import React, { useState, useRef, useEffect } from 'react';
 import { blobToBase64, playStandardAudio, stopAllAudio } from '../../utils/audio';
 import { useRoom } from '../../contexts/RoomContext';
 
-interface ShadowMicButtonProps {
+export interface ShadowMicButtonProps {
   label?: string;
   targetText?: string;
   variant?: 'card' | 'input';
   size?: 'sm' | 'md';
+  disabled?: boolean;
   onRecordingFinished?: (base64: string) => void;
   className?: string;
 }
@@ -16,6 +17,7 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
   targetText,
   variant = 'card',
   size = 'md',
+  disabled = false,
   onRecordingFinished,
   className = ''
 }) => {
@@ -31,12 +33,6 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
   const lastAudioRef = useRef<string | null>(null);
 
   const { isConnected, syncAudio } = useRoom();
-
-  useEffect(() => {
-    return () => {
-      cleanup();
-    };
-  }, []);
 
   const cleanup = () => {
     if (timerRef.current) {
@@ -54,7 +50,26 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
     mediaRecorderRef.current = null;
   };
 
+  // Clean up recording and audio on unmount
+  useEffect(() => {
+    return () => {
+      cleanup();
+      stopAllAudio();
+    };
+  }, []);
+
+  // Reset state cleanly whenever targetText changes
+  useEffect(() => {
+    cleanup();
+    stopAllAudio();
+    setRecordState('idle');
+    setRecordDuration(0);
+    setMicError(null);
+    lastAudioRef.current = null;
+  }, [targetText]);
+
   const startRecording = async () => {
+    if (disabled) return;
     setMicError(null);
     stopAllAudio();
     cleanup();
@@ -108,9 +123,14 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
             // DIRECT AUTO-PLAYBACK: Play back the user's recording immediately so they hear how they said it!
             setRecordState('playing');
             stopAllAudio();
-            playStandardAudio(base64, () => {
+            try {
+              playStandardAudio(base64, () => {
+                setRecordState('idle');
+              });
+            } catch (playErr) {
+              console.warn('Audio playback failed to initiate', playErr);
               setRecordState('idle');
-            });
+            }
 
           } catch (err) {
             console.error('Error processing audio recording', err);
@@ -158,6 +178,7 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
 
   const handleClick = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (disabled) return;
     if (recordState === 'idle') {
       startRecording();
     } else if (recordState === 'recording') {
@@ -171,12 +192,18 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
   // Replay user's last recorded audio if they want
   const handleReplayLast = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (disabled) return;
     if (lastAudioRef.current && recordState === 'idle') {
       setRecordState('playing');
       stopAllAudio();
-      playStandardAudio(lastAudioRef.current, () => {
+      try {
+        playStandardAudio(lastAudioRef.current, () => {
+          setRecordState('idle');
+        });
+      } catch (err) {
+        console.warn('Replay failed', err);
         setRecordState('idle');
-      });
+      }
     }
   };
 
@@ -192,15 +219,18 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
     <div className={`relative inline-flex items-center gap-1.5 ${className}`}>
       <button
         type="button"
+        disabled={disabled}
         onClick={handleClick}
         title={
-          recordState === 'recording' 
-            ? 'Click to stop & hear yourself' 
-            : recordState === 'playing' 
-              ? 'Click to stop playback' 
-              : 'Shadow: Record your voice & hear yourself'
+          disabled
+            ? 'Voice input disabled'
+            : recordState === 'recording' 
+              ? 'Click to stop & hear yourself' 
+              : recordState === 'playing' 
+                ? 'Click to stop playback' 
+                : 'Shadow: Record your voice & hear yourself'
         }
-        className={`flex items-center justify-center font-mono font-bold transition-all select-none active:translate-y-0.5 ${sizeClasses} ${
+        className={`flex items-center justify-center font-mono font-bold transition-all select-none ${disabled ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'active:translate-y-0.5'} ${sizeClasses} ${
           isCard 
             ? recordState === 'recording'
               ? 'bg-[#cf573c] text-white border-2 border-[#cf573c] shadow-[0px_0px_14px_rgba(207,87,60,0.8)] animate-pulse'

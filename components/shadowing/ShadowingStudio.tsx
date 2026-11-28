@@ -377,6 +377,18 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   const suppressOutboundUntilRef = useRef<number>(0);
   const isFirstPlaybackSyncRef = useRef<boolean>(true);
   const [showMembersDropdown, setShowMembersDropdown] = useState(false);
+  const membersDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showMembersDropdown) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (membersDropdownRef.current && !membersDropdownRef.current.contains(e.target as Node)) {
+        setShowMembersDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [showMembersDropdown]);
 
   const { 
     peerId, 
@@ -392,7 +404,11 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     syncedClip,
     syncedPlayback,
     roomMembers,
-    activeUserCount
+    activeUserCount,
+    partnerRecording,
+    partnerAudioStatus,
+    syncRecordingState,
+    syncAudioPlayStatus
   } = useRoom();
 
   const findSentenceIndexByTime = (time: number, subs: SubtitleLine[]): number => {
@@ -552,11 +568,19 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   const [isPlayingLocalAudio, setIsPlayingLocalAudio] = useState(false);
   const [hasUnreadPartnerAudio, setHasUnreadPartnerAudio] = useState(false);
 
-  // Multi-user Recording & Listening UX Enhancements
-  const [isPartnerRecording, setIsPartnerRecording] = useState(false);
-  const [isPartnerListeningToMyAudio, setIsPartnerListeningToMyAudio] = useState(false);
+  // Multi-user Recording & Listening UX Enhancements (Derived reactively from RoomContext)
+  const isPartnerRecording = !!partnerRecording?.isRecording;
+  const isPartnerListeningToMyAudio = !!partnerAudioStatus?.isPlaying;
   const [partnerAudioProgress, setPartnerAudioProgress] = useState(0);
-  const [partnerListeningProgress, setPartnerListeningProgress] = useState(0);
+  const partnerListeningProgress = partnerAudioStatus?.progress || 0;
+
+  // Track if partner has ever interacted in this session to eliminate button disappearing gap
+  const [hasPartnerInteracted, setHasPartnerInteracted] = useState(false);
+  useEffect(() => {
+    if (latestPartnerAudio || isPartnerRecording || isPartnerListeningToMyAudio) {
+      setHasPartnerInteracted(true);
+    }
+  }, [latestPartnerAudio, isPartnerRecording, isPartnerListeningToMyAudio]);
 
   // Universal Video Play Interlock: Video cannot play if ANYONE is recording
   const isVideoPlayLocked = isRecordingShadow || isPartnerRecording;
@@ -575,6 +599,32 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       setToastMessage(null);
     }, duration);
   };
+
+  // Toast notifications for partner recording state transitions
+  const prevPartnerRecordingRef = useRef(false);
+  useEffect(() => {
+    if (isPartnerRecording !== prevPartnerRecordingRef.current) {
+      prevPartnerRecordingRef.current = isPartnerRecording;
+      if (isPartnerRecording) {
+        playerRef.current?.pause();
+        setIsPlaying(false);
+        showToast("🎙️ PARTNER IS RECORDING // VIDEO LOCKED", 3500);
+      } else {
+        showToast("✓ PARTNER FINISHED RECORDING", 2500);
+      }
+    }
+  }, [isPartnerRecording]);
+
+  // Toast notifications for partner listening state transitions
+  const prevPartnerListeningRef = useRef(false);
+  useEffect(() => {
+    if (isPartnerListeningToMyAudio !== prevPartnerListeningRef.current) {
+      prevPartnerListeningRef.current = isPartnerListeningToMyAudio;
+      if (isPartnerListeningToMyAudio) {
+        showToast("🎧 PARTNER IS LISTENING TO YOUR RECORDING", 3000);
+      }
+    }
+  }, [isPartnerListeningToMyAudio]);
 
   // Listen to remote actions (AUDIO_SYNC, SYNC_CAPTION, PLAY, PAUSE, SEEK, PLAYHEAD_PULSE, etc.)
   useEffect(() => {
@@ -598,10 +648,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
         showToast("🎙️ PARTNER RECORDING RECEIVED // PLAYING NOW...", 4500);
 
         if (isConnected) {
-          broadcastAction({
-            type: 'AUDIO_PLAY_STATUS',
-            payload: { isPlaying: true, progress: 0 }
-          });
+          syncAudioPlayStatus(true, 0);
         }
 
         playStandardAudioWithProgress(
@@ -609,41 +656,22 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
           (progress) => {
             setPartnerAudioProgress(progress);
             if (isConnected) {
-              broadcastAction({
-                type: 'AUDIO_PLAY_STATUS',
-                payload: { isPlaying: true, progress }
-              });
+              syncAudioPlayStatus(true, progress);
             }
           },
           () => {
             setIsPlayingPartnerAudio(false);
             setPartnerAudioProgress(0);
             if (isConnected) {
-              broadcastAction({
-                type: 'AUDIO_PLAY_STATUS',
-                payload: { isPlaying: false, progress: 0 }
-              });
+              syncAudioPlayStatus(false, 0);
             }
           }
         );
       }
     } else if (lastAction.type === 'PARTNER_RECORDING_STATE') {
-      const isRec = !!lastAction.payload?.isRecording;
-      setIsPartnerRecording(isRec);
-      if (isRec) {
-        playerRef.current?.pause();
-        setIsPlaying(false);
-        showToast("🎙️ PARTNER IS RECORDING // VIDEO LOCKED", 3500);
-      } else {
-        showToast("✓ PARTNER FINISHED RECORDING", 2500);
-      }
+      // Reactive state handled via partnerRecording in RoomContext
     } else if (lastAction.type === 'AUDIO_PLAY_STATUS') {
-      const isListening = !!lastAction.payload?.isPlaying;
-      setIsPartnerListeningToMyAudio(isListening);
-      setPartnerListeningProgress(lastAction.payload?.progress || 0);
-      if (isListening && !isPartnerListeningToMyAudio) {
-        showToast("🎧 PARTNER IS LISTENING TO YOUR RECORDING", 3000);
-      }
+      // Reactive state handled via partnerAudioStatus in RoomContext
     } else if (lastAction.type === 'USER_JOINED') {
       playerRef.current?.pause();
       setIsPlaying(false);
@@ -827,10 +855,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       setIsPlayingPartnerAudio(false);
       setPartnerAudioProgress(0);
       if (isConnected) {
-        broadcastAction({
-          type: 'AUDIO_PLAY_STATUS',
-          payload: { isPlaying: false, progress: 0 }
-        });
+        syncAudioPlayStatus(false, 0);
       }
     } else {
       if (isPlayingLocalAudio) {
@@ -843,10 +868,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       setIsPlaying(false);
 
       if (isConnected) {
-        broadcastAction({
-          type: 'AUDIO_PLAY_STATUS',
-          payload: { isPlaying: true, progress: 0 }
-        });
+        syncAudioPlayStatus(true, 0);
       }
 
       playStandardAudioWithProgress(
@@ -854,20 +876,14 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
         (progress) => {
           setPartnerAudioProgress(progress);
           if (isConnected) {
-            broadcastAction({
-              type: 'AUDIO_PLAY_STATUS',
-              payload: { isPlaying: true, progress }
-            });
+            syncAudioPlayStatus(true, progress);
           }
         },
         () => {
           setIsPlayingPartnerAudio(false);
           setPartnerAudioProgress(0);
           if (isConnected) {
-            broadcastAction({
-              type: 'AUDIO_PLAY_STATUS',
-              payload: { isPlaying: false, progress: 0 }
-            });
+            syncAudioPlayStatus(false, 0);
           }
         }
       );
@@ -1279,6 +1295,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     playerRef.current?.pause();
     setIsPlaying(false);
     if (isConnected) {
+      syncRecordingState(true);
       broadcastAction({
         type: 'PARTNER_RECORDING_STATE',
         payload: { isRecording: true, userId: peerId }
@@ -1322,6 +1339,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       console.error("Microphone access denied:", err);
       showToast("⚠️ Microphone access denied");
       if (isConnected) {
+        syncRecordingState(false);
         broadcastAction({
           type: 'PARTNER_RECORDING_STATE',
           payload: { isRecording: false, userId: peerId }
@@ -1337,6 +1355,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     }
 
     if (isConnected) {
+      syncRecordingState(false);
       broadcastAction({
         type: 'PARTNER_RECORDING_STATE',
         payload: { isRecording: false, userId: peerId }
@@ -1390,6 +1409,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       recordTimerRef.current = null;
     }
     if (isConnected) {
+      syncRecordingState(false);
       broadcastAction({
         type: 'PARTNER_RECORDING_STATE',
         payload: { isRecording: false, userId: peerId }
@@ -1409,7 +1429,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   };
 
   return (
-    <div className="min-h-screen bg-[#d8d2c4] text-[#1c1d20] flex flex-col items-center justify-start overflow-y-auto font-sans p-2 sm:p-6 pb-36 relative">
+    <div className="min-h-screen bg-[#d8d2c4] text-[#1c1d20] flex flex-col items-center justify-start overflow-y-auto font-sans p-2 sm:p-6 pb-56 sm:pb-64 relative">
       
       {/* Toast Notification Banner */}
       {toastMessage && (
@@ -1421,44 +1441,41 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
 
       <div className="w-full max-w-4xl mx-auto flex flex-col gap-3.5 sm:gap-6">
         {/* 1. TOP BAR: Navigation, Title, and Library Selector */}
-        <header className="bg-[#e4dfd3] p-2 sm:p-3 rounded-lg border-2 border-[#1c1d20] shadow-[3px_3px_0px_#18191c] sm:shadow-[5px_5px_0px_#18191c] relative flex items-center justify-between gap-2 sm:gap-3">
+        <header className="bg-[#e4dfd3] p-2 sm:p-3 rounded-lg border-2 border-[#1c1d20] shadow-[3px_3px_0px_#18191c] sm:shadow-[5px_5px_0px_#18191c] relative flex flex-wrap md:flex-nowrap items-center justify-between gap-2 sm:gap-3">
           <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none">+</div>
           <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none">+</div>
           
-          <div className="flex items-center gap-1.5 shrink-0 ml-1">
+          <div className="order-1 flex items-center gap-1.5 shrink-0 ml-1">
             <SectionNavigator activeMode="shadowing" onSelectMode={onNavigate} />
           </div>
 
-          <div className="flex flex-col items-center text-center flex-1 min-w-0 px-1">
+          <div className="order-3 md:order-2 w-full md:w-auto md:flex-1 min-w-0 px-1 pt-1.5 border-t border-[#1c1d20]/10 md:border-t-0 md:pt-0 flex flex-col items-center text-center">
              <span className="font-mono text-[8.5px] sm:text-[10px] font-bold tracking-widest text-[#5c5950] uppercase mb-0.5 truncate max-w-full">
                 SHADOWING STUDIO // CLIP
              </span>
-             <h1 className="font-sans text-xs sm:text-lg font-bold text-[#1c1d20] truncate max-w-[140px] sm:max-w-md tracking-tight uppercase">
+             <h1 className="font-sans text-xs sm:text-base md:text-lg font-bold text-[#1c1d20] truncate max-w-full tracking-tight uppercase">
                {currentClip?.title || "NO CLIP SELECTED"}
              </h1>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Active Users Indicator Pill with Hover / Click Popover */}
-            <div 
-              className="relative"
-              onMouseEnter={() => setShowMembersDropdown(true)}
-              onMouseLeave={() => setShowMembersDropdown(false)}
-            >
+          <div className="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Active Users Indicator Pill with Toggle Dropdown */}
+            <div ref={membersDropdownRef} className="relative">
               <button
                 type="button"
                 onClick={() => setShowMembersDropdown(prev => !prev)}
+                aria-expanded={showMembersDropdown}
                 className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 bg-[#16171a] hover:bg-[#24252a] text-[#ebe6d8] border-2 border-[#1c1d20] shadow-[2px_2px_0px_#18191c] rounded-md font-mono text-[10px] sm:text-xs font-bold uppercase transition-all select-none cursor-pointer active:translate-y-0.5 active:shadow-[0px_0px_0px_#18191c]"
-                title="Active users in room (hover to see names)"
+                title="Active users in room (click to toggle list)"
               >
                 <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-[#3d7a4d] animate-pulse' : 'bg-[#eab308]'}`} />
                 <span>👥 {activeUserCount}</span>
-                <span className="text-[8px] text-[#a09c91]">▾</span>
+                <span className={`text-[8px] text-[#a09c91] transition-transform duration-100 ${showMembersDropdown ? 'rotate-180' : ''}`}>▾</span>
               </button>
 
-              {/* Hover / Click Dropdown showing active user names */}
+              {/* Click-toggled Dropdown showing active user names */}
               {showMembersDropdown && (
-                <div className="absolute top-full right-0 mt-1.5 w-52 sm:w-60 bg-[#16171a] border-2 border-[#1c1d20] shadow-[4px_4px_0px_#18191c] rounded-md p-2.5 z-50 font-mono flex flex-col gap-1.5 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full left-0 sm:left-auto sm:right-0 mt-1.5 w-52 sm:w-60 bg-[#16171a] border-2 border-[#1c1d20] shadow-[4px_4px_0px_#18191c] rounded-md p-2.5 z-50 font-mono flex flex-col gap-1.5 animate-in fade-in zoom-in-95 duration-100">
                   <div className="flex items-center justify-between border-b border-[#2b2c31] pb-1.5 mb-1">
                     <span className="text-[9px] uppercase tracking-wider text-[#a09c91] font-bold">
                       {isConnected ? `Room Active (${activeUserCount})` : 'Solo Session (1)'}
@@ -1491,7 +1508,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
             <button
               onClick={() => setIsLibraryOpen(true)}
               title="Switch Video or Paste YouTube URL"
-              className="text-[10px] sm:text-xs font-mono font-bold uppercase bg-[#476171] hover:bg-[#374c59] text-[#fbf8f2] border-2 border-[#1c1d20] shadow-[2px_2px_0px_#18191c] px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-md transition-all active:translate-y-0.5 active:shadow-[0px_0px_0px_#18191c]"
+              className="text-[10px] sm:text-xs font-mono font-bold uppercase bg-[#476171] hover:bg-[#374c59] text-[#fbf8f2] border-2 border-[#1c1d20] shadow-[2px_2px_0px_#18191c] px-2.5 sm:px-3.5 py-1.5 rounded-md transition-all active:translate-y-0.5 active:shadow-[0px_0px_0px_#18191c] flex items-center justify-center"
             >
               CLIPS 🎬
             </button>
@@ -1565,6 +1582,8 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
               onToggleDictationMode={handleToggleDictationMode}
               maskMode={maskMode}
               onToggleMaskMode={handleToggleMaskMode}
+              showTranslation={showTranslation}
+              onToggleTranslation={handleToggleTranslation}
               onLineCompleted={handleLineCompleted}
               onReplayLine={handleReplayActiveLine}
               isSyncing={isAutoHealingSubtitles}
@@ -1601,7 +1620,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
         hasLocalAudio={!!latestLocalAudio}
         isPlayingLocalAudio={isPlayingLocalAudio}
         onTogglePlayLocalAudio={handleTogglePlayLocalAudio}
-        hasPartnerAudio={!!latestPartnerAudio}
+        hasPartnerAudio={!!latestPartnerAudio || hasPartnerInteracted}
         hasUnreadPartnerAudio={hasUnreadPartnerAudio}
         isPlayingPartnerAudio={isPlayingPartnerAudio}
         onTogglePlayPartnerAudio={handleTogglePlayPartnerAudio}

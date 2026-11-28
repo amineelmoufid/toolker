@@ -469,4 +469,43 @@ export const subscribeToRoomActions = (roomId: string, callback: (action: RoomBr
   });
 };
 
+export interface RoomRecordingState {
+  isRecording: boolean;
+  senderId: string;
+  userId?: string;
+  timestamp: number;
+}
+
+export const syncRoomRecordingState = async (roomId: string, state: RoomRecordingState) => {
+  if (!roomId || !state) return;
+  await set(ref(db, `rooms/${roomId}/recordingState`), state);
+};
+
+export const subscribeToRoomRecordingState = (roomId: string, callback: (state: RoomRecordingState | null) => void) => {
+  if (!roomId) return () => {};
+  return onValue(ref(db, `rooms/${roomId}/recordingState`), (snapshot) => {
+    callback(snapshot.val());
+  });
+};
+
+export interface RoomAudioPlayStatus {
+  isPlaying: boolean;
+  progress: number;
+  senderId: string;
+  duration?: number;
+  timestamp: number;
+}
+
+export const syncRoomAudioPlayStatus = async (roomId: string, status: RoomAudioPlayStatus) => {
+  if (!roomId || !status) return;
+  await set(ref(db, `rooms/${roomId}/audioPlayStatus`), status);
+};
+
+export const subscribeToRoomAudioPlayStatus = (roomId: string, callback: (status: RoomAudioPlayStatus | null) => void) => {
+  if (!roomId) return () => {};
+  return onValue(ref(db, `rooms/${roomId}/audioPlayStatus`), (snapshot) => {
+    callback(snapshot.val());
+  });
+};
+
 export { onValue };

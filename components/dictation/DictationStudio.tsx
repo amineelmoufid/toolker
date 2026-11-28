@@ -117,8 +117,10 @@ const DictationStudio: React.FC<DictationStudioProps> = ({ onBack, onNavigate })
         
         {/* TOP BAR */}
         <header className="bg-[#e4dfd3] p-2.5 sm:p-3 rounded-2xl border-2 border-[#1c1d20] shadow-[3px_3px_0px_#18191c] sm:shadow-[5px_5px_0px_#18191c] relative flex items-center justify-between gap-2">
-          <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none">+</div>
-          <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none">+</div>
+          <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+          <div className="absolute top-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+          <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+          <div className="absolute bottom-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
           
           <div className="flex items-center gap-1.5 shrink-0 ml-1">
             <SectionNavigator activeMode="dictation" onSelectMode={onNavigate} />
@@ -182,10 +184,10 @@ const DictationStudio: React.FC<DictationStudioProps> = ({ onBack, onNavigate })
 
         {flowState === 'summary' && (
           <div className="bg-[#e4dfd3] p-6 sm:p-8 rounded-2xl border-2 border-[#1c1d20] shadow-[5px_5px_0px_#18191c] relative flex flex-col items-center text-center animate-in fade-in zoom-in duration-300">
-            <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
-            <div className="absolute top-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
-            <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
-            <div className="absolute bottom-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
+            <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+            <div className="absolute top-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+            <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+            <div className="absolute bottom-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
 
             <div className="w-16 h-16 rounded-2xl bg-[#3d7a4d] border-2 border-[#1c1d20] shadow-[3px_3px_0px_#1c1d20] flex items-center justify-center text-3xl mb-3 text-white">
               🎉

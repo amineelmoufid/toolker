@@ -79,7 +79,7 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
   const [isResyncingId, setIsResyncingId] = useState<string | null>(null);
 
-  const [syncStatus, setSyncStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   const [syncMessage, setSyncMessage] = useState<string>('');
 
@@ -638,9 +638,9 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
   return (
 
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm overflow-y-auto">
 
-      <div className="w-full max-w-xl bg-[#e4dfd3] border-2 border-[#1c1d20] rounded-lg p-6 sm:p-7 shadow-[10px_10px_0px_rgba(0,0,0,0.9)] relative flex flex-col max-h-[90vh]">
+      <div className="w-full max-w-xl bg-[#e4dfd3] border-2 border-[#1c1d20] rounded-lg p-5 sm:p-7 shadow-[10px_10px_0px_rgba(0,0,0,0.9)] relative flex flex-col max-h-[90vh] my-auto">
 
 
 
@@ -654,39 +654,45 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
 
 
-        {/* Close Button */}
-
-        <button
-
-          onClick={onClose}
-
-          className="absolute top-4 right-4 text-[#7a776e] hover:text-[#cf573c] hover:bg-[#c5bfb0] p-1.5 rounded-md border border-transparent hover:border-[#7a776e] bg-transparent font-bold font-mono text-sm"
-
-        >
-
-          ✕
-
-        </button>
-
-
-
         {/* Modal Header */}
 
-        <div className="mb-5 pb-3 border-b border-[#c5bfb0]">
+        <div className="mb-4 sm:mb-5 pb-3 border-b border-[#c5bfb0] flex items-start justify-between gap-3">
 
-          <h2 className="text-xl font-mono font-bold uppercase text-[#1c1d20] tracking-wide flex items-center gap-2">
+          <div className="flex-1 min-w-0 pr-1">
 
-            <span>🎬</span>
+            <h2 className="text-lg sm:text-xl font-mono font-bold uppercase text-[#1c1d20] tracking-wide flex items-center gap-2 truncate">
 
-            <span>SHADOWING VIDEO LIBRARY</span>
+              <span>🎬</span>
 
-          </h2>
+              <span>SHADOWING VIDEO LIBRARY</span>
 
-          <p className="text-xs font-mono text-[#636056] mt-0.5">
+            </h2>
 
-            Choose a saved scene or paste any YouTube URL to extract dialogue
+            <p className="text-xs font-mono text-[#636056] mt-0.5">
 
-          </p>
+              Choose a saved scene or paste any YouTube URL to extract dialogue
+
+            </p>
+
+          </div>
+
+
+
+          {/* Close Button */}
+
+          <button
+
+            onClick={onClose}
+
+            aria-label="Close modal"
+
+            className="text-[#7a776e] hover:text-[#cf573c] hover:bg-[#c5bfb0] p-1.5 rounded-md border border-transparent hover:border-[#7a776e] bg-transparent font-bold font-mono text-sm shrink-0 transition-colors cursor-pointer"
+
+          >
+
+            ✕
+
+          </button>
 
         </div>
 

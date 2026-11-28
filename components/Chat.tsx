@@ -95,7 +95,7 @@ const Chat: React.FC<ChatProps> = ({ role, userName }) => {
       return;
     }
 
-    const msgData: Partial<ChatMessage> = {
+    const msgData: any = {
       sender: userName,
       text: newMessage.trim(),
       role: role,
@@ -125,7 +125,7 @@ const Chat: React.FC<ChatProps> = ({ role, userName }) => {
         const audioBlob = new Blob(chunksRef.current, { type: 'audio/webm' });
         const base64 = await blobToBase64(audioBlob);
         
-        const msgData: Partial<ChatMessage> = {
+        const msgData: any = {
           sender: userName,
           audioBase64: base64,
           role: role,

@@ -52,6 +52,7 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
   const [currentIndex, setCurrentIndex] = useState(0);
   const [phase, setPhase] = useState<'word' | 'sentence'>('word');
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   
   const [showWordHelp, setShowWordHelp] = useState(false);
   const [showSentenceHelp, setShowSentenceHelp] = useState(false);
@@ -60,6 +61,8 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
 
   const totalHintsUsedRef = useRef<number>(0);
   const toastTimeoutRef = useRef<number | null>(null);
+  const transitionTimerRef = useRef<number | null>(null);
+  const isTransitioningRef = useRef<boolean>(false);
 
   const currentItem = items[currentIndex] || items[0];
 
@@ -95,11 +98,26 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
   };
 
   useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+        transitionTimerRef.current = null;
+      }
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current);
+        toastTimeoutRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    isTransitioningRef.current = false;
+    setIsTransitioning(false);
     setShowWordHelp(false);
     setShowSentenceHelp(false);
     setPeekSpelling(false);
     setPhase('word');
-    loadAndPlayAudio('word');
+    loadAndPlayAudio('word', currentIndex);
   }, [currentIndex]);
 
   const showAchievementNotification = (badge: DictationAchievementBadge) => {
@@ -112,33 +130,52 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
   };
 
   const handleWordCorrect = () => {
-    if (phase === 'word') {
+    if (phase === 'word' && !isTransitioningRef.current) {
+      isTransitioningRef.current = true;
+      setIsTransitioning(true);
+
       // Record word mastery in achievements storage!
       const { newBadges } = recordWordMastery(currentItem, showWordHelp);
       if (newBadges.length > 0) {
         showAchievementNotification(newBadges[0]);
       }
 
-      setTimeout(() => {
+      if (transitionTimerRef.current) {
+        clearTimeout(transitionTimerRef.current);
+      }
+
+      transitionTimerRef.current = window.setTimeout(() => {
         setPhase('sentence');
-        loadAndPlayAudio('sentence');
+        isTransitioningRef.current = false;
+        setIsTransitioning(false);
+        loadAndPlayAudio('sentence', currentIndex);
       }, 500);
     }
   };
 
   const handleSentenceCorrect = () => {
-    setTimeout(() => {
-      if (currentIndex < items.length - 1) {
-        setCurrentIndex(currentIndex + 1);
-        setPhase('word');
-      } else {
-        // Completed all words in this challenge!
-        const { newBadges } = recordSessionCompletion(totalHintsUsedRef.current);
-        if (newBadges.length > 0) {
-          showAchievementNotification(newBadges[0]);
+    if (phase !== 'sentence' || isTransitioningRef.current) return;
+    isTransitioningRef.current = true;
+    setIsTransitioning(true);
+
+    if (transitionTimerRef.current) {
+      clearTimeout(transitionTimerRef.current);
+    }
+
+    transitionTimerRef.current = window.setTimeout(() => {
+      setCurrentIndex((prev) => {
+        if (prev < items.length - 1) {
+          return prev + 1;
+        } else {
+          // Completed all words in this challenge!
+          const { newBadges } = recordSessionCompletion(totalHintsUsedRef.current);
+          if (newBadges.length > 0) {
+            showAchievementNotification(newBadges[0]);
+          }
+          onFinish();
+          return prev;
         }
-        onFinish();
-      }
+      });
     }, 1200);
   };
 
@@ -148,10 +185,10 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
   return (
     <div className="w-full flex flex-col items-center gap-6 animate-in fade-in zoom-in duration-300 relative">
       
-      {/* Floating Achievement Banner */}
+      {/* Floating Achievement Banner (Positioned cleanly at bottom right to avoid overlapping card header) */}
       {achievementToast && (
-        <div className="fixed top-20 z-50 bg-[#16171a] text-[#ebe6d8] border-2 border-[#3d7a4d] px-5 py-3 rounded-2xl shadow-[6px_6px_0px_#18191c] flex items-center gap-3 animate-bounce">
-          <span className="text-3xl">{achievementToast.icon}</span>
+        <div className="fixed bottom-6 right-4 sm:bottom-8 sm:right-8 z-50 bg-[#16171a] text-[#ebe6d8] border-2 border-[#3d7a4d] px-5 py-3 rounded-2xl shadow-[6px_6px_0px_#18191c] flex items-center gap-3 animate-bounce max-w-sm">
+          <span className="text-3xl shrink-0">{achievementToast.icon}</span>
           <div>
             <div className="text-[10px] font-mono font-bold uppercase text-[#3d7a4d]">
               ACHIEVEMENT UNLOCKED!
@@ -179,10 +216,10 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
 
       {/* INTERACTIVE INPUT WORKSPACE */}
       <div className="w-full max-w-2xl bg-[#e4dfd3] p-5 sm:p-7 rounded-2xl border-2 border-[#1c1d20] shadow-[5px_5px_0px_#18191c] relative flex flex-col items-center gap-5">
-        <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
-        <div className="absolute top-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
-        <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
-        <div className="absolute bottom-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0]">+</div>
+        <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+        <div className="absolute top-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+        <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
+        <div className="absolute bottom-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] select-none leading-none">+</div>
 
         {/* Phase Indicator */}
         <div className="flex items-center justify-between w-full border-b border-[#c5bfb0] pb-2">
@@ -198,9 +235,9 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
         <div className="w-full flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => loadAndPlayAudio('word')}
-            disabled={isPlayingAudio}
+            disabled={isPlayingAudio || isSentencePhase || isTransitioning}
             title="Hear word again (Read)"
-            className={`w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 flex items-center justify-center border-2 border-[#1c1d20] rounded-xl shadow-[2px_2px_0px_#1c1d20] transition-all active:translate-y-0.5 active:shadow-none ${
+            className={`w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 flex items-center justify-center border-2 border-[#1c1d20] rounded-xl shadow-[2px_2px_0px_#1c1d20] transition-all active:translate-y-0.5 active:shadow-none disabled:opacity-40 ${
               isPlayingAudio && isWordPhase ? 'bg-[#c5bfb0]' : 'bg-[#ebe6d8] hover:bg-[#c5bfb0]'
             }`}
           >
@@ -212,14 +249,18 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
           </button>
 
           {/* Shadowing Record Button */}
-          <ShadowMicButton variant="input" targetText={currentItem.word} />
+          <ShadowMicButton 
+            variant="input" 
+            targetText={currentItem.word} 
+            disabled={isSentencePhase || isTransitioning} 
+          />
 
           <div className="flex-1 overflow-x-auto">
             <GuidedInput 
               targetText={currentItem.word} 
               onSuccess={handleWordCorrect} 
               showHelp={showWordHelp}
-              disabled={isSentencePhase}
+              disabled={isSentencePhase || isTransitioning}
               forceComplete={isSentencePhase}
             />
           </div>
@@ -229,7 +270,7 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
               setShowWordHelp(true);
               totalHintsUsedRef.current += 1;
             }}
-            disabled={isSentencePhase}
+            disabled={isSentencePhase || isTransitioning}
             className="w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center border-2 border-[#1c1d20] rounded-xl bg-[#ebe6d8] hover:bg-[#cf573c] hover:text-white shadow-[2px_2px_0px_#1c1d20] transition-all active:translate-y-0.5 active:shadow-none text-[#7a776e] disabled:opacity-40"
             title="Auto-fill hint"
           >
@@ -241,9 +282,9 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
         <div className={`w-full flex items-center gap-2 sm:gap-3 transition-all duration-500 ${isSentencePhase ? 'opacity-100 translate-y-0' : 'opacity-35 pointer-events-none translate-y-1'}`}>
           <button
             onClick={() => loadAndPlayAudio('sentence')}
-            disabled={isPlayingAudio || !isSentencePhase}
-            title="Hear sentence again"
-            className={`w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 flex items-center justify-center border-2 border-[#1c1d20] rounded-xl shadow-[2px_2px_0px_#1c1d20] transition-all active:translate-y-0.5 active:shadow-none ${
+            disabled={isPlayingAudio || !isSentencePhase || isTransitioning}
+            title="Hear sentence again (Read)"
+            className={`w-10 h-10 sm:w-12 sm:h-12 flex-shrink-0 flex items-center justify-center border-2 border-[#1c1d20] rounded-xl shadow-[2px_2px_0px_#1c1d20] transition-all active:translate-y-0.5 active:shadow-none disabled:opacity-40 ${
               isPlayingAudio && isSentencePhase ? 'bg-[#c5bfb0]' : 'bg-[#ebe6d8] hover:bg-[#c5bfb0]'
             }`}
           >
@@ -254,12 +295,19 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
             )}
           </button>
 
+          {/* Shadowing Record Button for Sentence */}
+          <ShadowMicButton 
+            variant="input" 
+            targetText={currentItem.sentence} 
+            disabled={!isSentencePhase || isTransitioning} 
+          />
+
           <div className="flex-1 overflow-x-auto">
             <GuidedInput 
               targetText={currentItem.sentence} 
               onSuccess={handleSentenceCorrect} 
               showHelp={showSentenceHelp}
-              disabled={!isSentencePhase}
+              disabled={!isSentencePhase || isTransitioning}
             />
           </div>
 
@@ -268,7 +316,7 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
               setShowSentenceHelp(true);
               totalHintsUsedRef.current += 1;
             }}
-            disabled={!isSentencePhase}
+            disabled={!isSentencePhase || isTransitioning}
             className="w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0 flex items-center justify-center border-2 border-[#1c1d20] rounded-xl bg-[#ebe6d8] hover:bg-[#cf573c] hover:text-white shadow-[2px_2px_0px_#1c1d20] transition-all active:translate-y-0.5 active:shadow-none text-[#7a776e] disabled:opacity-40"
             title="Auto-fill hint"
           >

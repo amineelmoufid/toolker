@@ -421,57 +421,61 @@ const ControlDock: React.FC<ControlDockProps> = ({
 
           {/* Floating Partner Play Button with Micro-Dot & Circled Timeline */}
           {(hasPartnerAudio || isPartnerRecording || isPartnerListeningToMyAudio) && (
-            <div className="absolute -top-3.5 -right-3.5 sm:-top-3 sm:-right-4 z-30">
+            <div 
+              className="absolute -top-3.5 -right-3.5 sm:-top-3 sm:-right-4 z-30"
+              title={
+                isPartnerRecording 
+                  ? "Partner is currently speaking..." 
+                  : isPartnerListeningToMyAudio 
+                    ? "Partner is listening to your recording!" 
+                    : isPlayingPartnerAudio 
+                      ? "Stop Partner Audio" 
+                      : "Play Partner's Shadow Recording"
+              }
+            >
               <button
                 onClick={() => { triggerHaptic(12); onTogglePlayPartnerAudio?.(); }}
                 disabled={isPartnerRecording && !hasPartnerAudio}
-                title={
-                  isPartnerRecording 
-                    ? "Partner is currently speaking..." 
-                    : isPartnerListeningToMyAudio 
-                      ? "Partner is listening to your recording!" 
-                      : isPlayingPartnerAudio 
-                        ? "Stop Partner Audio" 
-                        : "Play Partner's Shadow Recording"
-                }
                 className={`relative w-9 h-9 sm:w-8 sm:h-8 rounded-full border-2 border-[#1c1d20] shadow-[2px_2px_0px_#18191c] flex items-center justify-center transition-all active:scale-95 active:shadow-none ${
+                  isPartnerRecording && !hasPartnerAudio ? 'cursor-wait' : ''
+                } ${
                   isPartnerListeningToMyAudio
-                    ? 'bg-[#eab308] text-[#1c1d20] shadow-[0_0_12px_rgba(234,179,8,0.9)] scale-105'
+                    ? 'bg-[#1c1d20] text-[#f59e0b] shadow-[0_0_12px_rgba(245,158,11,0.6)] scale-105'
                     : isPlayingPartnerAudio
-                      ? 'bg-[#3b82f6] text-white shadow-[0_0_12px_rgba(59,130,246,0.9)] scale-110'
+                      ? 'bg-[#1e3a5f] text-[#38bdf8] shadow-[0_0_12px_rgba(56,189,248,0.6)] scale-110'
                       : isPartnerRecording
                         ? 'bg-[#2b5536] text-white'
                         : 'bg-[#3d7a4d] hover:bg-[#346942] text-white animate-bounce-short'
                 }`}
               >
-                {/* SVG Circled Timeline Progress Ring (r=18, Circumference = 2 * PI * 18 = 113.1) */}
+                {/* SVG Circled Timeline Progress Ring (r=19, Circumference = 2 * PI * 19 = 119.4) */}
                 {(isPlayingPartnerAudio || isPartnerListeningToMyAudio) && (
                   <svg 
-                    className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90 pointer-events-none"
+                    className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90 origin-center pointer-events-none"
                     viewBox="0 0 44 44"
                   >
                     {/* Background Track Ring */}
                     <circle
                       cx="22"
                       cy="22"
-                      r="18"
+                      r="19"
                       fill="none"
                       stroke="#1c1d20"
-                      strokeWidth="3"
-                      className="opacity-30"
+                      strokeWidth="2.8"
+                      className="opacity-40"
                     />
                     {/* Animated Progress Timeline Ring */}
                     <circle
                       cx="22"
                       cy="22"
-                      r="18"
+                      r="19"
                       fill="none"
-                      stroke={isPartnerListeningToMyAudio ? "#eab308" : "#38bdf8"}
-                      strokeWidth="3.2"
-                      strokeDasharray="113.1"
-                      strokeDashoffset={113.1 * (1 - Math.min(1, Math.max(0, partnerAudioProgress || 0)))}
+                      stroke={isPartnerListeningToMyAudio ? "#f59e0b" : "#38bdf8"}
+                      strokeWidth="3"
+                      strokeDasharray="119.4"
+                      strokeDashoffset={119.4 * (1 - Math.min(1, Math.max(0, partnerAudioProgress || 0)))}
                       strokeLinecap="round"
-                      className="transition-[stroke-dashoffset] duration-75"
+                      className="transition-[stroke-dashoffset,stroke] duration-100 ease-linear"
                     />
                   </svg>
                 )}
@@ -501,7 +505,7 @@ const ControlDock: React.FC<ControlDockProps> = ({
                 {/* Floating Micro-Dot (Notice partner is in recording!) */}
                 {isPartnerRecording && (
                   <span 
-                    className="absolute -top-1.5 -right-1.5 flex h-3.5 w-3.5 items-center justify-center pointer-events-none z-40"
+                    className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center pointer-events-none z-40"
                     title="Partner is recording"
                   >
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ef4444] opacity-80" />
