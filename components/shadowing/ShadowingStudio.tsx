@@ -572,7 +572,45 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   const isPartnerRecording = !!partnerRecording?.isRecording;
   const isPartnerListeningToMyAudio = !!partnerAudioStatus?.isPlaying;
   const [partnerAudioProgress, setPartnerAudioProgress] = useState(0);
-  const partnerListeningProgress = partnerAudioStatus?.progress || 0;
+
+  // Local 60fps animation loop for synchronized remote audio playback tracking
+  const remoteAnimFrameRef = useRef<number | null>(null);
+  const [syncedRemoteProgress, setSyncedRemoteProgress] = useState(0);
+
+  useEffect(() => {
+    if (remoteAnimFrameRef.current) {
+      cancelAnimationFrame(remoteAnimFrameRef.current);
+      remoteAnimFrameRef.current = null;
+    }
+
+    if (partnerAudioStatus?.isPlaying) {
+      const startTime = partnerAudioStatus.startTime || partnerAudioStatus.timestamp || Date.now();
+      const dur = (partnerAudioStatus.duration && partnerAudioStatus.duration > 0) ? partnerAudioStatus.duration : 3.0;
+
+      const trackRemote = () => {
+        const elapsed = (Date.now() - startTime) / 1000;
+        const prog = Math.min(1, Math.max(0, elapsed / dur));
+        setSyncedRemoteProgress(prog);
+
+        if (prog < 1) {
+          remoteAnimFrameRef.current = requestAnimationFrame(trackRemote);
+        } else {
+          remoteAnimFrameRef.current = null;
+        }
+      };
+
+      remoteAnimFrameRef.current = requestAnimationFrame(trackRemote);
+    } else {
+      setSyncedRemoteProgress(0);
+    }
+
+    return () => {
+      if (remoteAnimFrameRef.current) {
+        cancelAnimationFrame(remoteAnimFrameRef.current);
+        remoteAnimFrameRef.current = null;
+      }
+    };
+  }, [partnerAudioStatus?.isPlaying, partnerAudioStatus?.startTime, partnerAudioStatus?.duration]);
 
   // Track if partner has ever interacted in this session to eliminate button disappearing gap
   const [hasPartnerInteracted, setHasPartnerInteracted] = useState(false);
@@ -647,16 +685,16 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
         setIsPlaying(false);
         showToast("🎙️ PARTNER RECORDING RECEIVED // PLAYING NOW...", 4500);
 
-        if (isConnected) {
-          syncAudioPlayStatus(true, 0);
-        }
+        const startTime = Date.now();
+        let detectedDuration = 3.0;
 
         playStandardAudioWithProgress(
           remoteAudio,
-          (progress) => {
+          (progress, cur, dur) => {
             setPartnerAudioProgress(progress);
+            if (dur > 0) detectedDuration = dur;
             if (isConnected) {
-              syncAudioPlayStatus(true, progress);
+              syncAudioPlayStatus(true, progress, detectedDuration, startTime);
             }
           },
           () => {
@@ -667,6 +705,10 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
             }
           }
         );
+
+        if (isConnected) {
+          syncAudioPlayStatus(true, 0, detectedDuration, startTime);
+        }
       }
     } else if (lastAction.type === 'PARTNER_RECORDING_STATE') {
       // Reactive state handled via partnerRecording in RoomContext
@@ -848,7 +890,8 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   };
 
   const handleTogglePlayPartnerAudio = () => {
-    if (!latestPartnerAudio) return;
+    const audioToPlay = latestPartnerAudio || latestLocalAudio;
+    if (!audioToPlay) return;
     setHasUnreadPartnerAudio(false); // Disappears immediately when played!
     if (isPlayingPartnerAudio) {
       stopAllAudio();
@@ -867,16 +910,16 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       playerRef.current?.pause();
       setIsPlaying(false);
 
-      if (isConnected) {
-        syncAudioPlayStatus(true, 0);
-      }
+      const startTime = Date.now();
+      let detectedDuration = 3.0;
 
       playStandardAudioWithProgress(
-        latestPartnerAudio,
-        (progress) => {
+        audioToPlay,
+        (progress, cur, dur) => {
           setPartnerAudioProgress(progress);
+          if (dur > 0) detectedDuration = dur;
           if (isConnected) {
-            syncAudioPlayStatus(true, progress);
+            syncAudioPlayStatus(true, progress, detectedDuration, startTime);
           }
         },
         () => {
@@ -887,6 +930,10 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
           }
         }
       );
+
+      if (isConnected) {
+        syncAudioPlayStatus(true, 0, detectedDuration, startTime);
+      }
     }
   };
 
@@ -1620,14 +1667,14 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
         hasLocalAudio={!!latestLocalAudio}
         isPlayingLocalAudio={isPlayingLocalAudio}
         onTogglePlayLocalAudio={handleTogglePlayLocalAudio}
-        hasPartnerAudio={!!latestPartnerAudio || hasPartnerInteracted}
+        hasPartnerAudio={!!latestPartnerAudio || !!latestLocalAudio || hasPartnerInteracted}
         hasUnreadPartnerAudio={hasUnreadPartnerAudio}
         isPlayingPartnerAudio={isPlayingPartnerAudio}
         onTogglePlayPartnerAudio={handleTogglePlayPartnerAudio}
         isVideoPlayLocked={isVideoPlayLocked}
         isPartnerRecording={isPartnerRecording}
         isPartnerListeningToMyAudio={isPartnerListeningToMyAudio}
-        partnerAudioProgress={isPlayingPartnerAudio ? partnerAudioProgress : partnerListeningProgress}
+        partnerAudioProgress={isPlayingPartnerAudio ? partnerAudioProgress : syncedRemoteProgress}
       />
 
       {/* 5. MODALS */}

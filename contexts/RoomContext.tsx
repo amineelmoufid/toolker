@@ -97,7 +97,7 @@ interface RoomContextProps {
   partnerRecording: RoomRecordingState | null;
   partnerAudioStatus: RoomAudioPlayStatus | null;
   syncRecordingState: (isRecording: boolean) => void;
-  syncAudioPlayStatus: (isPlaying: boolean, progress: number, duration?: number) => void;
+  syncAudioPlayStatus: (isPlaying: boolean, progress: number, duration?: number, startTime?: number) => void;
 }
 
 const RoomContext = createContext<RoomContextProps | undefined>(undefined);
@@ -569,7 +569,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const syncAudioPlayStatus = (isPlaying: boolean, progress: number, duration?: number) => {
+  const syncAudioPlayStatus = (isPlaying: boolean, progress: number, duration?: number, startTime?: number) => {
     if (!roomId) return;
     const now = performance.now();
     // Throttle progress updates to at most once per 100ms, but ALWAYS send start (progress===0) and stop (!isPlaying || progress===1)
@@ -582,6 +582,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       isPlaying,
       progress,
       senderId,
+      startTime: startTime || Date.now(),
       duration,
       timestamp: Date.now()
     };

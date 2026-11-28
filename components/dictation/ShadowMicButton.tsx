@@ -230,13 +230,13 @@ export const ShadowMicButton: React.FC<ShadowMicButtonProps> = ({
                 ? 'Click to stop playback' 
                 : 'Shadow: Record your voice & hear yourself'
         }
-        className={`flex items-center justify-center font-mono font-bold transition-all select-none ${disabled ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'active:translate-y-0.5'} ${sizeClasses} ${
+        className={`flex items-center justify-center font-mono font-bold transition-all select-none ${disabled ? 'opacity-40 cursor-not-allowed pointer-events-none' : 'active:translate-y-0.5 active:shadow-none'} ${sizeClasses} ${
           isCard 
             ? recordState === 'recording'
-              ? 'bg-[#cf573c] text-white border-2 border-[#cf573c] shadow-[0px_0px_14px_rgba(207,87,60,0.8)] animate-pulse'
+              ? 'bg-[#cf573c] text-white border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20] animate-pulse'
               : recordState === 'playing'
-                ? 'bg-[#3d7a4d] text-white border-2 border-[#3d7a4d] shadow-[0px_0px_14px_rgba(61,122,77,0.8)]'
-                : 'bg-[#22242a] text-[#cfcbbe] hover:text-[#e89271] hover:bg-[#2c2f38] border border-[#393b45] hover:border-[#e89271]/60'
+                ? 'bg-[#3d7a4d] text-white border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20]'
+                : 'bg-[#e4dfd3] text-[#1c1d20] hover:bg-[#c5bfb0] border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20]'
             : recordState === 'recording'
               ? 'bg-[#cf573c] text-white border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20] animate-pulse'
               : recordState === 'playing'

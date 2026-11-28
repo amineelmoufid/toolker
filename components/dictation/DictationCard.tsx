@@ -29,7 +29,7 @@ export const renderPhoneticSyllables = (pronunciation?: string) => {
           return (
             <span 
               key={idx} 
-              className="font-extrabold text-[#f29e7e] bg-[#f29e7e]/15 px-1 py-0.5 rounded border border-[#f29e7e]/40 shadow-sm"
+              className="font-extrabold text-[#cf573c] bg-[#cf573c]/15 px-1.5 py-0.5 rounded border border-[#cf573c] shadow-[1px_1px_0px_#cf573c]"
               title="Stressed syllable"
             >
               {part}
@@ -37,7 +37,7 @@ export const renderPhoneticSyllables = (pronunciation?: string) => {
           );
         }
         return (
-          <span key={idx} className="text-[#ebe6d8]/90 font-medium">
+          <span key={idx} className="text-[#1c1d20] font-bold">
             {part}
           </span>
         );
@@ -64,26 +64,29 @@ export const DictationCard: React.FC<DictationCardProps> = ({
   const displayIcon = item.icon || '🎯';
 
   return (
-    <div className="w-full max-w-2xl bg-[#16171a] text-[#ebe6d8] rounded-2xl p-5 sm:p-7 border-2 border-[#2b2d33] shadow-[0px_10px_30px_rgba(0,0,0,0.5),0px_2px_0px_#cf573c] relative overflow-hidden transition-all duration-300">
+    <div className="w-full max-w-2xl bg-[#ebe6d8] text-[#1c1d20] rounded-2xl p-5 sm:p-7 border-2 border-[#1c1d20] shadow-[5px_5px_0px_#18191c] relative transition-all duration-300">
       
-      {/* Subtle background glow */}
-      <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#cf573c]/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Chassis Corner Screws */}
+      <div className="absolute top-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] leading-none select-none">+</div>
+      <div className="absolute top-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] leading-none select-none">+</div>
+      <div className="absolute bottom-2 left-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] leading-none select-none">+</div>
+      <div className="absolute bottom-2 right-2 w-2 h-2 rounded-full border border-[#7a776e] bg-[#c5bfb0] flex items-center justify-center text-[7px] text-[#4d4a43] leading-none select-none">+</div>
 
       {/* TOP BAR */}
-      <div className="flex items-center justify-between gap-3 mb-5 sm:mb-7">
+      <div className="flex items-center justify-between gap-3 mb-5 sm:mb-6">
         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-          <div className="border border-[#e89271] text-[#e89271] px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase bg-[#e89271]/5 shadow-[0px_0px_8px_rgba(232,146,113,0.15)] flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e89271] animate-pulse" />
+          <div className="border-2 border-[#cf573c] text-[#cf573c] bg-[#cf573c]/10 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase shadow-[1px_1px_0px_#cf573c] flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#cf573c] animate-pulse" />
             {totalCount}-WORD CHALLENGE
           </div>
-          <span className="font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-[#9a9ba3] uppercase">
+          <span className="font-mono text-[10px] sm:text-xs font-bold tracking-wider text-[#5c5950] uppercase">
             CAN YOU GET {totalCount}/{totalCount}?
           </span>
         </div>
 
         {/* Counter Top-Right */}
-        <div className="font-mono text-xs sm:text-sm font-bold tracking-wider text-[#a4a5af] bg-[#22242a] px-2.5 py-1 rounded-md border border-[#2e313a] shrink-0">
-          <span className="text-[#e89271]">{formattedStepNumber}</span> / {formattedTotalNumber}
+        <div className="font-mono text-xs sm:text-sm font-bold tracking-wider text-[#1c1d20] bg-[#e4dfd3] px-2.5 py-1 rounded-md border-2 border-[#1c1d20] shadow-[1px_1px_0px_#1c1d20] shrink-0">
+          <span className="text-[#cf573c]">{formattedStepNumber}</span> / {formattedTotalNumber}
         </div>
       </div>
 
@@ -92,10 +95,10 @@ export const DictationCard: React.FC<DictationCardProps> = ({
         <div className="flex-1 min-w-0 pr-2">
           
           {/* Main Word */}
-          <div className="flex items-center gap-3 mb-2 flex-wrap">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#f29e7e] font-sans drop-shadow-sm truncate">
+          <div className="flex items-center gap-2.5 sm:gap-3 mb-2 flex-wrap">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#1c1d20] font-sans drop-shadow-sm truncate">
               {showWordHint ? item.word : (
-                <span className="tracking-widest">
+                <span className="tracking-widest font-mono text-2xl sm:text-4xl text-[#1c1d20]">
                   {item.word.split('').map((_, i) => (i === 0 ? item.word[0] : '•')).join('')}
                 </span>
               )}
@@ -107,10 +110,10 @@ export const DictationCard: React.FC<DictationCardProps> = ({
                 onClick={onPlayAudio}
                 disabled={isPlayingAudio}
                 title="Play pronunciation (Listen)"
-                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#393b45] flex items-center justify-center transition-all ${
+                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20] flex items-center justify-center transition-all active:translate-y-0.5 active:shadow-none ${
                   isPlayingAudio 
-                    ? 'bg-[#e89271] text-[#16171a] scale-105 shadow-[0px_0px_12px_rgba(232,146,113,0.5)]' 
-                    : 'bg-[#22242a] text-[#ebe6d8] hover:bg-[#2c2f38] hover:border-[#e89271]/60'
+                    ? 'bg-[#cf573c] text-white shadow-none' 
+                    : 'bg-[#e4dfd3] text-[#1c1d20] hover:bg-[#c5bfb0]'
                 }`}
               >
                 {isPlayingAudio ? (
@@ -128,15 +131,15 @@ export const DictationCard: React.FC<DictationCardProps> = ({
               </button>
             )}
 
-            {/* Shadowing button: Records user and immediately plays back so they hear how they said it */}
-            <ShadowMicButton variant="card" targetText={item.word} />
+            {/* Shadowing button */}
+            <ShadowMicButton variant="input" targetText={item.word} />
 
             {/* Hint reveal toggle */}
             {onToggleWordHint && (
               <button
                 onClick={onToggleWordHint}
                 title={showWordHint ? "Hide word spelling" : "Peek word spelling"}
-                className="text-[10px] sm:text-xs font-mono uppercase px-2 py-1 rounded bg-[#22242a] text-[#8e909a] hover:text-[#ebe6d8] hover:bg-[#2a2d36] border border-[#30333d] transition-all"
+                className="text-[10px] sm:text-xs font-mono uppercase font-bold px-2.5 py-1.5 rounded-lg bg-[#e4dfd3] text-[#1c1d20] hover:bg-[#c5bfb0] border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20] transition-all active:translate-y-0.5 active:shadow-none"
               >
                 {showWordHint ? "Hide 👁️" : "Peek 👁️"}
               </button>
@@ -144,24 +147,24 @@ export const DictationCard: React.FC<DictationCardProps> = ({
           </div>
 
           {/* Definition / Meaning */}
-          <p className="text-sm sm:text-base font-normal text-[#cfcbbe] tracking-normal leading-relaxed">
+          <p className="text-sm sm:text-base font-medium text-[#4d4a43] tracking-normal leading-relaxed">
             {displayDefinition}
           </p>
         </div>
 
         {/* Right Icon Badge (Dartboard / Target) */}
-        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#22242a] border border-[#31343f] shadow-inner flex items-center justify-center shrink-0 text-xl sm:text-2xl select-none">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#e4dfd3] border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20] flex items-center justify-center shrink-0 text-xl sm:text-2xl select-none">
           {displayIcon}
         </div>
       </div>
 
       {/* HORIZONTAL DIVIDER LINE */}
-      <div className="w-full h-[1px] bg-gradient-to-r from-[#cf573c]/50 via-[#cf573c]/80 to-transparent my-3 sm:my-4" />
+      <div className="w-full h-[2px] bg-[#1c1d20]/20 my-3 sm:my-4" />
 
       {/* PRONUNCIATION LINE & COUNTER */}
       <div className="flex items-center justify-between gap-3 mb-4 sm:mb-5">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-[10px] uppercase font-bold text-[#7d7f8a] tracking-wider shrink-0">
+          <span className="font-mono text-[10px] uppercase font-bold text-[#5c5950] tracking-wider shrink-0">
             SAY IT:
           </span>
           <div className="flex items-center gap-2">
@@ -169,7 +172,7 @@ export const DictationCard: React.FC<DictationCardProps> = ({
           </div>
         </div>
 
-        <div className="font-mono text-[11px] sm:text-xs font-bold text-[#8d8f99] uppercase tracking-widest shrink-0">
+        <div className="font-mono text-[11px] sm:text-xs font-bold text-[#5c5950] uppercase tracking-widest shrink-0">
           {currentStep} OF {totalCount}
         </div>
       </div>
@@ -182,12 +185,12 @@ export const DictationCard: React.FC<DictationCardProps> = ({
           return (
             <div
               key={idx}
-              className={`h-1.5 rounded-full flex-1 transition-all duration-300 ${
+              className={`h-2 rounded-full flex-1 transition-all duration-300 ${
                 isCurrent 
-                  ? 'bg-[#f29e7e] shadow-[0px_0px_8px_#f29e7e]' 
+                  ? 'bg-[#cf573c] border border-[#1c1d20] shadow-[1px_1px_0px_#18191c]' 
                   : isDone 
-                    ? 'bg-[#c87a5f]' 
-                    : 'bg-[#292b33]'
+                    ? 'bg-[#3d7a4d] border border-[#1c1d20]' 
+                    : 'bg-[#c5bfb0] border border-[#7a776e]'
               }`}
             />
           );

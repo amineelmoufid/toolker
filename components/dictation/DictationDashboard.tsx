@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { DictationItem, AppLanguage } from '../../types';
-import { getCuratedDictationItems } from '../../data/dictation';
+import { getCuratedDictationItems, preloadMassiveCefrDictionaries } from '../../data/dictation';
 import { generateDictationLesson } from '../../services/geminiService';
 import { fetchDictationAudio } from './DictationLesson';
 import { getDictationStats } from '../../services/dictationStorage';
@@ -34,6 +34,11 @@ const DictationDashboard: React.FC<DictationDashboardProps> = ({ onStartLesson, 
 
   const stats = getDictationStats();
 
+  // Preload massive 19,000+ word CEFR dictionary in background
+  useEffect(() => {
+    preloadMassiveCefrDictionaries();
+  }, []);
+
   // Preview curated items based on current selection
   const curatedPreview = React.useMemo(() => {
     return getCuratedDictationItems({
@@ -48,10 +53,13 @@ const DictationDashboard: React.FC<DictationDashboardProps> = ({ onStartLesson, 
   useEffect(() => {
     if (curatedPreview.length > 0) {
       try {
-        fetchDictationAudio(curatedPreview[0].word, `0-word`).catch(() => {});
+        const first = curatedPreview[0];
+        const lang = first.language || selectedLanguage;
+        const key = `${lang}-${first.word.trim().toLowerCase()}-word`;
+        fetchDictationAudio(first.word, key).catch(() => {});
       } catch (_) {}
     }
-  }, [curatedPreview]);
+  }, [curatedPreview, selectedLanguage]);
 
   const handleStart = async () => {
     if (!selectedTopic) {
@@ -187,15 +195,15 @@ const DictationDashboard: React.FC<DictationDashboardProps> = ({ onStartLesson, 
       </div>
 
       {/* Challenge Preview Box */}
-      <div className="mb-6 bg-[#16171a] text-[#ebe6d8] p-4 rounded-xl border-2 border-[#2b2d33] shadow-[3px_3px_0px_#1c1d20]">
+      <div className="mb-6 bg-[#ebe6d8] text-[#1c1d20] p-4 rounded-xl border-2 border-[#1c1d20] shadow-[3px_3px_0px_#18191c]">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#3d7a4d] animate-pulse" />
-            <span className="font-mono text-xs font-bold uppercase text-[#e89271]">
+            <span className="font-mono text-xs font-bold uppercase text-[#cf573c]">
               10-Word Challenge Ready (Pre-Loaded)
             </span>
           </div>
-          <span className="font-mono text-[11px] text-[#8d8f99]">
+          <span className="font-mono text-[11px] font-bold text-[#5c5950]">
             {curatedPreview.length} words queued
           </span>
         </div>
@@ -204,16 +212,16 @@ const DictationDashboard: React.FC<DictationDashboardProps> = ({ onStartLesson, 
           {curatedPreview.slice(0, 6).map((item, idx) => (
             <span 
               key={idx}
-              className="bg-[#22242a] text-[#ebe6d8] border border-[#31343f] px-2.5 py-1 rounded text-[11px] font-mono flex items-center gap-1.5"
+              className="bg-[#e4dfd3] text-[#1c1d20] border-2 border-[#1c1d20] px-2.5 py-1 rounded-lg text-[11px] font-mono shadow-[1px_1px_0px_#1c1d20] flex items-center gap-1.5"
             >
-              <span className="text-[#e89271] font-bold">{item.word}</span>
+              <span className="text-[#1c1d20] font-bold">{item.word}</span>
               {item.pronunciation && (
-                <span className="text-[#8d8f99] text-[10px]">({item.pronunciation})</span>
+                <span className="text-[#5c5950] text-[10px]">({item.pronunciation})</span>
               )}
             </span>
           ))}
           {curatedPreview.length > 6 && (
-            <span className="text-[11px] font-mono text-[#8d8f99] self-center pl-1">
+            <span className="text-[11px] font-mono text-[#5c5950] font-bold self-center pl-1">
               +{curatedPreview.length - 6} more
             </span>
           )}

@@ -492,6 +492,7 @@ export interface RoomAudioPlayStatus {
   isPlaying: boolean;
   progress: number;
   senderId: string;
+  startTime?: number;
   duration?: number;
   timestamp: number;
 }

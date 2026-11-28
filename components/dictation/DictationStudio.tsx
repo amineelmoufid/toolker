@@ -223,10 +223,10 @@ const DictationStudio: React.FC<DictationStudioProps> = ({ onBack, onNavigate })
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {lessonItems.map((item, i) => (
-                  <div key={i} className="bg-[#16171a] text-[#ebe6d8] p-3.5 rounded-xl border-2 border-[#2b2d33] shadow-[2px_2px_0px_#1c1d20] flex flex-col justify-between">
+                  <div key={i} className="bg-[#fbf8f2] text-[#1c1d20] p-3.5 rounded-xl border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20] flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-1 mb-1">
-                        <span className="font-sans font-bold text-base text-[#f29e7e]">{item.word}</span>
+                        <span className="font-sans font-bold text-base text-[#1c1d20]">{item.word}</span>
                         <span className="text-xs">{item.icon || '🎯'}</span>
                       </div>
                       {item.pronunciation && (
@@ -235,7 +235,7 @@ const DictationStudio: React.FC<DictationStudioProps> = ({ onBack, onNavigate })
                         </div>
                       )}
                     </div>
-                    <span className="font-mono text-[11px] text-[#cfcbbe] mt-2 border-t border-[#292b33] pt-1.5">
+                    <span className="font-mono text-[11px] text-[#5c5950] mt-2 border-t border-[#1c1d20]/20 pt-1.5 font-bold">
                       {item.translation}
                     </span>
                   </div>

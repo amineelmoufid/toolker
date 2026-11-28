@@ -169,16 +169,16 @@ export const DictationAchievementsModal: React.FC<DictationAchievementsModalProp
                   {filteredWords.map((item) => (
                     <div 
                       key={item.id || item.word}
-                      className="bg-[#16171a] text-[#ebe6d8] rounded-xl p-4 border-2 border-[#2b2d33] shadow-[3px_3px_0px_#1c1d20] flex flex-col justify-between transition-all hover:border-[#cf573c]"
+                      className="bg-[#fbf8f2] text-[#1c1d20] rounded-xl p-4 border-2 border-[#1c1d20] shadow-[3px_3px_0px_#18191c] flex flex-col justify-between transition-all hover:translate-y-[-1px]"
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2 mb-1.5">
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="text-xl font-bold text-[#f29e7e] font-sans">
+                              <h3 className="text-xl font-bold text-[#1c1d20] font-sans">
                                 {item.word}
                               </h3>
-                              <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase bg-[#2e313a] text-[#cfcbbe] border border-[#3e424e]">
+                              <span className="px-2 py-0.5 rounded-full text-[9px] font-mono font-bold uppercase bg-[#e4dfd3] text-[#1c1d20] border border-[#1c1d20]">
                                 {item.level} // {item.language}
                               </span>
                             </div>
@@ -192,10 +192,10 @@ export const DictationAchievementsModal: React.FC<DictationAchievementsModalProp
                               onClick={() => handlePlayAudio(item.word, item.id || item.word)}
                               disabled={playingWord === (item.id || item.word)}
                               title="Hear pronunciation (Read)"
-                              className="w-8 h-8 rounded-lg bg-[#22242a] hover:bg-[#2e313d] border border-[#3e424e] flex items-center justify-center text-[#e89271] transition-all"
+                              className="w-8 h-8 rounded-lg bg-[#e4dfd3] hover:bg-[#c5bfb0] border-2 border-[#1c1d20] shadow-[1px_1px_0px_#1c1d20] flex items-center justify-center text-[#1c1d20] transition-all active:translate-y-0.5 active:shadow-none"
                             >
                               {playingWord === (item.id || item.word) ? (
-                                <span className="w-2.5 h-2.5 rounded-full bg-[#e89271] animate-ping" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#cf573c] animate-ping" />
                               ) : (
                                 <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                   <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
@@ -205,17 +205,17 @@ export const DictationAchievementsModal: React.FC<DictationAchievementsModalProp
                             </button>
 
                             {/* Shadowing Practice Button */}
-                            <ShadowMicButton variant="card" size="sm" targetText={item.word} />
+                            <ShadowMicButton variant="input" size="sm" targetText={item.word} />
                           </div>
                         </div>
 
-                        <p className="text-xs text-[#cfcbbe] mt-2 leading-relaxed">
+                        <p className="text-xs text-[#4d4a43] mt-2 leading-relaxed">
                           {item.definition}
                         </p>
                       </div>
 
-                      <div className="mt-3 pt-2.5 border-t border-[#292b33] flex items-center justify-between text-[10px] font-mono text-[#8d8f99]">
-                        <span className="truncate max-w-[200px] text-[#e89271]/80">
+                      <div className="mt-3 pt-2.5 border-t border-[#1c1d20]/20 flex items-center justify-between text-[10px] font-mono text-[#5c5950]">
+                        <span className="truncate max-w-[200px] text-[#cf573c] font-bold">
                           {item.translation}
                         </span>
                         <span>
@@ -243,13 +243,13 @@ export const DictationAchievementsModal: React.FC<DictationAchievementsModalProp
                     key={badge.id}
                     className={`p-4 rounded-xl border-2 transition-all flex items-start gap-3.5 ${
                       isUnlocked 
-                        ? 'bg-[#16171a] text-[#ebe6d8] border-[#3d7a4d] shadow-[4px_4px_0px_#3d7a4d]' 
-                        : 'bg-[#d8d2c4] text-[#7a776e] border-[#7a776e] opacity-70'
+                        ? 'bg-[#fbf8f2] text-[#1c1d20] border-[#3d7a4d] shadow-[4px_4px_0px_#3d7a4d]' 
+                        : 'bg-[#d8d2c4] text-[#7a776e] border-[#7a776e] opacity-75'
                     }`}
                   >
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 border ${
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl shrink-0 border-2 ${
                       isUnlocked 
-                        ? 'bg-[#22242a] border-[#3d7a4d] shadow-[0px_0px_10px_rgba(61,122,77,0.3)]' 
+                        ? 'bg-[#e4dfd3] border-[#3d7a4d] shadow-[1px_1px_0px_#3d7a4d]' 
                         : 'bg-[#c5bfb0] border-[#7a776e]'
                     }`}>
                       {badge.icon}
@@ -257,11 +257,11 @@ export const DictationAchievementsModal: React.FC<DictationAchievementsModalProp
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <h4 className={`font-mono text-sm font-bold uppercase truncate ${isUnlocked ? 'text-[#e89271]' : 'text-[#4d4a43]'}`}>
+                        <h4 className={`font-mono text-sm font-bold uppercase truncate ${isUnlocked ? 'text-[#1c1d20]' : 'text-[#4d4a43]'}`}>
                           {badge.title}
                         </h4>
                         {isUnlocked ? (
-                          <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-[#3d7a4d] text-white shrink-0">
+                          <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase bg-[#3d7a4d] text-white shrink-0 shadow-[1px_1px_0px_#18191c]">
                             UNLOCKED ✓
                           </span>
                         ) : (
@@ -271,7 +271,7 @@ export const DictationAchievementsModal: React.FC<DictationAchievementsModalProp
                         )}
                       </div>
 
-                      <p className="text-xs leading-normal mb-1.5 opacity-90">
+                      <p className="text-xs leading-normal mb-1.5 text-[#4d4a43]">
                         {badge.description}
                       </p>
 

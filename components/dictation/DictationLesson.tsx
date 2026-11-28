@@ -67,9 +67,11 @@ const DictationLesson: React.FC<DictationLessonProps> = ({ items, onFinish, onBa
   const currentItem = items[currentIndex] || items[0];
 
   const fetchAudio = (idx: number, targetPhase: 'word' | 'sentence'): Promise<Uint8Array> => {
-    const key = `${idx}-${targetPhase}`;
-    const targetText = targetPhase === 'word' ? items[idx]?.word : items[idx]?.sentence;
+    const item = items[idx];
+    const targetText = targetPhase === 'word' ? item?.word : item?.sentence;
     if (!targetText) return Promise.reject(new Error("No target text"));
+    const lang = item?.language || 'en';
+    const key = `${lang}-${targetText.trim().toLowerCase()}-${targetPhase}`;
     return fetchDictationAudio(targetText, key);
   };
 

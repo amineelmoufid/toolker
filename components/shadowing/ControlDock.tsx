@@ -426,11 +426,9 @@ const ControlDock: React.FC<ControlDockProps> = ({
               title={
                 isPartnerRecording 
                   ? "Partner is currently speaking..." 
-                  : isPartnerListeningToMyAudio 
-                    ? "Partner is listening to your recording!" 
-                    : isPlayingPartnerAudio 
-                      ? "Stop Partner Audio" 
-                      : "Play Partner's Shadow Recording"
+                  : (isPlayingPartnerAudio || isPartnerListeningToMyAudio)
+                    ? "Stop Audio Playback" 
+                    : "Play Shadow Recording"
               }
             >
               <button
@@ -439,13 +437,11 @@ const ControlDock: React.FC<ControlDockProps> = ({
                 className={`relative w-9 h-9 sm:w-8 sm:h-8 rounded-full border-2 border-[#1c1d20] shadow-[2px_2px_0px_#18191c] flex items-center justify-center transition-all active:scale-95 active:shadow-none ${
                   isPartnerRecording && !hasPartnerAudio ? 'cursor-wait' : ''
                 } ${
-                  isPartnerListeningToMyAudio
-                    ? 'bg-[#1c1d20] text-[#f59e0b] shadow-[0_0_12px_rgba(245,158,11,0.6)] scale-105'
-                    : isPlayingPartnerAudio
-                      ? 'bg-[#1e3a5f] text-[#38bdf8] shadow-[0_0_12px_rgba(56,189,248,0.6)] scale-110'
-                      : isPartnerRecording
-                        ? 'bg-[#2b5536] text-white'
-                        : 'bg-[#3d7a4d] hover:bg-[#346942] text-white animate-bounce-short'
+                  isPartnerRecording
+                    ? 'bg-[#2b5536] text-white'
+                    : (isPlayingPartnerAudio || isPartnerListeningToMyAudio)
+                      ? 'bg-[#346942] text-white shadow-[0_0_12px_rgba(52,105,66,0.9)] scale-105'
+                      : 'bg-[#3d7a4d] hover:bg-[#346942] text-white animate-bounce-short'
                 }`}
               >
                 {/* SVG Circled Timeline Progress Ring (r=19, Circumference = 2 * PI * 19 = 119.4) */}
@@ -470,23 +466,18 @@ const ControlDock: React.FC<ControlDockProps> = ({
                       cy="22"
                       r="19"
                       fill="none"
-                      stroke={isPartnerListeningToMyAudio ? "#f59e0b" : "#38bdf8"}
-                      strokeWidth="3"
+                      stroke="#38bdf8"
+                      strokeWidth="3.2"
                       strokeDasharray="119.4"
                       strokeDashoffset={119.4 * (1 - Math.min(1, Math.max(0, partnerAudioProgress || 0)))}
                       strokeLinecap="round"
-                      className="transition-[stroke-dashoffset,stroke] duration-100 ease-linear"
+                      className="transition-[stroke-dashoffset] duration-75 ease-linear"
                     />
                   </svg>
                 )}
 
                 {/* Inner Icon */}
-                {isPartnerListeningToMyAudio ? (
-                  // Headphones / listening icon
-                  <svg className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current animate-pulse" viewBox="0 0 24 24">
-                    <path d="M12 3a9 9 0 0 0-9 9v7c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-1a7 7 0 1 1 14 0v1h-2a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/>
-                  </svg>
-                ) : isPlayingPartnerAudio ? (
+                {(isPlayingPartnerAudio || isPartnerListeningToMyAudio) ? (
                   <svg className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
                     <rect x="6" y="6" width="12" height="12" rx="1.5" />
                   </svg>
