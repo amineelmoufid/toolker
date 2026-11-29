@@ -243,7 +243,12 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
             }
           };
           window.addEventListener('message', listener);
-          window.postMessage({ type: 'TOOLKER_REQ_SUBTITLES', videoId: ytId, requestId: reqId }, '*');
+          window.postMessage({ 
+            type: 'TOOLKER_REQ_SUBTITLES', 
+            videoId: ytId, 
+            requestId: reqId,
+            title: currentClip.title || ''
+          }, '*');
         });
         if (extResult && extResult.ok && extResult.xml) {
           const parsed = parseTranscriptXml(extResult.xml);
@@ -577,8 +582,6 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   const [localPlaybackDuration, setLocalPlaybackDuration] = useState<number>(3.0);
   const latestAudioDurationRef = useRef<number>(3.0);
   const recordStartTimeRef = useRef<number>(0);
-  const lastReceivedAudioFingerprintRef = useRef<string>('');
-  const lastReceivedAudioTimeRef = useRef<number>(0);
 
   // Track if partner has ever interacted in this session to eliminate button disappearing gap
   const [hasPartnerInteracted, setHasPartnerInteracted] = useState(false);
@@ -645,17 +648,10 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
         : undefined;
 
       if (remoteAudio) {
-        // Audio Deduplication Guard: Ignore duplicates from secondary rails (WebRTC, latestAudio, userAudios)
-        const fingerprint = remoteAudio.slice(0, 32) + '_' + remoteAudio.slice(-32);
-        const now = Date.now();
-        if (
-          lastReceivedAudioFingerprintRef.current === fingerprint &&
-          (now - lastReceivedAudioTimeRef.current) < 15000
-        ) {
-          return; // Ignore duplicate audio arriving within 15 seconds
+        // If this exact audio is already playing right now, do not interrupt and restart it
+        if (isPlayingPartnerAudio && latestPartnerAudio === remoteAudio) {
+          return;
         }
-        lastReceivedAudioFingerprintRef.current = fingerprint;
-        lastReceivedAudioTimeRef.current = now;
 
         setLatestPartnerAudio(remoteAudio);
         if (incomingDuration) {
@@ -1421,6 +1417,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
                 type: 'AUDIO_SYNC', 
                 payload: { audioBase64: base64, duration: exactDuration } 
               });
+              syncAudio(base64, exactDuration);
               showToast("✓ SHADOW SENT TO PARTNER");
             } else {
               showToast("✓ SHADOW RECORDED (STANDALONE)");

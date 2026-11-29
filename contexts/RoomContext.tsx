@@ -128,16 +128,6 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const connRef = useRef<DataConnection | null>(null);
   const lastAudioTimestampRef = useRef<number>(0);
   const lastShadowTimestampRef = useRef<number>(0);
-  const processedAudioFingerprintsRef = useRef<Map<string, number>>(new Map());
-
-  const getAudioFingerprint = (audioPayload: any): string => {
-    if (!audioPayload) return '';
-    if (typeof audioPayload === 'string') {
-      return audioPayload.slice(0, 32) + '_' + audioPayload.slice(-32);
-    }
-    const b64 = audioPayload.audioBase64 || audioPayload.audio || '';
-    return (b64.slice(0, 32) + '_' + b64.slice(-32));
-  };
 
   // Presence & Member Registration in Firebase Realtime Database
   useEffect(() => {
@@ -210,14 +200,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setPartnerAudioStatus(action.payload);
     }
     if (action.type === 'AUDIO_SYNC') {
-      const fingerprint = getAudioFingerprint(action.payload);
-      const now = Date.now();
-      const lastSeen = processedAudioFingerprintsRef.current.get(fingerprint);
-      if (lastSeen && (now - lastSeen) < 15000) {
-        return; // Ignore duplicate audio arriving via secondary rail
-      }
-      processedAudioFingerprintsRef.current.set(fingerprint, now);
-      lastAudioTimestampRef.current = Math.max(lastAudioTimestampRef.current, action.timestamp || now);
+      lastAudioTimestampRef.current = Math.max(lastAudioTimestampRef.current, action.timestamp || Date.now());
     }
     setLastAction(action as RoomAction);
   };
@@ -308,22 +291,13 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const isSelf = senderId === mySenderId || senderId === myUserId || (peerId && senderId === peerId);
         
         if (!isSelf && timestamp > lastAudioTimestampRef.current) {
-          const actualB64 = typeof audioBase64 === 'string' ? audioBase64 : (audioBase64?.audioBase64 || '');
+          lastAudioTimestampRef.current = timestamp;
+          const actualB64 = typeof audioBase64 === 'string' ? audioBase64 : (audioBase64?.audioBase64 || audioBase64);
           const actualDur = duration || (typeof audioBase64 === 'object' ? audioBase64?.duration : undefined);
-          const fingerprint = getAudioFingerprint(actualB64);
-          const now = Date.now();
-          const lastSeen = processedAudioFingerprintsRef.current.get(fingerprint);
-
-          if (!lastSeen || (now - lastSeen) >= 15000) {
-            processedAudioFingerprintsRef.current.set(fingerprint, now);
-            lastAudioTimestampRef.current = timestamp;
-            setLastAction({ 
-              type: 'AUDIO_SYNC', 
-              payload: { audioBase64: actualB64, duration: actualDur } 
-            });
-          } else {
-            lastAudioTimestampRef.current = Math.max(lastAudioTimestampRef.current, timestamp);
-          }
+          setLastAction({ 
+            type: 'AUDIO_SYNC', 
+            payload: { audioBase64: actualB64, duration: actualDur } 
+          });
         }
       }
     });
@@ -346,24 +320,15 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
 
       if (newestPartnerAudio && newestPartnerAudio.timestamp > lastAudioTimestampRef.current) {
+        lastAudioTimestampRef.current = newestPartnerAudio.timestamp;
         const actualB64 = typeof newestPartnerAudio.audioBase64 === 'string' 
           ? newestPartnerAudio.audioBase64 
-          : (newestPartnerAudio.audioBase64?.audioBase64 || '');
+          : (newestPartnerAudio.audioBase64?.audioBase64 || newestPartnerAudio.audioBase64);
         const actualDur = newestPartnerAudio.duration || (typeof newestPartnerAudio.audioBase64 === 'object' ? newestPartnerAudio.audioBase64?.duration : undefined);
-        const fingerprint = getAudioFingerprint(actualB64);
-        const now = Date.now();
-        const lastSeen = processedAudioFingerprintsRef.current.get(fingerprint);
-
-        if (!lastSeen || (now - lastSeen) >= 15000) {
-          processedAudioFingerprintsRef.current.set(fingerprint, now);
-          lastAudioTimestampRef.current = newestPartnerAudio.timestamp;
-          setLastAction({ 
-            type: 'AUDIO_SYNC', 
-            payload: { audioBase64: actualB64, duration: actualDur } 
-          });
-        } else {
-          lastAudioTimestampRef.current = Math.max(lastAudioTimestampRef.current, newestPartnerAudio.timestamp);
-        }
+        setLastAction({ 
+          type: 'AUDIO_SYNC', 
+          payload: { audioBase64: actualB64, duration: actualDur } 
+        });
       }
     });
 
