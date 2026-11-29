@@ -4,8 +4,8 @@
 function announceReady() {
   window.postMessage({
     type: 'TOOLKER_EXTENSION_READY',
-    version: '1.0.4',
-    capabilities: ['direct_youtube_extraction', 'residential_ip', 'smart_title_detection']
+    version: '1.0.5',
+    capabilities: ['direct_youtube_extraction', 'residential_ip', 'smart_title_detection', 'android_spoofing']
   }, '*');
 }
 

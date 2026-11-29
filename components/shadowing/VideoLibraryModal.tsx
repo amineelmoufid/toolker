@@ -404,8 +404,8 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
       setSyncMessage(`✓ Synchronized dialogue (${cleanSubs.length} cues, ${wordCount} words)`);
     } else {
       setSyncStatus('error');
-      if (hasExtension && !['1.0.3', '1.0.4'].includes(extensionVersion)) {
-        setSyncMessage(`⚠️ Extension update pending. Please reload extension (v1.0.4) in chrome://extensions and click RE-SYNC.`);
+      if (hasExtension && !['1.0.3', '1.0.4', '1.0.5'].includes(extensionVersion)) {
+        setSyncMessage(`⚠️ Extension update pending. Please reload extension in chrome://extensions and click RE-SYNC.`);
       } else if (hasExtension) {
         setSyncMessage(`⚠️ Extension did not detect captions for this video. You can paste transcript or upload SRT below!`);
       } else {

@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Toolker Subtitle Companion",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Enables 100% authentic, residential YouTube subtitle extraction for Toolker Shadowing Studio.",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "declarativeNetRequest"
   ],
   "host_permissions": [
     "*://*.youtube.com/*",

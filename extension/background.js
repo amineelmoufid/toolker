@@ -1,8 +1,38 @@
 // Toolker Subtitle Companion - Background Service Worker
 // Extracts authentic YouTube subtitle XML directly using the user's residential browser session (0 CORS, 0 Datacenter blocks)
 
-const EXTENSION_VERSION = '1.0.4';
+const EXTENSION_VERSION = '1.0.5';
 const OFFICIAL_KEY = ['AIza', 'SyAO', '_FJ2SlqU', '8Q4STEHL', 'GCilw_Y9', '_11qcW8'].join('');
+
+// Ensure Android User-Agent header spoofing for InnerTube requests
+function setupNetRules() {
+  if (chrome.declarativeNetRequest && chrome.declarativeNetRequest.updateDynamicRules) {
+    chrome.declarativeNetRequest.updateDynamicRules({
+      removeRuleIds: [1],
+      addRules: [
+        {
+          id: 1,
+          priority: 1,
+          action: {
+            type: 'modifyHeaders',
+            requestHeaders: [
+              {
+                header: 'User-Agent',
+                operation: 'set',
+                value: 'com.google.android.youtube/20.10.38 (Linux; U; Android 14)'
+              }
+            ]
+          },
+          condition: {
+            urlFilter: 'youtubei/v1/player',
+            resourceTypes: ['xmlhttprequest']
+          }
+        }
+      ]
+    }).catch(() => {});
+  }
+}
+setupNetRules();
 
 function decodeEntities(text) {
   return text
