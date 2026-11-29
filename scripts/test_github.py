@@ -1,74 +1,79 @@
 import urllib.request
+import re
 import json
-import os
 
 vid = "gFw5L18PLqA"
-url = "https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8"
 
-# Test 1: Android WITHOUT cookies
+# Test 1: Watch page HTML
+try:
+    req = urllib.request.Request(f"https://www.youtube.com/watch?v={vid}", headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept-Language": "en-US,en;q=0.9,fr;q=0.8"
+    })
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        html = resp.read().decode('utf-8', errors='ignore')
+        print(f"WATCH PAGE: len={len(html)}, has_captionTracks={'captionTracks' in html}")
+        m = re.search(r'"captionTracks":(\[.*?\])', html)
+        if m:
+            print("WATCH PAGE captionTracks:", m.group(1)[:200])
+except Exception as e:
+    print("WATCH PAGE error:", e)
+
+# Test 2: Embed page HTML
+try:
+    req = urllib.request.Request(f"https://www.youtube.com/embed/{vid}", headers={
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    })
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        html = resp.read().decode('utf-8', errors='ignore')
+        print(f"EMBED PAGE: len={len(html)}, has_captionTracks={'captionTracks' in html}")
+        m = re.search(r'"captionTracks":(\[.*?\])', html)
+        if m:
+            print("EMBED PAGE captionTracks:", m.group(1)[:200])
+except Exception as e:
+    print("EMBED PAGE error:", e)
+
+# Test 3: ANDROID with clientScreen=EMBED
+url = "https://www.youtube.com/youtubei/v1/player?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8"
 payload = {
     "context": {
         "client": {
             "clientName": "ANDROID",
             "clientVersion": "20.10.38",
-            "androidSdkVersion": 34
+            "androidSdkVersion": 34,
+            "clientScreen": "EMBED"
+        },
+        "thirdParty": {
+            "embedUrl": f"https://www.google.com"
         }
     },
     "videoId": vid
 }
-req1 = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers={
-    "Content-Type": "application/json",
-    "User-Agent": "com.google.android.youtube/20.10.38 (Linux; U; Android 14)"
-})
 try:
-    with urllib.request.urlopen(req1, timeout=8) as r:
-        d = json.loads(r.read().decode('utf-8'))
-        print("TEST 1 - ANDROID NO COOKIES:")
-        print("  Status:", d.get("playabilityStatus", {}).get("status"))
-        print("  Reason:", d.get("playabilityStatus", {}).get("reason"))
+    req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers={
+        "Content-Type": "application/json",
+        "User-Agent": "com.google.android.youtube/20.10.38 (Linux; U; Android 14)"
+    })
+    with urllib.request.urlopen(req, timeout=8) as resp:
+        d = json.loads(resp.read().decode('utf-8'))
+        status = d.get("playabilityStatus", {}).get("status")
         tracks = d.get("captions", {}).get("playerCaptionsTracklistRenderer", {}).get("captionTracks", [])
-        print("  Tracks:", len(tracks))
-        for t in tracks:
-            print("    Track:", t.get("languageCode"), t.get("name", {}).get("runs", [{}])[0].get("text"))
+        print(f"ANDROID EMBED: status={status}, tracks={len(tracks)}")
 except Exception as e:
-    print("TEST 1 ERROR:", e)
+    print("ANDROID EMBED error:", e)
 
-# Test 2: IOS WITHOUT cookies
-payload_ios = {
-    "context": {
-        "client": {
-            "clientName": "IOS",
-            "clientVersion": "19.29.1",
-            "deviceMake": "Apple",
-            "deviceModel": "iPhone14,3"
-        }
-    },
-    "videoId": vid
-}
-req2 = urllib.request.Request(url, data=json.dumps(payload_ios).encode('utf-8'), headers={
-    "Content-Type": "application/json",
-    "User-Agent": "com.google.ios.youtube/19.29.1 (iPhone14,3; U; CPU iOS 17_5_1 like Mac OS X)"
-})
-try:
-    with urllib.request.urlopen(req2, timeout=8) as r:
-        d = json.loads(r.read().decode('utf-8'))
-        print("TEST 2 - IOS NO COOKIES:")
-        print("  Status:", d.get("playabilityStatus", {}).get("status"))
-        tracks = d.get("captions", {}).get("playerCaptionsTracklistRenderer", {}).get("captionTracks", [])
-        print("  Tracks:", len(tracks))
-except Exception as e:
-    print("TEST 2 ERROR:", e)
-
-# Test 3: Public Invidious / Piped API
-invidious_mirrors = [
-    f"https://api.invidious.io/instances.json?sort_by=health",
-    f"https://inv.nadeko.net/api/v1/captions/{vid}",
-    f"https://invidious.nerdvpn.de/api/v1/captions/{vid}",
-    f"https://yt.artemislena.eu/api/v1/captions/{vid}"
+# Test 4: Free SOCKS5 / HTTP Proxies or public mirrors
+# Let's see if public proxies can connect
+proxies = [
+    "http://185.199.229.156:7492",
+    "http://103.152.112.162:80",
+    "http://154.236.177.101:1976"
 ]
-for m in invidious_mirrors:
+for p in proxies:
     try:
-        r = urllib.request.urlopen(urllib.request.Request(m, headers={"User-Agent": "Mozilla/5.0"}), timeout=5)
-        print("TEST 3 - Invidious URL OK:", m)
+        handler = urllib.request.ProxyHandler({'http': p, 'https': p})
+        opener = urllib.request.build_opener(handler)
+        resp = opener.open(f"https://www.youtube.com/watch?v={vid}", timeout=4)
+        print(f"PROXY {p} SUCCESS: code={resp.status}")
     except Exception as e:
-        print("TEST 3 - Invidious URL fail:", m, e)
+        print(f"PROXY {p} failed: {e}")
