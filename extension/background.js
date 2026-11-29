@@ -29,7 +29,7 @@ const CLIENT_CONFIGS = {
 const TITLE_LANGUAGE_RULES = [
   {
     lang: 'fr',
-    pattern: /[éèêëàâôûùçîïœæ]|\b(french|français|francais|pourquoi|comment|dans|avec|paris|methode|méthode|nature|chapitre)\b/i
+    pattern: /[éèêëàâôûùçîïœæ]|\b(french|français|francais|pourquoi|dans|avec|methode|méthode|chapitre)\b/i
   },
   {
     lang: 'es',
@@ -319,7 +319,7 @@ function selectCaptionTrack(renderer, requestedLang, resolvedTitle) {
     if (match) return match;
   }
 
-  // 2. Default audio track language (handles auto-dubbed multi-audio videos like 5ncSARB3H3k)
+  // 2. Default audio track language (handles auto-dubbed multi-audio like 5ncSARB3H3k & multi-caption TEDx like 8S0FDjFBj8o)
   const audioTracks = renderer?.audioTracks;
   if (Array.isArray(audioTracks) && audioTracks.length > 0) {
     const defaultAudioIdx = typeof renderer.defaultAudioTrackIndex === 'number' ? renderer.defaultAudioTrackIndex : 0;
@@ -329,9 +329,15 @@ function selectCaptionTrack(renderer, requestedLang, resolvedTitle) {
       const audioLangMatch = pickTrackByLangPrefix(authenticTracks, captionTracks, audioLangPrefix);
       if (audioLangMatch) return audioLangMatch;
     }
-    const firstIdx = defaultAudio?.captionTrackIndices?.[0];
-    if (typeof firstIdx === 'number' && captionTracks[firstIdx]) {
-      return captionTracks[firstIdx];
+    const defCapIdx = defaultAudio?.defaultCaptionTrackIndex;
+    if (typeof defCapIdx === 'number' && captionTracks[defCapIdx]) {
+      return captionTracks[defCapIdx];
+    }
+    if (Array.isArray(defaultAudio?.captionTrackIndices) && defaultAudio.captionTrackIndices.length === 1) {
+      const onlyIdx = defaultAudio.captionTrackIndices[0];
+      if (typeof onlyIdx === 'number' && captionTracks[onlyIdx]) {
+        return captionTracks[onlyIdx];
+      }
     }
   }
 
