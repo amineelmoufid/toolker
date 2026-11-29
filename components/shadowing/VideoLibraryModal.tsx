@@ -217,7 +217,12 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
           }
         };
         window.addEventListener('message', listener);
-        window.postMessage({ type: 'TOOLKER_REQ_SUBTITLES', videoId: ytId, requestId: reqId }, '*');
+        window.postMessage({ 
+          type: 'TOOLKER_REQ_SUBTITLES', 
+          videoId: ytId, 
+          requestId: reqId, 
+          title: _titleHint || customTitle 
+        }, '*');
       });
       if (extResult && extResult.ok && extResult.xml) {
         const parsed = parseTranscriptXml(extResult.xml);
@@ -399,8 +404,8 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
       setSyncMessage(`✓ Synchronized dialogue (${cleanSubs.length} cues, ${wordCount} words)`);
     } else {
       setSyncStatus('error');
-      if (hasExtension && extensionVersion !== '1.0.3') {
-        setSyncMessage(`⚠️ Extension update pending. Please reload extension (v1.0.3) in chrome://extensions and click RE-SYNC.`);
+      if (hasExtension && !['1.0.3', '1.0.4'].includes(extensionVersion)) {
+        setSyncMessage(`⚠️ Extension update pending. Please reload extension (v1.0.4) in chrome://extensions and click RE-SYNC.`);
       } else if (hasExtension) {
         setSyncMessage(`⚠️ Extension did not detect captions for this video. You can paste transcript or upload SRT below!`);
       } else {

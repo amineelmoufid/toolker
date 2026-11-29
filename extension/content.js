@@ -4,8 +4,8 @@
 function announceReady() {
   window.postMessage({
     type: 'TOOLKER_EXTENSION_READY',
-    version: '1.0.3',
-    capabilities: ['direct_youtube_extraction', 'residential_ip']
+    version: '1.0.4',
+    capabilities: ['direct_youtube_extraction', 'residential_ip', 'smart_title_detection']
   }, '*');
 }
 
@@ -17,11 +17,11 @@ window.addEventListener('message', (event) => {
 
   const data = event.data;
   if (data && data.type === 'TOOLKER_REQ_SUBTITLES') {
-    const { videoId, requestId, lang } = data;
-    console.log('[Toolker Companion] Content script received extraction request for:', videoId);
+    const { videoId, requestId, lang, title } = data;
+    console.log('[Toolker Companion] Content script received extraction request for:', videoId, title);
 
     chrome.runtime.sendMessage(
-      { type: 'TOOLKER_FETCH_SUBTITLES', videoId, lang },
+      { type: 'TOOLKER_FETCH_SUBTITLES', videoId, lang, title },
       (response) => {
         const lastErr = chrome.runtime.lastError;
         if (lastErr) {

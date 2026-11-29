@@ -1,0 +1,3173 @@
+{
+  "ok": true,
+  "videoId": "gFw5L18PLqA",
+  "title": "Le Français par la Methode Nature Chapitre 2",
+  "language": "fr",
+  "trackKind": "asr",
+  "subtitles": [
+    {
+      "id": "cue-1",
+      "start": 2.09,
+      "end": 22.35,
+      "text": "Le français par la méthode nature chapitre 2 deuxième chapitre la famille jean henri nicole yvonne 104 enfants ce sont les enfants de monsieur et madame duclos monsieur et madame duflot sont les parents de.",
+      "words": [
+        {
+          "text": "Le",
+          "start": 2.09,
+          "end": 3.09
+        },
+        {
+          "text": "français",
+          "start": 3.09,
+          "end": 3.66
+        },
+        {
+          "text": "par",
+          "start": 3.66,
+          "end": 4.11
+        },
+        {
+          "text": "la",
+          "start": 4.11,
+          "end": 4.35
+        },
+        {
+          "text": "méthode",
+          "start": 4.35,
+          "end": 4.71
+        },
+        {
+          "text": "nature",
+          "start": 4.71,
+          "end": 5.19
+        },
+        {
+          "text": "chapitre",
+          "start": 5.19,
+          "end": 6.12
+        },
+        {
+          "text": "2",
+          "start": 6.12,
+          "end": 6.5
+        },
+        {
+          "text": "deuxième",
+          "start": 6.5,
+          "end": 7.5
+        },
+        {
+          "text": "chapitre",
+          "start": 7.5,
+          "end": 8.54
+        },
+        {
+          "text": "la",
+          "start": 8.54,
+          "end": 9.54
+        },
+        {
+          "text": "famille",
+          "start": 9.54,
+          "end": 10.37
+        },
+        {
+          "text": "jean",
+          "start": 10.37,
+          "end": 11.37
+        },
+        {
+          "text": "henri",
+          "start": 11.37,
+          "end": 12.15
+        },
+        {
+          "text": "nicole",
+          "start": 12.15,
+          "end": 12.93
+        },
+        {
+          "text": "yvonne",
+          "start": 12.93,
+          "end": 13.79
+        },
+        {
+          "text": "104",
+          "start": 13.79,
+          "end": 14.79
+        },
+        {
+          "text": "enfants",
+          "start": 14.79,
+          "end": 15.38
+        },
+        {
+          "text": "ce",
+          "start": 15.38,
+          "end": 16.38
+        },
+        {
+          "text": "sont",
+          "start": 16.38,
+          "end": 16.56
+        },
+        {
+          "text": "les",
+          "start": 16.56,
+          "end": 16.8
+        },
+        {
+          "text": "enfants",
+          "start": 16.8,
+          "end": 16.98
+        },
+        {
+          "text": "de",
+          "start": 16.98,
+          "end": 17.73
+        },
+        {
+          "text": "monsieur",
+          "start": 17.73,
+          "end": 17.91
+        },
+        {
+          "text": "et",
+          "start": 17.91,
+          "end": 18.24
+        },
+        {
+          "text": "madame",
+          "start": 18.24,
+          "end": 18.33
+        },
+        {
+          "text": "duclos",
+          "start": 18.33,
+          "end": 19.11
+        },
+        {
+          "text": "monsieur",
+          "start": 19.11,
+          "end": 19.98
+        },
+        {
+          "text": "et",
+          "start": 19.98,
+          "end": 20.04
+        },
+        {
+          "text": "madame",
+          "start": 20.04,
+          "end": 20.07
+        },
+        {
+          "text": "duflot",
+          "start": 20.07,
+          "end": 20.79
+        },
+        {
+          "text": "sont",
+          "start": 20.79,
+          "end": 21.54
+        },
+        {
+          "text": "les",
+          "start": 21.54,
+          "end": 21.75
+        },
+        {
+          "text": "parents",
+          "start": 21.75,
+          "end": 22.11
+        },
+        {
+          "text": "de.",
+          "start": 22.11,
+          "end": 22.35
+        }
+      ]
+    },
+    {
+      "id": "cue-2",
+      "start": 22.35,
+      "end": 38.76,
+      "text": "Jean d'henri de nikon et deaver ce sont le père et la mère de jean d'angély de nicole et yvonne monsieur et madame duflot ont quatre enfants ils ont deux fils et deux filles les.",
+      "words": [
+        {
+          "text": "Jean",
+          "start": 22.35,
+          "end": 22.59
+        },
+        {
+          "text": "d'henri",
+          "start": 22.59,
+          "end": 23.28
+        },
+        {
+          "text": "de",
+          "start": 23.28,
+          "end": 23.73
+        },
+        {
+          "text": "nikon",
+          "start": 23.73,
+          "end": 24.09
+        },
+        {
+          "text": "et",
+          "start": 24.09,
+          "end": 24.45
+        },
+        {
+          "text": "deaver",
+          "start": 24.45,
+          "end": 25.04
+        },
+        {
+          "text": "ce",
+          "start": 25.04,
+          "end": 26.04
+        },
+        {
+          "text": "sont",
+          "start": 26.04,
+          "end": 26.22
+        },
+        {
+          "text": "le",
+          "start": 26.22,
+          "end": 26.43
+        },
+        {
+          "text": "père",
+          "start": 26.43,
+          "end": 26.67
+        },
+        {
+          "text": "et",
+          "start": 26.67,
+          "end": 26.73
+        },
+        {
+          "text": "la",
+          "start": 26.73,
+          "end": 27.09
+        },
+        {
+          "text": "mère",
+          "start": 27.09,
+          "end": 27.12
+        },
+        {
+          "text": "de",
+          "start": 27.12,
+          "end": 27.6
+        },
+        {
+          "text": "jean",
+          "start": 27.6,
+          "end": 27.84
+        },
+        {
+          "text": "d'angély",
+          "start": 27.84,
+          "end": 28.59
+        },
+        {
+          "text": "de",
+          "start": 28.59,
+          "end": 29.13
+        },
+        {
+          "text": "nicole",
+          "start": 29.13,
+          "end": 29.46
+        },
+        {
+          "text": "et",
+          "start": 29.46,
+          "end": 29.85
+        },
+        {
+          "text": "yvonne",
+          "start": 29.85,
+          "end": 30.65
+        },
+        {
+          "text": "monsieur",
+          "start": 30.65,
+          "end": 31.65
+        },
+        {
+          "text": "et",
+          "start": 31.65,
+          "end": 31.68
+        },
+        {
+          "text": "madame",
+          "start": 31.68,
+          "end": 31.74
+        },
+        {
+          "text": "duflot",
+          "start": 31.74,
+          "end": 32.49
+        },
+        {
+          "text": "ont",
+          "start": 32.49,
+          "end": 33.42
+        },
+        {
+          "text": "quatre",
+          "start": 33.42,
+          "end": 33.96
+        },
+        {
+          "text": "enfants",
+          "start": 33.96,
+          "end": 34.49
+        },
+        {
+          "text": "ils",
+          "start": 34.49,
+          "end": 35.49
+        },
+        {
+          "text": "ont",
+          "start": 35.49,
+          "end": 35.7
+        },
+        {
+          "text": "deux",
+          "start": 35.7,
+          "end": 36.0
+        },
+        {
+          "text": "fils",
+          "start": 36.0,
+          "end": 36.24
+        },
+        {
+          "text": "et",
+          "start": 36.24,
+          "end": 37.05
+        },
+        {
+          "text": "deux",
+          "start": 37.05,
+          "end": 37.32
+        },
+        {
+          "text": "filles",
+          "start": 37.32,
+          "end": 37.76
+        },
+        {
+          "text": "les.",
+          "start": 37.76,
+          "end": 38.76
+        }
+      ]
+    },
+    {
+      "id": "cue-3",
+      "start": 38.76,
+      "end": 49.92,
+      "text": "Parents et les quatre enfants sont une famille il y a un père dans la famille du clos il y a une mère dans la famille du dans la famille et il y a deux.",
+      "words": [
+        {
+          "text": "Parents",
+          "start": 38.76,
+          "end": 38.94
+        },
+        {
+          "text": "et",
+          "start": 38.94,
+          "end": 39.18
+        },
+        {
+          "text": "les",
+          "start": 39.18,
+          "end": 39.48
+        },
+        {
+          "text": "quatre",
+          "start": 39.48,
+          "end": 39.51
+        },
+        {
+          "text": "enfants",
+          "start": 39.51,
+          "end": 39.87
+        },
+        {
+          "text": "sont",
+          "start": 39.87,
+          "end": 40.71
+        },
+        {
+          "text": "une",
+          "start": 40.71,
+          "end": 41.04
+        },
+        {
+          "text": "famille",
+          "start": 41.04,
+          "end": 42.24
+        },
+        {
+          "text": "il",
+          "start": 42.41,
+          "end": 43.41
+        },
+        {
+          "text": "y",
+          "start": 43.41,
+          "end": 43.5
+        },
+        {
+          "text": "a",
+          "start": 43.5,
+          "end": 43.56
+        },
+        {
+          "text": "un",
+          "start": 43.56,
+          "end": 43.65
+        },
+        {
+          "text": "père",
+          "start": 43.65,
+          "end": 43.95
+        },
+        {
+          "text": "dans",
+          "start": 43.95,
+          "end": 44.34
+        },
+        {
+          "text": "la",
+          "start": 44.34,
+          "end": 44.52
+        },
+        {
+          "text": "famille",
+          "start": 44.52,
+          "end": 44.82
+        },
+        {
+          "text": "du",
+          "start": 44.82,
+          "end": 45.0
+        },
+        {
+          "text": "clos",
+          "start": 45.0,
+          "end": 45.36
+        },
+        {
+          "text": "il",
+          "start": 45.36,
+          "end": 46.05
+        },
+        {
+          "text": "y",
+          "start": 46.05,
+          "end": 46.14
+        },
+        {
+          "text": "a",
+          "start": 46.14,
+          "end": 46.2
+        },
+        {
+          "text": "une",
+          "start": 46.2,
+          "end": 46.35
+        },
+        {
+          "text": "mère",
+          "start": 46.35,
+          "end": 46.53
+        },
+        {
+          "text": "dans",
+          "start": 46.53,
+          "end": 47.16
+        },
+        {
+          "text": "la",
+          "start": 47.16,
+          "end": 47.34
+        },
+        {
+          "text": "famille",
+          "start": 47.34,
+          "end": 47.67
+        },
+        {
+          "text": "du",
+          "start": 47.67,
+          "end": 47.85
+        },
+        {
+          "text": "dans",
+          "start": 47.85,
+          "end": 48.27
+        },
+        {
+          "text": "la",
+          "start": 48.27,
+          "end": 48.42
+        },
+        {
+          "text": "famille",
+          "start": 48.42,
+          "end": 48.75
+        },
+        {
+          "text": "et",
+          "start": 48.75,
+          "end": 49.41
+        },
+        {
+          "text": "il",
+          "start": 49.41,
+          "end": 49.59
+        },
+        {
+          "text": "y",
+          "start": 49.59,
+          "end": 49.68
+        },
+        {
+          "text": "a",
+          "start": 49.68,
+          "end": 49.77
+        },
+        {
+          "text": "deux.",
+          "start": 49.77,
+          "end": 49.92
+        }
+      ]
+    },
+    {
+      "id": "cue-4",
+      "start": 49.92,
+      "end": 67.83,
+      "text": "Fils et deux filles dans la famille monsieur duclos madame du cloud jean henry nicole et yvonne 106 personnes un homme est une personne une femme est une personne un garçon est une personne et.",
+      "words": [
+        {
+          "text": "Fils",
+          "start": 49.92,
+          "end": 50.16
+        },
+        {
+          "text": "et",
+          "start": 50.16,
+          "end": 50.55
+        },
+        {
+          "text": "deux",
+          "start": 50.55,
+          "end": 50.79
+        },
+        {
+          "text": "filles",
+          "start": 50.79,
+          "end": 51.06
+        },
+        {
+          "text": "dans",
+          "start": 51.06,
+          "end": 51.9
+        },
+        {
+          "text": "la",
+          "start": 51.9,
+          "end": 52.14
+        },
+        {
+          "text": "famille",
+          "start": 52.14,
+          "end": 52.64
+        },
+        {
+          "text": "monsieur",
+          "start": 52.64,
+          "end": 53.64
+        },
+        {
+          "text": "duclos",
+          "start": 53.64,
+          "end": 54.33
+        },
+        {
+          "text": "madame",
+          "start": 54.33,
+          "end": 54.93
+        },
+        {
+          "text": "du",
+          "start": 54.93,
+          "end": 55.17
+        },
+        {
+          "text": "cloud",
+          "start": 55.17,
+          "end": 55.5
+        },
+        {
+          "text": "jean",
+          "start": 55.5,
+          "end": 55.98
+        },
+        {
+          "text": "henry",
+          "start": 55.98,
+          "end": 56.73
+        },
+        {
+          "text": "nicole",
+          "start": 56.73,
+          "end": 57.33
+        },
+        {
+          "text": "et",
+          "start": 57.33,
+          "end": 57.69
+        },
+        {
+          "text": "yvonne",
+          "start": 57.69,
+          "end": 58.11
+        },
+        {
+          "text": "106",
+          "start": 58.11,
+          "end": 58.92
+        },
+        {
+          "text": "personnes",
+          "start": 58.92,
+          "end": 59.69
+        },
+        {
+          "text": "un",
+          "start": 59.69,
+          "end": 60.69
+        },
+        {
+          "text": "homme",
+          "start": 60.69,
+          "end": 60.78
+        },
+        {
+          "text": "est",
+          "start": 60.78,
+          "end": 61.41
+        },
+        {
+          "text": "une",
+          "start": 61.41,
+          "end": 61.56
+        },
+        {
+          "text": "personne",
+          "start": 61.56,
+          "end": 62.0
+        },
+        {
+          "text": "une",
+          "start": 62.0,
+          "end": 63.0
+        },
+        {
+          "text": "femme",
+          "start": 63.0,
+          "end": 63.27
+        },
+        {
+          "text": "est",
+          "start": 63.27,
+          "end": 63.96
+        },
+        {
+          "text": "une",
+          "start": 63.96,
+          "end": 64.14
+        },
+        {
+          "text": "personne",
+          "start": 64.14,
+          "end": 64.59
+        },
+        {
+          "text": "un",
+          "start": 64.59,
+          "end": 65.43
+        },
+        {
+          "text": "garçon",
+          "start": 65.43,
+          "end": 66.0
+        },
+        {
+          "text": "est",
+          "start": 66.0,
+          "end": 66.45
+        },
+        {
+          "text": "une",
+          "start": 66.45,
+          "end": 66.6
+        },
+        {
+          "text": "personne",
+          "start": 66.6,
+          "end": 67.08
+        },
+        {
+          "text": "et.",
+          "start": 67.08,
+          "end": 67.83
+        }
+      ]
+    },
+    {
+      "id": "cue-5",
+      "start": 67.83,
+      "end": 79.53,
+      "text": "Une fille est aussi une personne il y a six personnes dans la famille du clos y at il un père dans la famille oui il y a un père dans la famille y at.",
+      "words": [
+        {
+          "text": "Une",
+          "start": 67.83,
+          "end": 67.92
+        },
+        {
+          "text": "fille",
+          "start": 67.92,
+          "end": 68.31
+        },
+        {
+          "text": "est",
+          "start": 68.31,
+          "end": 68.82
+        },
+        {
+          "text": "aussi",
+          "start": 68.82,
+          "end": 69.03
+        },
+        {
+          "text": "une",
+          "start": 69.03,
+          "end": 69.42
+        },
+        {
+          "text": "personne",
+          "start": 69.42,
+          "end": 69.96
+        },
+        {
+          "text": "il",
+          "start": 69.96,
+          "end": 70.83
+        },
+        {
+          "text": "y",
+          "start": 70.83,
+          "end": 70.92
+        },
+        {
+          "text": "a",
+          "start": 70.92,
+          "end": 70.98
+        },
+        {
+          "text": "six",
+          "start": 70.98,
+          "end": 71.22
+        },
+        {
+          "text": "personnes",
+          "start": 71.22,
+          "end": 71.76
+        },
+        {
+          "text": "dans",
+          "start": 71.76,
+          "end": 72.06
+        },
+        {
+          "text": "la",
+          "start": 72.06,
+          "end": 72.24
+        },
+        {
+          "text": "famille",
+          "start": 72.24,
+          "end": 72.57
+        },
+        {
+          "text": "du",
+          "start": 72.57,
+          "end": 72.75
+        },
+        {
+          "text": "clos",
+          "start": 72.75,
+          "end": 73.16
+        },
+        {
+          "text": "y",
+          "start": 73.16,
+          "end": 74.16
+        },
+        {
+          "text": "at",
+          "start": 74.16,
+          "end": 74.31
+        },
+        {
+          "text": "il",
+          "start": 74.31,
+          "end": 74.46
+        },
+        {
+          "text": "un",
+          "start": 74.46,
+          "end": 74.61
+        },
+        {
+          "text": "père",
+          "start": 74.61,
+          "end": 74.94
+        },
+        {
+          "text": "dans",
+          "start": 74.94,
+          "end": 75.36
+        },
+        {
+          "text": "la",
+          "start": 75.36,
+          "end": 75.54
+        },
+        {
+          "text": "famille",
+          "start": 75.54,
+          "end": 75.96
+        },
+        {
+          "text": "oui",
+          "start": 75.96,
+          "end": 76.56
+        },
+        {
+          "text": "il",
+          "start": 76.56,
+          "end": 77.13
+        },
+        {
+          "text": "y",
+          "start": 77.13,
+          "end": 77.19
+        },
+        {
+          "text": "a",
+          "start": 77.19,
+          "end": 77.25
+        },
+        {
+          "text": "un",
+          "start": 77.25,
+          "end": 77.31
+        },
+        {
+          "text": "père",
+          "start": 77.31,
+          "end": 77.67
+        },
+        {
+          "text": "dans",
+          "start": 77.67,
+          "end": 78.09
+        },
+        {
+          "text": "la",
+          "start": 78.09,
+          "end": 78.24
+        },
+        {
+          "text": "famille",
+          "start": 78.24,
+          "end": 78.66
+        },
+        {
+          "text": "y",
+          "start": 78.66,
+          "end": 79.41
+        },
+        {
+          "text": "at.",
+          "start": 79.41,
+          "end": 79.53
+        }
+      ]
+    },
+    {
+      "id": "cue-6",
+      "start": 79.53,
+      "end": 91.95,
+      "text": "Il aussi hummer dans la famille oui il y a aussi une mère dans la famille quand bien deux garçons y at-il dans la famille il y a deux garçons dans la famille combien de.",
+      "words": [
+        {
+          "text": "Il",
+          "start": 79.53,
+          "end": 79.62
+        },
+        {
+          "text": "aussi",
+          "start": 79.62,
+          "end": 79.77
+        },
+        {
+          "text": "hummer",
+          "start": 79.77,
+          "end": 80.34
+        },
+        {
+          "text": "dans",
+          "start": 80.34,
+          "end": 80.76
+        },
+        {
+          "text": "la",
+          "start": 80.76,
+          "end": 80.88
+        },
+        {
+          "text": "famille",
+          "start": 80.88,
+          "end": 81.3
+        },
+        {
+          "text": "oui",
+          "start": 81.3,
+          "end": 81.9
+        },
+        {
+          "text": "il",
+          "start": 81.9,
+          "end": 82.47
+        },
+        {
+          "text": "y",
+          "start": 82.47,
+          "end": 82.59
+        },
+        {
+          "text": "a",
+          "start": 82.59,
+          "end": 82.65
+        },
+        {
+          "text": "aussi",
+          "start": 82.65,
+          "end": 82.71
+        },
+        {
+          "text": "une",
+          "start": 82.71,
+          "end": 83.07
+        },
+        {
+          "text": "mère",
+          "start": 83.07,
+          "end": 83.28
+        },
+        {
+          "text": "dans",
+          "start": 83.28,
+          "end": 83.76
+        },
+        {
+          "text": "la",
+          "start": 83.76,
+          "end": 83.91
+        },
+        {
+          "text": "famille",
+          "start": 83.91,
+          "end": 84.56
+        },
+        {
+          "text": "quand",
+          "start": 84.56,
+          "end": 85.56
+        },
+        {
+          "text": "bien",
+          "start": 85.56,
+          "end": 85.89
+        },
+        {
+          "text": "deux",
+          "start": 85.89,
+          "end": 86.13
+        },
+        {
+          "text": "garçons",
+          "start": 86.13,
+          "end": 86.58
+        },
+        {
+          "text": "y",
+          "start": 86.58,
+          "end": 86.61
+        },
+        {
+          "text": "at-il",
+          "start": 86.61,
+          "end": 87.03
+        },
+        {
+          "text": "dans",
+          "start": 87.03,
+          "end": 87.21
+        },
+        {
+          "text": "la",
+          "start": 87.21,
+          "end": 87.39
+        },
+        {
+          "text": "famille",
+          "start": 87.39,
+          "end": 87.75
+        },
+        {
+          "text": "il",
+          "start": 87.75,
+          "end": 88.53
+        },
+        {
+          "text": "y",
+          "start": 88.53,
+          "end": 88.65
+        },
+        {
+          "text": "a",
+          "start": 88.65,
+          "end": 88.74
+        },
+        {
+          "text": "deux",
+          "start": 88.74,
+          "end": 88.98
+        },
+        {
+          "text": "garçons",
+          "start": 88.98,
+          "end": 89.13
+        },
+        {
+          "text": "dans",
+          "start": 89.13,
+          "end": 89.79
+        },
+        {
+          "text": "la",
+          "start": 89.79,
+          "end": 89.94
+        },
+        {
+          "text": "famille",
+          "start": 89.94,
+          "end": 91.14
+        },
+        {
+          "text": "combien",
+          "start": 91.38,
+          "end": 91.71
+        },
+        {
+          "text": "de.",
+          "start": 91.71,
+          "end": 91.95
+        }
+      ]
+    },
+    {
+      "id": "cue-7",
+      "start": 91.95,
+      "end": 106.35,
+      "text": "Filles at il dans la famille il y a deux filles dans la famille quand bien deux frères evans at elle a deux frères combien d'enfants monsieur et madame duclos ont-ils ils ont quatre enfants.",
+      "words": [
+        {
+          "text": "Filles",
+          "start": 91.95,
+          "end": 92.25
+        },
+        {
+          "text": "at",
+          "start": 92.25,
+          "end": 92.52
+        },
+        {
+          "text": "il",
+          "start": 92.52,
+          "end": 92.7
+        },
+        {
+          "text": "dans",
+          "start": 92.7,
+          "end": 92.85
+        },
+        {
+          "text": "la",
+          "start": 92.85,
+          "end": 93.0
+        },
+        {
+          "text": "famille",
+          "start": 93.0,
+          "end": 93.36
+        },
+        {
+          "text": "il",
+          "start": 93.36,
+          "end": 94.11
+        },
+        {
+          "text": "y",
+          "start": 94.11,
+          "end": 94.2
+        },
+        {
+          "text": "a",
+          "start": 94.2,
+          "end": 94.29
+        },
+        {
+          "text": "deux",
+          "start": 94.29,
+          "end": 94.53
+        },
+        {
+          "text": "filles",
+          "start": 94.53,
+          "end": 94.8
+        },
+        {
+          "text": "dans",
+          "start": 94.8,
+          "end": 95.37
+        },
+        {
+          "text": "la",
+          "start": 95.37,
+          "end": 95.55
+        },
+        {
+          "text": "famille",
+          "start": 95.55,
+          "end": 96.08
+        },
+        {
+          "text": "quand",
+          "start": 96.08,
+          "end": 97.08
+        },
+        {
+          "text": "bien",
+          "start": 97.08,
+          "end": 97.35
+        },
+        {
+          "text": "deux",
+          "start": 97.35,
+          "end": 97.56
+        },
+        {
+          "text": "frères",
+          "start": 97.56,
+          "end": 97.86
+        },
+        {
+          "text": "evans",
+          "start": 97.86,
+          "end": 98.64
+        },
+        {
+          "text": "at",
+          "start": 98.64,
+          "end": 98.79
+        },
+        {
+          "text": "elle",
+          "start": 98.79,
+          "end": 98.97
+        },
+        {
+          "text": "a",
+          "start": 99.6,
+          "end": 99.72
+        },
+        {
+          "text": "deux",
+          "start": 99.72,
+          "end": 99.96
+        },
+        {
+          "text": "frères",
+          "start": 99.96,
+          "end": 101.16
+        },
+        {
+          "text": "combien",
+          "start": 101.31,
+          "end": 101.67
+        },
+        {
+          "text": "d'enfants",
+          "start": 101.67,
+          "end": 102.24
+        },
+        {
+          "text": "monsieur",
+          "start": 102.24,
+          "end": 102.87
+        },
+        {
+          "text": "et",
+          "start": 102.87,
+          "end": 102.93
+        },
+        {
+          "text": "madame",
+          "start": 102.93,
+          "end": 103.02
+        },
+        {
+          "text": "duclos",
+          "start": 103.02,
+          "end": 103.77
+        },
+        {
+          "text": "ont-ils",
+          "start": 103.77,
+          "end": 104.37
+        },
+        {
+          "text": "ils",
+          "start": 104.37,
+          "end": 105.33
+        },
+        {
+          "text": "ont",
+          "start": 105.33,
+          "end": 105.51
+        },
+        {
+          "text": "quatre",
+          "start": 105.51,
+          "end": 105.96
+        },
+        {
+          "text": "enfants.",
+          "start": 105.96,
+          "end": 106.35
+        }
+      ]
+    },
+    {
+      "id": "cue-8",
+      "start": 106.35,
+      "end": 120.21,
+      "text": "Combien de personnes y at-il dans la famille du cloud il y a six personnes dans la famille du cloud qui sont les six personnes ce sont des parents et les quatre enfants jean est.",
+      "words": [
+        {
+          "text": "Combien",
+          "start": 106.35,
+          "end": 107.22
+        },
+        {
+          "text": "de",
+          "start": 107.22,
+          "end": 107.46
+        },
+        {
+          "text": "personnes",
+          "start": 107.46,
+          "end": 107.94
+        },
+        {
+          "text": "y",
+          "start": 107.94,
+          "end": 108.33
+        },
+        {
+          "text": "at-il",
+          "start": 108.33,
+          "end": 108.78
+        },
+        {
+          "text": "dans",
+          "start": 108.78,
+          "end": 109.17
+        },
+        {
+          "text": "la",
+          "start": 109.17,
+          "end": 109.38
+        },
+        {
+          "text": "famille",
+          "start": 109.38,
+          "end": 109.71
+        },
+        {
+          "text": "du",
+          "start": 109.71,
+          "end": 109.89
+        },
+        {
+          "text": "cloud",
+          "start": 109.89,
+          "end": 110.25
+        },
+        {
+          "text": "il",
+          "start": 110.25,
+          "end": 111.0
+        },
+        {
+          "text": "y",
+          "start": 111.0,
+          "end": 111.09
+        },
+        {
+          "text": "a",
+          "start": 111.09,
+          "end": 111.15
+        },
+        {
+          "text": "six",
+          "start": 111.15,
+          "end": 111.36
+        },
+        {
+          "text": "personnes",
+          "start": 111.36,
+          "end": 111.9
+        },
+        {
+          "text": "dans",
+          "start": 111.9,
+          "end": 112.14
+        },
+        {
+          "text": "la",
+          "start": 112.14,
+          "end": 112.32
+        },
+        {
+          "text": "famille",
+          "start": 112.32,
+          "end": 112.65
+        },
+        {
+          "text": "du",
+          "start": 112.65,
+          "end": 112.83
+        },
+        {
+          "text": "cloud",
+          "start": 112.83,
+          "end": 113.1
+        },
+        {
+          "text": "qui",
+          "start": 113.1,
+          "end": 113.82
+        },
+        {
+          "text": "sont",
+          "start": 113.82,
+          "end": 114.06
+        },
+        {
+          "text": "les",
+          "start": 114.06,
+          "end": 114.27
+        },
+        {
+          "text": "six",
+          "start": 114.27,
+          "end": 114.48
+        },
+        {
+          "text": "personnes",
+          "start": 114.48,
+          "end": 115.05
+        },
+        {
+          "text": "ce",
+          "start": 115.05,
+          "end": 115.86
+        },
+        {
+          "text": "sont",
+          "start": 115.86,
+          "end": 116.13
+        },
+        {
+          "text": "des",
+          "start": 116.13,
+          "end": 116.4
+        },
+        {
+          "text": "parents",
+          "start": 116.4,
+          "end": 116.82
+        },
+        {
+          "text": "et",
+          "start": 116.82,
+          "end": 117.21
+        },
+        {
+          "text": "les",
+          "start": 117.21,
+          "end": 117.42
+        },
+        {
+          "text": "quatre",
+          "start": 117.42,
+          "end": 117.45
+        },
+        {
+          "text": "enfants",
+          "start": 117.45,
+          "end": 118.55
+        },
+        {
+          "text": "jean",
+          "start": 118.55,
+          "end": 119.55
+        },
+        {
+          "text": "est.",
+          "start": 119.55,
+          "end": 120.21
+        }
+      ]
+    },
+    {
+      "id": "cue-9",
+      "start": 120.21,
+      "end": 134.52,
+      "text": "Ce un enfant oui c'est un enfant s l'enfant de monsieur et madame du cloud oui c'est l'enfant de monsieur et madame duclos les deux garçons et les deux filles sont les ans fond de.",
+      "words": [
+        {
+          "text": "Ce",
+          "start": 120.21,
+          "end": 120.3
+        },
+        {
+          "text": "un",
+          "start": 120.3,
+          "end": 120.45
+        },
+        {
+          "text": "enfant",
+          "start": 120.45,
+          "end": 120.93
+        },
+        {
+          "text": "oui",
+          "start": 120.93,
+          "end": 121.77
+        },
+        {
+          "text": "c'est",
+          "start": 121.77,
+          "end": 122.28
+        },
+        {
+          "text": "un",
+          "start": 122.28,
+          "end": 122.4
+        },
+        {
+          "text": "enfant",
+          "start": 122.4,
+          "end": 123.2
+        },
+        {
+          "text": "s",
+          "start": 123.2,
+          "end": 124.2
+        },
+        {
+          "text": "l'enfant",
+          "start": 124.2,
+          "end": 124.71
+        },
+        {
+          "text": "de",
+          "start": 124.71,
+          "end": 124.98
+        },
+        {
+          "text": "monsieur",
+          "start": 124.98,
+          "end": 125.37
+        },
+        {
+          "text": "et",
+          "start": 125.37,
+          "end": 125.46
+        },
+        {
+          "text": "madame",
+          "start": 125.46,
+          "end": 125.55
+        },
+        {
+          "text": "du",
+          "start": 125.55,
+          "end": 126.03
+        },
+        {
+          "text": "cloud",
+          "start": 126.03,
+          "end": 126.56
+        },
+        {
+          "text": "oui",
+          "start": 126.56,
+          "end": 127.56
+        },
+        {
+          "text": "c'est",
+          "start": 127.56,
+          "end": 128.1
+        },
+        {
+          "text": "l'enfant",
+          "start": 128.1,
+          "end": 128.52
+        },
+        {
+          "text": "de",
+          "start": 128.52,
+          "end": 128.76
+        },
+        {
+          "text": "monsieur",
+          "start": 128.76,
+          "end": 129.18
+        },
+        {
+          "text": "et",
+          "start": 129.18,
+          "end": 129.24
+        },
+        {
+          "text": "madame",
+          "start": 129.24,
+          "end": 129.39
+        },
+        {
+          "text": "duclos",
+          "start": 129.39,
+          "end": 130.59
+        },
+        {
+          "text": "les",
+          "start": 131.19,
+          "end": 131.28
+        },
+        {
+          "text": "deux",
+          "start": 131.28,
+          "end": 131.46
+        },
+        {
+          "text": "garçons",
+          "start": 131.46,
+          "end": 131.91
+        },
+        {
+          "text": "et",
+          "start": 131.91,
+          "end": 131.97
+        },
+        {
+          "text": "les",
+          "start": 131.97,
+          "end": 132.24
+        },
+        {
+          "text": "deux",
+          "start": 132.24,
+          "end": 132.42
+        },
+        {
+          "text": "filles",
+          "start": 132.42,
+          "end": 132.45
+        },
+        {
+          "text": "sont",
+          "start": 132.45,
+          "end": 133.17
+        },
+        {
+          "text": "les",
+          "start": 133.17,
+          "end": 133.41
+        },
+        {
+          "text": "ans",
+          "start": 133.41,
+          "end": 133.68
+        },
+        {
+          "text": "fond",
+          "start": 133.68,
+          "end": 133.89
+        },
+        {
+          "text": "de.",
+          "start": 133.89,
+          "end": 134.52
+        }
+      ]
+    },
+    {
+      "id": "cue-10",
+      "start": 134.52,
+      "end": 146.94,
+      "text": "La mer et ce sont aussi les enfants du père ce sont les enfants des parents le nom de la mère et madame duclos le nom du père et monsieur duclos les noms des fils.",
+      "words": [
+        {
+          "text": "La",
+          "start": 134.52,
+          "end": 134.76
+        },
+        {
+          "text": "mer",
+          "start": 134.76,
+          "end": 135.06
+        },
+        {
+          "text": "et",
+          "start": 135.06,
+          "end": 135.42
+        },
+        {
+          "text": "ce",
+          "start": 135.42,
+          "end": 135.66
+        },
+        {
+          "text": "sont",
+          "start": 135.66,
+          "end": 135.96
+        },
+        {
+          "text": "aussi",
+          "start": 135.96,
+          "end": 136.26
+        },
+        {
+          "text": "les",
+          "start": 136.26,
+          "end": 136.77
+        },
+        {
+          "text": "enfants",
+          "start": 136.77,
+          "end": 136.95
+        },
+        {
+          "text": "du",
+          "start": 136.95,
+          "end": 137.4
+        },
+        {
+          "text": "père",
+          "start": 137.4,
+          "end": 137.67
+        },
+        {
+          "text": "ce",
+          "start": 137.67,
+          "end": 138.48
+        },
+        {
+          "text": "sont",
+          "start": 138.48,
+          "end": 138.69
+        },
+        {
+          "text": "les",
+          "start": 138.69,
+          "end": 138.99
+        },
+        {
+          "text": "enfants",
+          "start": 138.99,
+          "end": 139.17
+        },
+        {
+          "text": "des",
+          "start": 139.17,
+          "end": 139.86
+        },
+        {
+          "text": "parents",
+          "start": 139.86,
+          "end": 140.48
+        },
+        {
+          "text": "le",
+          "start": 140.48,
+          "end": 141.48
+        },
+        {
+          "text": "nom",
+          "start": 141.48,
+          "end": 141.66
+        },
+        {
+          "text": "de",
+          "start": 141.66,
+          "end": 141.87
+        },
+        {
+          "text": "la",
+          "start": 141.87,
+          "end": 141.99
+        },
+        {
+          "text": "mère",
+          "start": 141.99,
+          "end": 142.17
+        },
+        {
+          "text": "et",
+          "start": 142.17,
+          "end": 142.26
+        },
+        {
+          "text": "madame",
+          "start": 142.26,
+          "end": 142.98
+        },
+        {
+          "text": "duclos",
+          "start": 142.98,
+          "end": 143.46
+        },
+        {
+          "text": "le",
+          "start": 143.46,
+          "end": 143.85
+        },
+        {
+          "text": "nom",
+          "start": 143.85,
+          "end": 143.97
+        },
+        {
+          "text": "du",
+          "start": 143.97,
+          "end": 144.15
+        },
+        {
+          "text": "père",
+          "start": 144.15,
+          "end": 144.39
+        },
+        {
+          "text": "et",
+          "start": 144.39,
+          "end": 144.48
+        },
+        {
+          "text": "monsieur",
+          "start": 144.48,
+          "end": 145.02
+        },
+        {
+          "text": "duclos",
+          "start": 145.02,
+          "end": 145.62
+        },
+        {
+          "text": "les",
+          "start": 145.62,
+          "end": 146.22
+        },
+        {
+          "text": "noms",
+          "start": 146.22,
+          "end": 146.4
+        },
+        {
+          "text": "des",
+          "start": 146.4,
+          "end": 146.61
+        },
+        {
+          "text": "fils.",
+          "start": 146.61,
+          "end": 146.94
+        }
+      ]
+    },
+    {
+      "id": "cue-11",
+      "start": 146.94,
+      "end": 160.11,
+      "text": "Son jean et henry et les noms des filles son nikon et yvonne le nom de l'homme et monsieur duclos et le nom de la femme et madame duclos monsieur duclos et le mari de.",
+      "words": [
+        {
+          "text": "Son",
+          "start": 146.94,
+          "end": 147.6
+        },
+        {
+          "text": "jean",
+          "start": 147.6,
+          "end": 147.96
+        },
+        {
+          "text": "et",
+          "start": 147.96,
+          "end": 148.26
+        },
+        {
+          "text": "henry",
+          "start": 148.26,
+          "end": 148.74
+        },
+        {
+          "text": "et",
+          "start": 148.74,
+          "end": 149.25
+        },
+        {
+          "text": "les",
+          "start": 149.25,
+          "end": 149.43
+        },
+        {
+          "text": "noms",
+          "start": 149.43,
+          "end": 149.61
+        },
+        {
+          "text": "des",
+          "start": 149.61,
+          "end": 149.82
+        },
+        {
+          "text": "filles",
+          "start": 149.82,
+          "end": 150.09
+        },
+        {
+          "text": "son",
+          "start": 150.09,
+          "end": 150.57
+        },
+        {
+          "text": "nikon",
+          "start": 150.57,
+          "end": 150.99
+        },
+        {
+          "text": "et",
+          "start": 150.99,
+          "end": 151.44
+        },
+        {
+          "text": "yvonne",
+          "start": 151.44,
+          "end": 152.39
+        },
+        {
+          "text": "le",
+          "start": 152.39,
+          "end": 153.39
+        },
+        {
+          "text": "nom",
+          "start": 153.39,
+          "end": 153.54
+        },
+        {
+          "text": "de",
+          "start": 153.54,
+          "end": 153.78
+        },
+        {
+          "text": "l'homme",
+          "start": 153.78,
+          "end": 153.99
+        },
+        {
+          "text": "et",
+          "start": 153.99,
+          "end": 154.38
+        },
+        {
+          "text": "monsieur",
+          "start": 154.38,
+          "end": 154.74
+        },
+        {
+          "text": "duclos",
+          "start": 154.74,
+          "end": 155.28
+        },
+        {
+          "text": "et",
+          "start": 155.28,
+          "end": 155.7
+        },
+        {
+          "text": "le",
+          "start": 155.7,
+          "end": 155.88
+        },
+        {
+          "text": "nom",
+          "start": 155.88,
+          "end": 156.03
+        },
+        {
+          "text": "de",
+          "start": 156.03,
+          "end": 156.27
+        },
+        {
+          "text": "la",
+          "start": 156.27,
+          "end": 156.39
+        },
+        {
+          "text": "femme",
+          "start": 156.39,
+          "end": 156.63
+        },
+        {
+          "text": "et",
+          "start": 156.63,
+          "end": 156.96
+        },
+        {
+          "text": "madame",
+          "start": 156.96,
+          "end": 157.35
+        },
+        {
+          "text": "duclos",
+          "start": 157.35,
+          "end": 157.83
+        },
+        {
+          "text": "monsieur",
+          "start": 157.83,
+          "end": 158.76
+        },
+        {
+          "text": "duclos",
+          "start": 158.76,
+          "end": 159.18
+        },
+        {
+          "text": "et",
+          "start": 159.18,
+          "end": 159.24
+        },
+        {
+          "text": "le",
+          "start": 159.24,
+          "end": 159.51
+        },
+        {
+          "text": "mari",
+          "start": 159.51,
+          "end": 159.87
+        },
+        {
+          "text": "de.",
+          "start": 159.87,
+          "end": 160.11
+        }
+      ]
+    },
+    {
+      "id": "cue-12",
+      "start": 160.11,
+      "end": 171.87,
+      "text": "Madame duclos madame duclos et la femme de monsieur duclos la femme de monsieur duclos et la mer des garçons et des filles le mari de madame duclos et le père des enfants quel est.",
+      "words": [
+        {
+          "text": "Madame",
+          "start": 160.11,
+          "end": 160.29
+        },
+        {
+          "text": "duclos",
+          "start": 160.29,
+          "end": 160.92
+        },
+        {
+          "text": "madame",
+          "start": 160.92,
+          "end": 161.49
+        },
+        {
+          "text": "duclos",
+          "start": 161.49,
+          "end": 161.91
+        },
+        {
+          "text": "et",
+          "start": 161.91,
+          "end": 161.97
+        },
+        {
+          "text": "la",
+          "start": 161.97,
+          "end": 162.24
+        },
+        {
+          "text": "femme",
+          "start": 162.24,
+          "end": 162.54
+        },
+        {
+          "text": "de",
+          "start": 162.54,
+          "end": 162.87
+        },
+        {
+          "text": "monsieur",
+          "start": 162.87,
+          "end": 162.99
+        },
+        {
+          "text": "duclos",
+          "start": 162.99,
+          "end": 163.68
+        },
+        {
+          "text": "la",
+          "start": 163.68,
+          "end": 164.67
+        },
+        {
+          "text": "femme",
+          "start": 164.67,
+          "end": 164.94
+        },
+        {
+          "text": "de",
+          "start": 164.94,
+          "end": 165.12
+        },
+        {
+          "text": "monsieur",
+          "start": 165.12,
+          "end": 165.24
+        },
+        {
+          "text": "duclos",
+          "start": 165.24,
+          "end": 165.9
+        },
+        {
+          "text": "et",
+          "start": 165.9,
+          "end": 165.96
+        },
+        {
+          "text": "la",
+          "start": 165.96,
+          "end": 166.26
+        },
+        {
+          "text": "mer",
+          "start": 166.26,
+          "end": 166.47
+        },
+        {
+          "text": "des",
+          "start": 166.47,
+          "end": 166.65
+        },
+        {
+          "text": "garçons",
+          "start": 166.65,
+          "end": 167.1
+        },
+        {
+          "text": "et",
+          "start": 167.1,
+          "end": 167.16
+        },
+        {
+          "text": "des",
+          "start": 167.16,
+          "end": 167.4
+        },
+        {
+          "text": "filles",
+          "start": 167.4,
+          "end": 168.48
+        },
+        {
+          "text": "le",
+          "start": 168.48,
+          "end": 168.57
+        },
+        {
+          "text": "mari",
+          "start": 168.57,
+          "end": 168.84
+        },
+        {
+          "text": "de",
+          "start": 168.84,
+          "end": 169.02
+        },
+        {
+          "text": "madame",
+          "start": 169.02,
+          "end": 169.2
+        },
+        {
+          "text": "duclos",
+          "start": 169.2,
+          "end": 169.74
+        },
+        {
+          "text": "et",
+          "start": 169.74,
+          "end": 169.8
+        },
+        {
+          "text": "le",
+          "start": 169.8,
+          "end": 170.04
+        },
+        {
+          "text": "père",
+          "start": 170.04,
+          "end": 170.25
+        },
+        {
+          "text": "des",
+          "start": 170.25,
+          "end": 170.46
+        },
+        {
+          "text": "enfants",
+          "start": 170.46,
+          "end": 171.63
+        },
+        {
+          "text": "quel",
+          "start": 171.63,
+          "end": 171.75
+        },
+        {
+          "text": "est.",
+          "start": 171.75,
+          "end": 171.87
+        }
+      ]
+    },
+    {
+      "id": "cue-13",
+      "start": 171.87,
+      "end": 182.55,
+      "text": "Le nom de la femme le nom de la femme et madame clos quel est le nom de l'homme le nom de l'homme et monsieur du clos quels sont les noms des deux garçons ce.",
+      "words": [
+        {
+          "text": "Le",
+          "start": 171.87,
+          "end": 172.02
+        },
+        {
+          "text": "nom",
+          "start": 172.02,
+          "end": 172.2
+        },
+        {
+          "text": "de",
+          "start": 172.2,
+          "end": 172.41
+        },
+        {
+          "text": "la",
+          "start": 172.41,
+          "end": 172.53
+        },
+        {
+          "text": "femme",
+          "start": 172.53,
+          "end": 172.86
+        },
+        {
+          "text": "le",
+          "start": 172.86,
+          "end": 173.58
+        },
+        {
+          "text": "nom",
+          "start": 173.58,
+          "end": 173.76
+        },
+        {
+          "text": "de",
+          "start": 173.76,
+          "end": 173.97
+        },
+        {
+          "text": "la",
+          "start": 173.97,
+          "end": 174.09
+        },
+        {
+          "text": "femme",
+          "start": 174.09,
+          "end": 174.36
+        },
+        {
+          "text": "et",
+          "start": 174.36,
+          "end": 174.78
+        },
+        {
+          "text": "madame",
+          "start": 174.78,
+          "end": 175.17
+        },
+        {
+          "text": "clos",
+          "start": 175.17,
+          "end": 175.71
+        },
+        {
+          "text": "quel",
+          "start": 175.71,
+          "end": 176.25
+        },
+        {
+          "text": "est",
+          "start": 176.25,
+          "end": 176.37
+        },
+        {
+          "text": "le",
+          "start": 176.37,
+          "end": 176.52
+        },
+        {
+          "text": "nom",
+          "start": 176.52,
+          "end": 176.7
+        },
+        {
+          "text": "de",
+          "start": 176.7,
+          "end": 176.91
+        },
+        {
+          "text": "l'homme",
+          "start": 176.91,
+          "end": 177.24
+        },
+        {
+          "text": "le",
+          "start": 177.24,
+          "end": 177.84
+        },
+        {
+          "text": "nom",
+          "start": 177.84,
+          "end": 178.02
+        },
+        {
+          "text": "de",
+          "start": 178.02,
+          "end": 178.23
+        },
+        {
+          "text": "l'homme",
+          "start": 178.23,
+          "end": 178.41
+        },
+        {
+          "text": "et",
+          "start": 178.41,
+          "end": 178.68
+        },
+        {
+          "text": "monsieur",
+          "start": 178.68,
+          "end": 179.1
+        },
+        {
+          "text": "du",
+          "start": 179.1,
+          "end": 179.34
+        },
+        {
+          "text": "clos",
+          "start": 179.34,
+          "end": 179.61
+        },
+        {
+          "text": "quels",
+          "start": 179.61,
+          "end": 180.39
+        },
+        {
+          "text": "sont",
+          "start": 180.39,
+          "end": 180.66
+        },
+        {
+          "text": "les",
+          "start": 180.66,
+          "end": 180.87
+        },
+        {
+          "text": "noms",
+          "start": 180.87,
+          "end": 181.08
+        },
+        {
+          "text": "des",
+          "start": 181.08,
+          "end": 181.32
+        },
+        {
+          "text": "deux",
+          "start": 181.32,
+          "end": 181.5
+        },
+        {
+          "text": "garçons",
+          "start": 181.5,
+          "end": 181.95
+        },
+        {
+          "text": "ce.",
+          "start": 181.95,
+          "end": 182.55
+        }
+      ]
+    },
+    {
+      "id": "cue-14",
+      "start": 182.55,
+      "end": 195.18,
+      "text": "Sont jean et henry quels sont les noms de deux filles se sont nicole et yvonne miner est ce un chien ou un chat c'est un choix il veut gens at il un chien ou.",
+      "words": [
+        {
+          "text": "Sont",
+          "start": 182.55,
+          "end": 182.76
+        },
+        {
+          "text": "jean",
+          "start": 182.76,
+          "end": 183.06
+        },
+        {
+          "text": "et",
+          "start": 183.06,
+          "end": 183.15
+        },
+        {
+          "text": "henry",
+          "start": 183.15,
+          "end": 183.84
+        },
+        {
+          "text": "quels",
+          "start": 183.84,
+          "end": 184.41
+        },
+        {
+          "text": "sont",
+          "start": 184.41,
+          "end": 184.68
+        },
+        {
+          "text": "les",
+          "start": 184.68,
+          "end": 184.89
+        },
+        {
+          "text": "noms",
+          "start": 184.89,
+          "end": 185.07
+        },
+        {
+          "text": "de",
+          "start": 185.07,
+          "end": 185.31
+        },
+        {
+          "text": "deux",
+          "start": 185.31,
+          "end": 185.55
+        },
+        {
+          "text": "filles",
+          "start": 185.55,
+          "end": 185.82
+        },
+        {
+          "text": "se",
+          "start": 185.82,
+          "end": 186.6
+        },
+        {
+          "text": "sont",
+          "start": 186.6,
+          "end": 186.78
+        },
+        {
+          "text": "nicole",
+          "start": 186.78,
+          "end": 187.26
+        },
+        {
+          "text": "et",
+          "start": 187.26,
+          "end": 187.62
+        },
+        {
+          "text": "yvonne",
+          "start": 187.62,
+          "end": 188.39
+        },
+        {
+          "text": "miner",
+          "start": 188.39,
+          "end": 189.39
+        },
+        {
+          "text": "est",
+          "start": 189.39,
+          "end": 189.42
+        },
+        {
+          "text": "ce",
+          "start": 189.42,
+          "end": 189.72
+        },
+        {
+          "text": "un",
+          "start": 189.72,
+          "end": 189.93
+        },
+        {
+          "text": "chien",
+          "start": 189.93,
+          "end": 190.32
+        },
+        {
+          "text": "ou",
+          "start": 190.32,
+          "end": 190.35
+        },
+        {
+          "text": "un",
+          "start": 190.35,
+          "end": 190.47
+        },
+        {
+          "text": "chat",
+          "start": 190.47,
+          "end": 190.98
+        },
+        {
+          "text": "c'est",
+          "start": 190.98,
+          "end": 191.58
+        },
+        {
+          "text": "un",
+          "start": 191.58,
+          "end": 191.76
+        },
+        {
+          "text": "choix",
+          "start": 191.76,
+          "end": 192.15
+        },
+        {
+          "text": "il",
+          "start": 192.15,
+          "end": 193.11
+        },
+        {
+          "text": "veut",
+          "start": 193.11,
+          "end": 193.26
+        },
+        {
+          "text": "gens",
+          "start": 193.26,
+          "end": 193.77
+        },
+        {
+          "text": "at",
+          "start": 193.77,
+          "end": 194.19
+        },
+        {
+          "text": "il",
+          "start": 194.19,
+          "end": 194.37
+        },
+        {
+          "text": "un",
+          "start": 194.37,
+          "end": 194.52
+        },
+        {
+          "text": "chien",
+          "start": 194.52,
+          "end": 194.94
+        },
+        {
+          "text": "ou.",
+          "start": 194.94,
+          "end": 195.18
+        }
+      ]
+    },
+    {
+      "id": "cue-15",
+      "start": 195.18,
+      "end": 206.16,
+      "text": "Un chat il a un chien quel est le nom du chien de gens c'est médor y at il eu y at il une ou deux filles dans la famille il y a deux filles.",
+      "words": [
+        {
+          "text": "Un",
+          "start": 195.18,
+          "end": 195.24
+        },
+        {
+          "text": "chat",
+          "start": 195.24,
+          "end": 195.75
+        },
+        {
+          "text": "il",
+          "start": 195.75,
+          "end": 196.41
+        },
+        {
+          "text": "a",
+          "start": 196.41,
+          "end": 196.56
+        },
+        {
+          "text": "un",
+          "start": 196.56,
+          "end": 196.62
+        },
+        {
+          "text": "chien",
+          "start": 196.62,
+          "end": 197.18
+        },
+        {
+          "text": "quel",
+          "start": 197.18,
+          "end": 198.18
+        },
+        {
+          "text": "est",
+          "start": 198.18,
+          "end": 198.3
+        },
+        {
+          "text": "le",
+          "start": 198.3,
+          "end": 198.45
+        },
+        {
+          "text": "nom",
+          "start": 198.45,
+          "end": 198.63
+        },
+        {
+          "text": "du",
+          "start": 198.63,
+          "end": 198.69
+        },
+        {
+          "text": "chien",
+          "start": 198.69,
+          "end": 199.17
+        },
+        {
+          "text": "de",
+          "start": 199.17,
+          "end": 199.35
+        },
+        {
+          "text": "gens",
+          "start": 199.35,
+          "end": 199.62
+        },
+        {
+          "text": "c'est",
+          "start": 199.62,
+          "end": 200.19
+        },
+        {
+          "text": "médor",
+          "start": 200.19,
+          "end": 200.7
+        },
+        {
+          "text": "y",
+          "start": 200.7,
+          "end": 201.51
+        },
+        {
+          "text": "at",
+          "start": 201.51,
+          "end": 201.63
+        },
+        {
+          "text": "il",
+          "start": 201.63,
+          "end": 201.75
+        },
+        {
+          "text": "eu",
+          "start": 201.75,
+          "end": 201.99
+        },
+        {
+          "text": "y",
+          "start": 201.99,
+          "end": 202.32
+        },
+        {
+          "text": "at",
+          "start": 202.32,
+          "end": 202.47
+        },
+        {
+          "text": "il",
+          "start": 202.47,
+          "end": 202.59
+        },
+        {
+          "text": "une",
+          "start": 202.59,
+          "end": 202.89
+        },
+        {
+          "text": "ou",
+          "start": 202.89,
+          "end": 203.37
+        },
+        {
+          "text": "deux",
+          "start": 203.37,
+          "end": 203.67
+        },
+        {
+          "text": "filles",
+          "start": 203.67,
+          "end": 203.88
+        },
+        {
+          "text": "dans",
+          "start": 203.88,
+          "end": 204.21
+        },
+        {
+          "text": "la",
+          "start": 204.21,
+          "end": 204.39
+        },
+        {
+          "text": "famille",
+          "start": 204.39,
+          "end": 204.78
+        },
+        {
+          "text": "il",
+          "start": 204.78,
+          "end": 205.44
+        },
+        {
+          "text": "y",
+          "start": 205.44,
+          "end": 205.56
+        },
+        {
+          "text": "a",
+          "start": 205.56,
+          "end": 205.62
+        },
+        {
+          "text": "deux",
+          "start": 205.62,
+          "end": 205.86
+        },
+        {
+          "text": "filles.",
+          "start": 205.86,
+          "end": 206.16
+        }
+      ]
+    },
+    {
+      "id": "cue-16",
+      "start": 206.16,
+      "end": 220.47,
+      "text": "Dans la famille yat-il six enfants dans la famille non il n'y a pas six enfants dans la famille combien d'enfants y at-il dans la famille il y a quatre enfants dans la famille yat-il.",
+      "words": [
+        {
+          "text": "Dans",
+          "start": 206.16,
+          "end": 206.58
+        },
+        {
+          "text": "la",
+          "start": 206.58,
+          "end": 206.76
+        },
+        {
+          "text": "famille",
+          "start": 206.76,
+          "end": 207.21
+        },
+        {
+          "text": "yat-il",
+          "start": 207.21,
+          "end": 208.08
+        },
+        {
+          "text": "six",
+          "start": 208.08,
+          "end": 208.47
+        },
+        {
+          "text": "enfants",
+          "start": 208.47,
+          "end": 208.65
+        },
+        {
+          "text": "dans",
+          "start": 208.65,
+          "end": 209.13
+        },
+        {
+          "text": "la",
+          "start": 209.13,
+          "end": 209.28
+        },
+        {
+          "text": "famille",
+          "start": 209.28,
+          "end": 209.7
+        },
+        {
+          "text": "non",
+          "start": 209.7,
+          "end": 210.39
+        },
+        {
+          "text": "il",
+          "start": 210.39,
+          "end": 210.78
+        },
+        {
+          "text": "n'y",
+          "start": 210.78,
+          "end": 210.93
+        },
+        {
+          "text": "a",
+          "start": 210.93,
+          "end": 210.99
+        },
+        {
+          "text": "pas",
+          "start": 210.99,
+          "end": 211.2
+        },
+        {
+          "text": "six",
+          "start": 211.2,
+          "end": 211.44
+        },
+        {
+          "text": "enfants",
+          "start": 211.44,
+          "end": 211.62
+        },
+        {
+          "text": "dans",
+          "start": 211.62,
+          "end": 212.04
+        },
+        {
+          "text": "la",
+          "start": 212.04,
+          "end": 212.19
+        },
+        {
+          "text": "famille",
+          "start": 212.19,
+          "end": 212.72
+        },
+        {
+          "text": "combien",
+          "start": 212.72,
+          "end": 213.72
+        },
+        {
+          "text": "d'enfants",
+          "start": 213.72,
+          "end": 213.96
+        },
+        {
+          "text": "y",
+          "start": 213.96,
+          "end": 214.23
+        },
+        {
+          "text": "at-il",
+          "start": 214.23,
+          "end": 214.62
+        },
+        {
+          "text": "dans",
+          "start": 214.62,
+          "end": 214.8
+        },
+        {
+          "text": "la",
+          "start": 214.8,
+          "end": 214.95
+        },
+        {
+          "text": "famille",
+          "start": 214.95,
+          "end": 215.57
+        },
+        {
+          "text": "il",
+          "start": 215.57,
+          "end": 216.57
+        },
+        {
+          "text": "y",
+          "start": 216.57,
+          "end": 216.75
+        },
+        {
+          "text": "a",
+          "start": 216.75,
+          "end": 216.87
+        },
+        {
+          "text": "quatre",
+          "start": 216.87,
+          "end": 217.41
+        },
+        {
+          "text": "enfants",
+          "start": 217.41,
+          "end": 217.71
+        },
+        {
+          "text": "dans",
+          "start": 217.71,
+          "end": 218.46
+        },
+        {
+          "text": "la",
+          "start": 218.46,
+          "end": 218.61
+        },
+        {
+          "text": "famille",
+          "start": 218.61,
+          "end": 219.47
+        },
+        {
+          "text": "yat-il.",
+          "start": 219.47,
+          "end": 220.47
+        }
+      ]
+    },
+    {
+      "id": "cue-17",
+      "start": 220.47,
+      "end": 234.78,
+      "text": "Quatre garçons dans la famille non il n'y a pas quatre garçons dans la famille il y a deux garçons dans la famille nicole at-elle une ou deux soeurs elle a une soeur quel est.",
+      "words": [
+        {
+          "text": "Quatre",
+          "start": 220.47,
+          "end": 220.86
+        },
+        {
+          "text": "garçons",
+          "start": 220.86,
+          "end": 221.31
+        },
+        {
+          "text": "dans",
+          "start": 221.31,
+          "end": 221.52
+        },
+        {
+          "text": "la",
+          "start": 221.52,
+          "end": 221.67
+        },
+        {
+          "text": "famille",
+          "start": 221.67,
+          "end": 222.35
+        },
+        {
+          "text": "non",
+          "start": 222.35,
+          "end": 223.35
+        },
+        {
+          "text": "il",
+          "start": 223.35,
+          "end": 224.07
+        },
+        {
+          "text": "n'y",
+          "start": 224.07,
+          "end": 224.25
+        },
+        {
+          "text": "a",
+          "start": 224.25,
+          "end": 224.31
+        },
+        {
+          "text": "pas",
+          "start": 224.31,
+          "end": 224.55
+        },
+        {
+          "text": "quatre",
+          "start": 224.55,
+          "end": 224.79
+        },
+        {
+          "text": "garçons",
+          "start": 224.79,
+          "end": 225.33
+        },
+        {
+          "text": "dans",
+          "start": 225.33,
+          "end": 225.51
+        },
+        {
+          "text": "la",
+          "start": 225.51,
+          "end": 225.69
+        },
+        {
+          "text": "famille",
+          "start": 225.69,
+          "end": 226.05
+        },
+        {
+          "text": "il",
+          "start": 226.05,
+          "end": 226.68
+        },
+        {
+          "text": "y",
+          "start": 226.68,
+          "end": 226.77
+        },
+        {
+          "text": "a",
+          "start": 226.77,
+          "end": 226.89
+        },
+        {
+          "text": "deux",
+          "start": 226.89,
+          "end": 227.1
+        },
+        {
+          "text": "garçons",
+          "start": 227.1,
+          "end": 227.25
+        },
+        {
+          "text": "dans",
+          "start": 227.25,
+          "end": 227.79
+        },
+        {
+          "text": "la",
+          "start": 227.79,
+          "end": 227.97
+        },
+        {
+          "text": "famille",
+          "start": 227.97,
+          "end": 228.38
+        },
+        {
+          "text": "nicole",
+          "start": 228.38,
+          "end": 229.38
+        },
+        {
+          "text": "at-elle",
+          "start": 229.38,
+          "end": 230.13
+        },
+        {
+          "text": "une",
+          "start": 230.13,
+          "end": 230.37
+        },
+        {
+          "text": "ou",
+          "start": 230.37,
+          "end": 230.76
+        },
+        {
+          "text": "deux",
+          "start": 230.76,
+          "end": 231.03
+        },
+        {
+          "text": "soeurs",
+          "start": 231.03,
+          "end": 231.53
+        },
+        {
+          "text": "elle",
+          "start": 231.53,
+          "end": 232.53
+        },
+        {
+          "text": "a",
+          "start": 232.53,
+          "end": 232.68
+        },
+        {
+          "text": "une",
+          "start": 232.68,
+          "end": 233.04
+        },
+        {
+          "text": "soeur",
+          "start": 233.04,
+          "end": 233.69
+        },
+        {
+          "text": "quel",
+          "start": 233.69,
+          "end": 234.69
+        },
+        {
+          "text": "est.",
+          "start": 234.69,
+          "end": 234.78
+        }
+      ]
+    },
+    {
+      "id": "cue-18",
+      "start": 234.78,
+      "end": 237.92,
+      "text": "Le nom de la soeur de nichols et yvonne.",
+      "words": [
+        {
+          "text": "Le",
+          "start": 234.78,
+          "end": 234.93
+        },
+        {
+          "text": "nom",
+          "start": 234.93,
+          "end": 235.14
+        },
+        {
+          "text": "de",
+          "start": 235.14,
+          "end": 235.38
+        },
+        {
+          "text": "la",
+          "start": 235.38,
+          "end": 235.5
+        },
+        {
+          "text": "soeur",
+          "start": 235.5,
+          "end": 235.83
+        },
+        {
+          "text": "de",
+          "start": 235.83,
+          "end": 236.28
+        },
+        {
+          "text": "nichols",
+          "start": 236.28,
+          "end": 236.94
+        },
+        {
+          "text": "et",
+          "start": 236.94,
+          "end": 237.57
+        },
+        {
+          "text": "yvonne.",
+          "start": 237.57,
+          "end": 237.92
+        }
+      ]
+    }
+  ]
+}

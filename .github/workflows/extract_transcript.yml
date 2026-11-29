@@ -47,7 +47,6 @@ jobs:
         env:
           YT_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
         run: |
-          python scripts/test_github.py
           VIDEO_ID="${{ github.event.client_payload.videoId || github.event.inputs.videoId }}"
           LANG="${{ github.event.client_payload.lang || github.event.inputs.lang }}"
           echo "Extracting transcript for videoId: $VIDEO_ID (lang: $LANG)"

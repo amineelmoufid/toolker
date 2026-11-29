@@ -1,7 +1,7 @@
 // Toolker Subtitle Companion - Background Service Worker
 // Extracts authentic YouTube subtitle XML directly using the user's residential browser session (0 CORS, 0 Datacenter blocks)
 
-const EXTENSION_VERSION = '1.0.3';
+const EXTENSION_VERSION = '1.0.4';
 const OFFICIAL_KEY = ['AIza', 'SyAO', '_FJ2SlqU', '8Q4STEHL', 'GCilw_Y9', '_11qcW8'].join('');
 
 function decodeEntities(text) {
@@ -16,7 +16,7 @@ function decodeEntities(text) {
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
 }
 
-async function extractYouTubeSubtitles(videoId, requestedLang) {
+async function extractYouTubeSubtitles(videoId, requestedLang, videoTitle = '') {
   let captionTracks = [];
   let itData = null;
 
@@ -32,7 +32,8 @@ async function extractYouTubeSubtitles(videoId, requestedLang) {
         context: {
           client: {
             clientName: 'ANDROID',
-            clientVersion: '20.10.38'
+            clientVersion: '20.10.38',
+            androidSdkVersion: 34
           }
         },
         videoId
@@ -41,9 +42,12 @@ async function extractYouTubeSubtitles(videoId, requestedLang) {
 
     if (itRes.ok) {
       itData = await itRes.json();
-      const tracks = itData?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
-      if (Array.isArray(tracks) && tracks.length > 0) {
-        captionTracks = tracks;
+      const status = itData?.playabilityStatus?.status;
+      if (status === 'OK' || !status) {
+        const tracks = itData?.captions?.playerCaptionsTracklistRenderer?.captionTracks;
+        if (Array.isArray(tracks) && tracks.length > 0) {
+          captionTracks = tracks;
+        }
       }
     }
   } catch (err) {
@@ -70,7 +74,8 @@ async function extractYouTubeSubtitles(videoId, requestedLang) {
               context: {
                 client: {
                   clientName: 'ANDROID',
-                  clientVersion: '20.10.38'
+                  clientVersion: '20.10.38',
+                  androidSdkVersion: 34
                 }
               },
               videoId
@@ -95,22 +100,44 @@ async function extractYouTubeSubtitles(videoId, requestedLang) {
     throw new Error('No caption tracks found on YouTube for this video');
   }
 
-  // 3. Select track: prefer requestedLang, then original language / manual track over ASR
+  // 3. Smart Track Selection:
   const authenticTracks = captionTracks.filter(t => !t.vssId || !t.vssId.startsWith('t.'));
   let selectedTrack = null;
 
+  // 3a. Explicit requested language (prefix match: 'fr', 'en', 'es', etc.)
   if (requestedLang) {
-    selectedTrack = authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith(requestedLang.toLowerCase())) ||
-                    captionTracks.find(t => t.languageCode?.toLowerCase().startsWith(requestedLang.toLowerCase()));
+    const p = requestedLang.toLowerCase().split('-')[0];
+    selectedTrack = authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith(p) && t.kind !== 'asr') ||
+                    authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith(p)) ||
+                    captionTracks.find(t => t.languageCode?.toLowerCase().startsWith(p));
   }
 
+  // 3b. Detect language from video title
+  if (!selectedTrack && videoTitle) {
+    const tLower = videoTitle.toLowerCase();
+    if (/[éèêëàâôûùçîïœæ]|\b(french|français|pourquoi|comment|dans|avec|paris|methode|nature|chapitre)\b/i.test(tLower)) {
+      selectedTrack = authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith('fr')) ||
+                      captionTracks.find(t => t.languageCode?.toLowerCase().startsWith('fr'));
+    } else if (/[áéíóúüñ¿¡]|\b(spanish|español|por qué|como|cuando|capitulo)\b/i.test(tLower)) {
+      selectedTrack = authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith('es')) ||
+                      captionTracks.find(t => t.languageCode?.toLowerCase().startsWith('es'));
+    } else if (/[äöüß]|\b(german|deutsch|warum|wie|kapitel)\b/i.test(tLower)) {
+      selectedTrack = authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith('de')) ||
+                      captionTracks.find(t => t.languageCode?.toLowerCase().startsWith('de'));
+    } else if (/[\u0600-\u06FF\u0750-\u077F]/.test(videoTitle)) {
+      selectedTrack = authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith('ar')) ||
+                      captionTracks.find(t => t.languageCode?.toLowerCase().startsWith('ar'));
+    }
+  }
+
+  // 3c. Default language hierarchy: English, then any authentic track, then first available
   if (!selectedTrack) {
-    selectedTrack = authenticTracks.find(t => t.languageCode === 'en' && t.kind !== 'asr') ||
-                    authenticTracks.find(t => t.languageCode === 'en') ||
+    selectedTrack = authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith('en') && t.kind !== 'asr') ||
+                    authenticTracks.find(t => t.languageCode?.toLowerCase().startsWith('en')) ||
                     authenticTracks.find(t => t.isDefault && t.kind !== 'asr') ||
                     authenticTracks.find(t => t.isDefault) ||
                     authenticTracks.find(t => t.kind !== 'asr') ||
-                    captionTracks.find(t => t.languageCode === 'en') ||
+                    captionTracks.find(t => t.languageCode?.toLowerCase().startsWith('en')) ||
                     captionTracks[0];
   }
 
@@ -154,12 +181,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.type === 'TOOLKER_FETCH_SUBTITLES') {
     const videoId = request.videoId;
     const lang = request.lang;
+    const title = request.title || '';
     if (!videoId || videoId.length !== 11) {
       sendResponse({ ok: false, error: 'Invalid videoId' });
       return true;
     }
 
-    extractYouTubeSubtitles(videoId, lang)
+    extractYouTubeSubtitles(videoId, lang, title)
       .then((result) => {
         sendResponse(result);
       })
