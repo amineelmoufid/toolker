@@ -316,13 +316,13 @@ def detect_lang_from_title(video_title):
     if not video_title:
         return None
     v_lower = video_title.lower()
-    if re.search(r'[éèêëàâôûùçîïœæ]|\b(french|français|pourquoi|comment|quand|dans|avec|pour|sens|mal|sans|raison|le|la|les|un|une|des|du|qui|que)\b', v_lower):
+    if re.search(r'[éèêëàâôûùçîïœæ]|\b(french|français|pourquoi|avec|une|chapitre|bonjour|aujourd)\b', v_lower):
         return 'fr'
     if re.search(r'[\u0600-\u06FF\u0750-\u077F]', video_title):
         return 'ar'
-    if re.search(r'[áéíóúüñ¿¡]|\b(spanish|español|por qué|como|cuando|en|con|para|el|la|los|las|un|una|del)\b', v_lower):
+    if re.search(r'[áéíóúüñ¿¡]|\b(spanish|español|por qué|cuando|cómo|qué)\b', v_lower):
         return 'es'
-    if re.search(r'[äöüß]|\b(german|deutsch|warum|wie|der|die|das|und|mit)\b', v_lower):
+    if re.search(r'[äöüß]|\b(german|deutsch|warum|nicht)\b', v_lower):
         return 'de'
     return None
 
@@ -341,10 +341,6 @@ def select_best_innertube_track(caption_tracks, audio_tracks=None, preferred_lan
     if audio_tracks and isinstance(audio_tracks, list) and len(audio_tracks) > 0:
         idx = default_audio_track_index if isinstance(default_audio_track_index, int) and 0 <= default_audio_track_index < len(audio_tracks) else 0
         def_audio = audio_tracks[idx]
-        def_cap_idx = def_audio.get('defaultCaptionTrackIndex')
-        if isinstance(def_cap_idx, int) and 0 <= def_cap_idx < len(caption_tracks):
-            return caption_tracks[def_cap_idx]
-
         audio_track_id = def_audio.get('audioTrackId', '')
         if audio_track_id:
             audio_lang = audio_track_id.split('.')[0].split('-')[0].lower()
@@ -353,8 +349,12 @@ def select_best_innertube_track(caption_tracks, audio_tracks=None, preferred_lan
                 if match:
                     return match
 
+        def_cap_idx = def_audio.get('defaultCaptionTrackIndex')
+        if isinstance(def_cap_idx, int) and 0 <= def_cap_idx < len(caption_tracks):
+            return caption_tracks[def_cap_idx]
+
         indices = def_audio.get('captionTrackIndices', [])
-        if indices and isinstance(indices, list) and isinstance(indices[0], int) and 0 <= indices[0] < len(caption_tracks):
+        if indices and isinstance(indices, list) and len(indices) == 1 and isinstance(indices[0], int) and 0 <= indices[0] < len(caption_tracks):
             return caption_tracks[indices[0]]
 
     # 3. Detect from video title
@@ -899,16 +899,13 @@ def extract_video(vid, preferred_lang=None, output_dir="public/transcripts"):
     except Exception:
         pass
 
-    if not preferred_lang and video_title:
-        preferred_lang = detect_lang_from_title(video_title)
-
     print(f"--> Extracting transcript for YouTube ID: {vid} (title: '{video_title}', preferred: {preferred_lang})")
 
     sentences = None
     lang_code = preferred_lang or "en"
     track_kind = "standard"
 
-    # Engine 1: Native Mobile/Web InnerTube API
+    # Engine 1: Native Mobile/Web InnerTube API (let audioTracks[defaultAudioTrackIndex] take priority over title heuristics)
     it_sentences, it_lang, it_kind, effective_title = extract_with_innertube(vid, preferred_lang, video_title)
     if effective_title and not video_title:
         video_title = effective_title
@@ -917,9 +914,11 @@ def extract_video(vid, preferred_lang=None, output_dir="public/transcripts"):
         lang_code = it_lang or lang_code
         track_kind = it_kind or track_kind
 
+    fallback_lang = preferred_lang or detect_lang_from_title(video_title)
+
     # Engine 2: Hardened yt-dlp (uses modern defaults + local bgutil-ytdlp-pot-provider if running)
     if not sentences or len(sentences) == 0:
-        ytdlp_sentences, ytdlp_lang = extract_with_ytdlp(vid, preferred_lang)
+        ytdlp_sentences, ytdlp_lang = extract_with_ytdlp(vid, fallback_lang)
         if ytdlp_sentences and len(ytdlp_sentences) > 0:
             sentences = ytdlp_sentences
             lang_code = ytdlp_lang or lang_code
@@ -927,7 +926,7 @@ def extract_video(vid, preferred_lang=None, output_dir="public/transcripts"):
 
     # Engine 3: youtube_transcript_api (fallback for residential / proxies)
     if not sentences or len(sentences) == 0:
-        ytta_sentences, ytta_lang, ytta_kind = extract_with_youtube_transcript_api(vid, preferred_lang)
+        ytta_sentences, ytta_lang, ytta_kind = extract_with_youtube_transcript_api(vid, fallback_lang)
         if ytta_sentences and len(ytta_sentences) > 0:
             sentences = ytta_sentences
             lang_code = ytta_lang or lang_code
@@ -935,7 +934,7 @@ def extract_video(vid, preferred_lang=None, output_dir="public/transcripts"):
 
     # Engine 4: Gemini multimodal YouTube video transcription fallback
     if not sentences or len(sentences) == 0:
-        ai_sentences, ai_lang, ai_kind = extract_with_gemini(vid, preferred_lang, video_title)
+        ai_sentences, ai_lang, ai_kind = extract_with_gemini(vid, fallback_lang, video_title)
         if ai_sentences and len(ai_sentences) > 0:
             sentences = ai_sentences
             lang_code = ai_lang or lang_code
