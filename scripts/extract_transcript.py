@@ -779,7 +779,8 @@ def extract_with_gemini(vid, preferred_lang=None, video_title=""):
         '"segments": [{"start": 0.0, "end": 4.2, "text": "Spoken sentence here."}]}'
     )
 
-    models_to_try = ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+    models_to_try = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-2.5-flash"]
+    retry_delays = [2, 5]
     payload = {
         "contents": [{
             "parts": [
@@ -802,84 +803,93 @@ def extract_with_gemini(vid, preferred_lang=None, video_title=""):
 
     for model in models_to_try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        try:
-            req = urllib.request.Request(
-                url,
-                data=body_bytes,
-                headers={"Content-Type": "application/json"}
-            )
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+        for attempt in range(len(retry_delays) + 1):
+            try:
+                req = urllib.request.Request(
+                    url,
+                    data=body_bytes,
+                    headers={"Content-Type": "application/json"}
+                )
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
 
-            raw_output = (
-                data.get("candidates", [{}])[0]
-                .get("content", {})
-                .get("parts", [{}])[0]
-                .get("text", "")
-            )
-            parsed = _parse_gemini_json(raw_output)
-            if not parsed:
-                print(f"    [Gemini:{model}] Could not parse JSON response.")
-                continue
+                raw_output = (
+                    data.get("candidates", [{}])[0]
+                    .get("content", {})
+                    .get("parts", [{}])[0]
+                    .get("text", "")
+                )
+                parsed = _parse_gemini_json(raw_output)
+                if not parsed:
+                    print(f"    [Gemini:{model}] Could not parse JSON response.")
+                    break
 
-            detected_lang = preferred_lang or "en"
-            if isinstance(parsed, dict):
-                raw_lang = str(parsed.get("language") or "").strip().lower()
-                if re.match(r'^[a-z]{2,3}(-[a-z0-9]+)?$', raw_lang):
-                    detected_lang = raw_lang.split('-')[0]
-                segments = parsed.get("segments", [])
-            elif isinstance(parsed, list):
-                segments = parsed
-            else:
-                segments = []
+                detected_lang = preferred_lang or "en"
+                if isinstance(parsed, dict):
+                    raw_lang = str(parsed.get("language") or "").strip().lower()
+                    if re.match(r'^[a-z]{2,3}(-[a-z0-9]+)?$', raw_lang):
+                        detected_lang = raw_lang.split('-')[0]
+                    segments = parsed.get("segments", [])
+                elif isinstance(parsed, list):
+                    segments = parsed
+                else:
+                    segments = []
 
-            if not isinstance(segments, list) or not segments:
-                print(f"    [Gemini:{model}] Returned 0 segments.")
-                continue
+                if not isinstance(segments, list) or not segments:
+                    print(f"    [Gemini:{model}] Returned 0 segments.")
+                    break
 
-            sentences = []
-            for idx, item in enumerate(segments):
-                if not isinstance(item, dict):
+                sentences = []
+                for idx, item in enumerate(segments):
+                    if not isinstance(item, dict):
+                        continue
+                    text = str(item.get("text") or "").strip()
+                    if not text or re.fullmatch(r'[.\s…\-]+', text):
+                        continue
+                    if (text.startswith('[') and text.endswith(']')) or (text.startswith('(') and text.endswith(')')):
+                        continue
+                    try:
+                        start = round(max(0.0, float(item.get("start", 0))), 2)
+                    except Exception:
+                        start = round(idx * 4.0, 2)
+                    try:
+                        end = round(float(item.get("end", start + 3.0)), 2)
+                    except Exception:
+                        end = round(start + 3.0, 2)
+
+                    if sentences and start < sentences[-1]["end"]:
+                        start = sentences[-1]["end"]
+                    end = max(end, round(start + 0.5, 2))
+
+                    words = interpolate_words(text, start, end)
+                    if not words:
+                        continue
+                    sentences.append({
+                        "id": f"cue-{len(sentences) + 1}",
+                        "start": start,
+                        "end": max(end, words[-1]["end"]),
+                        "text": text,
+                        "words": words
+                    })
+
+                if sentences:
+                    print(f"    ✓ Successfully transcribed {len(sentences)} sentences via Gemini [{model}] (lang: {detected_lang})")
+                    return sentences, detected_lang, "ai_gemini"
+                break
+
+            except urllib.error.HTTPError as e:
+                err_preview = e.read().decode("utf-8", errors="ignore")[:200]
+                print(f"    [Gemini:{model}] HTTP {e.code} (attempt {attempt + 1}/{len(retry_delays) + 1}): {err_preview}")
+                if e.code in (429, 503) and attempt < len(retry_delays):
+                    delay = retry_delays[attempt]
+                    print(f"    [Gemini:{model}] Transient HTTP {e.code}; retrying in {delay}s...")
+                    time.sleep(delay)
                     continue
-                text = str(item.get("text") or "").strip()
-                if not text or re.fullmatch(r'[.\s…\-]+', text):
-                    continue
-                if (text.startswith('[') and text.endswith(']')) or (text.startswith('(') and text.endswith(')')):
-                    continue
-                try:
-                    start = round(max(0.0, float(item.get("start", 0))), 2)
-                except Exception:
-                    start = round(idx * 4.0, 2)
-                try:
-                    end = round(float(item.get("end", start + 3.0)), 2)
-                except Exception:
-                    end = round(start + 3.0, 2)
-
-                if sentences and start < sentences[-1]["end"]:
-                    start = sentences[-1]["end"]
-                end = max(end, round(start + 0.5, 2))
-
-                words = interpolate_words(text, start, end)
-                if not words:
-                    continue
-                sentences.append({
-                    "id": f"cue-{len(sentences) + 1}",
-                    "start": start,
-                    "end": max(end, words[-1]["end"]),
-                    "text": text,
-                    "words": words
-                })
-
-            if sentences:
-                print(f"    ✓ Successfully transcribed {len(sentences)} sentences via Gemini [{model}] (lang: {detected_lang})")
-                return sentences, detected_lang, "ai_gemini"
-
-        except urllib.error.HTTPError as e:
-            err_preview = e.read().decode("utf-8", errors="ignore")[:200]
-            print(f"    [Gemini:{model}] HTTP {e.code}: {err_preview}")
-        except Exception as e:
-            err_str = str(e).replace(api_key, "***") if api_key else str(e)
-            print(f"    [Gemini:{model}] notice: {err_str}")
+                break
+            except Exception as e:
+                err_str = str(e).replace(api_key, "***") if api_key else str(e)
+                print(f"    [Gemini:{model}] notice: {err_str}")
+                break
 
     return None, None, None
 
