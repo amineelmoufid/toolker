@@ -280,98 +280,105 @@ Return ONLY a valid JSON array of objects with these exact keys:
 - "text": string (exact spoken dialogue in the video's original language)
 - "language": string (ISO 639-1 code such as "fr", "en", "ar", "es", "de")`;
 
-  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.7-flash'];
+  const models = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-2.5-flash'];
   const timeoutMs = opts.timeoutMs ?? 25000;
   let lastError = 'Gemini transcription failed';
 
   for (const model of models) {
-    try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(timeoutMs),
-        body: JSON.stringify({
-          contents: [{
-            parts: [
-              { fileData: { fileUri: youtubeUrl, mimeType: 'video/*' } },
-              { text: prompt }
-            ]
-          }],
-          generationConfig: {
-            temperature: 0.1,
-            maxOutputTokens: 16384,
-            responseMimeType: 'application/json'
-          }
-        })
-      });
-
-      if (!res.ok) {
-        const errBody = await res.text().catch(() => '');
-        lastError = `Model ${model} returned ${res.status}: ${errBody.slice(0, 200)}`;
-        continue;
-      }
-
-      const data: any = await res.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      const parsed = repairJsonArray(rawText);
-      if (!parsed || parsed.length === 0) {
-        lastError = `Model ${model} returned empty or unparseable subtitle array`;
-        continue;
-      }
-
-      const subtitles: any[] = [];
-      let detectedLang = opts.lang || '';
-
-      for (let idx = 0; idx < parsed.length; idx++) {
-        const item = parsed[idx];
-        const text = String(item?.text || '').trim();
-        if (!text) continue;
-
-        const rawStart = typeof item.start === 'number' ? item.start : parseFloat(item.start);
-        const start = Number.isFinite(rawStart) ? Math.max(0, Math.round(rawStart * 100) / 100) : idx * 4.0;
-        const rawEnd = typeof item.end === 'number' ? item.end : parseFloat(item.end);
-        const endCandidate = Number.isFinite(rawEnd) ? Math.round(rawEnd * 100) / 100 : start + 3.5;
-        const end = Math.max(endCandidate, Math.round((start + 0.5) * 100) / 100);
-
-        if (!detectedLang && typeof item.language === 'string' && item.language.trim()) {
-          detectedLang = item.language.trim().toLowerCase().split('-')[0];
-        }
-
-        subtitles.push({
-          id: `ai-yt-${subtitles.length + 1}`,
-          start,
-          end,
-          text,
-          words: interpolateWords(text, start, end)
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: AbortSignal.timeout(timeoutMs),
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { fileData: { fileUri: youtubeUrl, mimeType: 'video/*' } },
+                { text: prompt }
+              ]
+            }],
+            generationConfig: {
+              temperature: 0.1,
+              maxOutputTokens: 16384,
+              responseMimeType: 'application/json'
+            }
+          })
         });
-      }
 
-      if (subtitles.length === 0) {
-        lastError = `Model ${model} produced 0 non-empty cues`;
-        continue;
-      }
-
-      // Normalize sequential non-overlapping boundaries
-      for (let i = 0; i < subtitles.length - 1; i++) {
-        if (subtitles[i].end > subtitles[i + 1].start) {
-          subtitles[i].end = Math.max(subtitles[i].start + 0.2, subtitles[i + 1].start);
+        if (!res.ok) {
+          const errBody = await res.text().catch(() => '');
+          lastError = `Model ${model} returned ${res.status}: ${errBody.slice(0, 200)}`;
+          if ((res.status === 503 || res.status === 429) && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 1500));
+            continue;
+          }
+          break;
         }
-      }
 
-      const title = opts.title || await fetchYouTubeTitle(videoId);
-      return {
-        ok: true,
-        videoId,
-        title,
-        language: detectedLang || 'en',
-        trackKind: 'ai_gemini',
-        source: 'gemini_ai',
-        model,
-        subtitles
-      };
-    } catch (err: any) {
-      lastError = err?.message || `Model ${model} request error`;
+        const data: any = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const parsed = repairJsonArray(rawText);
+        if (!parsed || parsed.length === 0) {
+          lastError = `Model ${model} returned empty or unparseable subtitle array`;
+          break;
+        }
+
+        const subtitles: any[] = [];
+        let detectedLang = opts.lang || '';
+
+        for (let idx = 0; idx < parsed.length; idx++) {
+          const item = parsed[idx];
+          const text = String(item?.text || '').trim();
+          if (!text) continue;
+
+          const rawStart = typeof item.start === 'number' ? item.start : parseFloat(item.start);
+          const start = Number.isFinite(rawStart) ? Math.max(0, Math.round(rawStart * 100) / 100) : idx * 4.0;
+          const rawEnd = typeof item.end === 'number' ? item.end : parseFloat(item.end);
+          const endCandidate = Number.isFinite(rawEnd) ? Math.round(rawEnd * 100) / 100 : start + 3.5;
+          const end = Math.max(endCandidate, Math.round((start + 0.5) * 100) / 100);
+
+          if (!detectedLang && typeof item.language === 'string' && item.language.trim()) {
+            detectedLang = item.language.trim().toLowerCase().split('-')[0];
+          }
+
+          subtitles.push({
+            id: `ai-yt-${subtitles.length + 1}`,
+            start,
+            end,
+            text,
+            words: interpolateWords(text, start, end)
+          });
+        }
+
+        if (subtitles.length === 0) {
+          lastError = `Model ${model} produced 0 non-empty cues`;
+          break;
+        }
+
+        // Normalize sequential non-overlapping boundaries
+        for (let i = 0; i < subtitles.length - 1; i++) {
+          if (subtitles[i].end > subtitles[i + 1].start) {
+            subtitles[i].end = Math.max(subtitles[i].start + 0.2, subtitles[i + 1].start);
+          }
+        }
+
+        const title = opts.title || await fetchYouTubeTitle(videoId);
+        return {
+          ok: true,
+          videoId,
+          title,
+          language: detectedLang || 'en',
+          trackKind: 'ai_gemini',
+          source: 'gemini_ai',
+          model,
+          subtitles
+        };
+      } catch (err: any) {
+        lastError = err?.message || `Model ${model} request error`;
+        break;
+      }
     }
   }
 
