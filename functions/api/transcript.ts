@@ -249,7 +249,9 @@ function extractAudioMetadata(renderer: any): {
     if (defAudio.audioTrackId) {
       detectedAudioLang = defAudio.audioTrackId.split('.')[0].split('-')[0].toLowerCase();
     }
-    if (Array.isArray(defAudio.captionTrackIndices) && defAudio.captionTrackIndices.length > 0) {
+    if (typeof defAudio.defaultCaptionTrackIndex === 'number') {
+      primaryCaptionIdxFromAudio = defAudio.defaultCaptionTrackIndex;
+    } else if (Array.isArray(defAudio.captionTrackIndices) && defAudio.captionTrackIndices.length === 1) {
       primaryCaptionIdxFromAudio = defAudio.captionTrackIndices[0];
     }
   }
@@ -272,21 +274,21 @@ function selectCaptionTrack(
       captionTracks.find((t: any) => t.languageCode?.toLowerCase().startsWith(requestedLang));
   }
 
-  if (!selectedTrack && primaryCaptionIdxFromAudio !== null && captionTracks[primaryCaptionIdxFromAudio]) {
-    selectedTrack = captionTracks[primaryCaptionIdxFromAudio];
-  }
-
   if (!selectedTrack && detectedAudioLang) {
     selectedTrack =
       captionTracks.find((t: any) => t.languageCode?.toLowerCase().startsWith(detectedAudioLang) && t.kind !== 'asr') ||
       captionTracks.find((t: any) => t.languageCode?.toLowerCase().startsWith(detectedAudioLang));
   }
 
+  if (!selectedTrack && primaryCaptionIdxFromAudio !== null && captionTracks[primaryCaptionIdxFromAudio]) {
+    selectedTrack = captionTracks[primaryCaptionIdxFromAudio];
+  }
+
   if (!selectedTrack && videoTitle) {
     const isArabic = /[\u0600-\u06FF\u0750-\u077F]/.test(videoTitle);
-    const isFrench = /[éèêëàâôûùçîïœæ]|\b(french|français|paris|pourquoi|comment|quand|dans|avec|pour|sens|mal|sans|raison|le|la|les|un|une|des|du|qui|que)\b/i.test(videoTitle);
-    const isSpanish = /[áéíóúüñ¿¡]|\b(spanish|español|por qué|como|cuando|en|con|para|el|la|los|las|un|une|del)\b/i.test(videoTitle);
-    const isGerman = /[äöüß]|\b(german|deutsch|warum|wie|wenn|in|mit|für|der|die|das|ein|eine|des|dem|den)\b/i.test(videoTitle);
+    const isFrench = /[éèêëàâôûùçîïœæ]|\b(français|pourquoi|quand|dans|avec|méthode|chapitre|c'est|d'un|l'homme)\b/i.test(videoTitle);
+    const isSpanish = /[áéíóúüñ¿¡]|\b(español|por qué|cuando|cómo|para|sobre|desde)\b/i.test(videoTitle);
+    const isGerman = /[äöüß]|\b(deutsch|warum|wenn|für|über|nicht|eine|einem)\b/i.test(videoTitle);
 
     const titleLang = isArabic ? 'ar' : isFrench ? 'fr' : isSpanish ? 'es' : isGerman ? 'de' : null;
     if (titleLang) {
