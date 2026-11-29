@@ -157,13 +157,14 @@ export const syncRoomClip = async (roomId: string, clip: any) => {
   await set(ref(db, `rooms/${roomId}/clip`), clip);
 };
 
-export const syncRoomAudio = async (roomId: string, audioBase64: string, senderId: string, senderName?: string) => {
+export const syncRoomAudio = async (roomId: string, audioBase64: string, senderId: string, senderName?: string, duration?: number) => {
   if (!roomId || !audioBase64) return;
   const timestamp = Date.now();
   await set(ref(db, `rooms/${roomId}/latestAudio`), {
     audioBase64,
     senderId,
     senderName: senderName || 'Partner',
+    duration: duration || null,
     timestamp
   });
   if (senderId) {
@@ -171,6 +172,7 @@ export const syncRoomAudio = async (roomId: string, audioBase64: string, senderI
       audioBase64,
       senderId,
       senderName: senderName || 'Partner',
+      duration: duration || null,
       timestamp
     });
   }

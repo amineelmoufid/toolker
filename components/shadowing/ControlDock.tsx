@@ -33,6 +33,8 @@ interface ControlDockProps {
   isPartnerRecording?: boolean;
   isPartnerListeningToMyAudio?: boolean;
   partnerAudioProgress?: number;
+  audioPlaybackStartTime?: number;
+  audioPlaybackDuration?: number;
 }
 
 // Mobile Micro-Haptic Vibration Utility
@@ -42,6 +44,91 @@ const triggerHaptic = (pattern: number | number[]) => {
       navigator.vibrate(pattern);
     } catch (_) {}
   }
+};
+
+interface PartnerProgressRingProps {
+  isActive: boolean;
+  startTime?: number;
+  duration?: number;
+}
+
+export const PartnerProgressRing: React.FC<PartnerProgressRingProps> = ({ isActive, startTime, duration }) => {
+  const circleRef = useRef<SVGCircleElement | null>(null);
+  const animRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (animRef.current) {
+      cancelAnimationFrame(animRef.current);
+      animRef.current = null;
+    }
+
+    if (!isActive) {
+      if (circleRef.current) {
+        circleRef.current.style.strokeDashoffset = '119.4px';
+      }
+      return;
+    }
+
+    const start = (startTime && startTime > 0) ? startTime : Date.now();
+    const dur = (duration && duration > 0) ? duration : 3.0;
+
+    const tick = () => {
+      const elapsed = (Date.now() - start) / 1000;
+      const prog = Math.min(1, Math.max(0, elapsed / dur));
+      if (circleRef.current) {
+        circleRef.current.style.strokeDashoffset = `${(119.4 * (1 - prog)).toFixed(2)}px`;
+      }
+      if (prog < 1) {
+        animRef.current = requestAnimationFrame(tick);
+      } else {
+        animRef.current = null;
+      }
+    };
+
+    animRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      if (animRef.current) {
+        cancelAnimationFrame(animRef.current);
+        animRef.current = null;
+      }
+    };
+  }, [isActive, startTime, duration]);
+
+  if (!isActive) return null;
+
+  return (
+    <svg 
+      className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90 origin-center pointer-events-none transform-gpu"
+      viewBox="0 0 44 44"
+      shapeRendering="geometricPrecision"
+    >
+      {/* Background Track Ring */}
+      <circle
+        cx="22"
+        cy="22"
+        r="19"
+        fill="none"
+        stroke="#1c1d20"
+        strokeWidth="2.8"
+        className="opacity-40"
+      />
+      {/* Animated Progress Timeline Ring - direct DOM ref update with 0 CSS transition lag */}
+      <circle
+        ref={circleRef}
+        cx="22"
+        cy="22"
+        r="19"
+        fill="none"
+        stroke="#38bdf8"
+        strokeWidth="3.2"
+        strokeDasharray="119.4"
+        style={{ strokeDashoffset: '119.4px' }}
+        strokeLinecap="round"
+        className="transition-none"
+      />
+    </svg>
+  );
 };
 
 const ControlDock: React.FC<ControlDockProps> = ({
@@ -71,7 +158,9 @@ const ControlDock: React.FC<ControlDockProps> = ({
   isVideoPlayLocked = false,
   isPartnerRecording = false,
   isPartnerListeningToMyAudio = false,
-  partnerAudioProgress = 0
+  partnerAudioProgress = 0,
+  audioPlaybackStartTime,
+  audioPlaybackDuration
 }) => {
   const [isCancelArmed, setIsCancelArmed] = useState(false);
   const startYRef = useRef<number>(0);
@@ -445,36 +534,11 @@ const ControlDock: React.FC<ControlDockProps> = ({
                 }`}
               >
                 {/* SVG Circled Timeline Progress Ring (r=19, Circumference = 2 * PI * 19 = 119.4) */}
-                {(isPlayingPartnerAudio || isPartnerListeningToMyAudio) && (
-                  <svg 
-                    className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90 origin-center pointer-events-none"
-                    viewBox="0 0 44 44"
-                  >
-                    {/* Background Track Ring */}
-                    <circle
-                      cx="22"
-                      cy="22"
-                      r="19"
-                      fill="none"
-                      stroke="#1c1d20"
-                      strokeWidth="2.8"
-                      className="opacity-40"
-                    />
-                    {/* Animated Progress Timeline Ring */}
-                    <circle
-                      cx="22"
-                      cy="22"
-                      r="19"
-                      fill="none"
-                      stroke="#38bdf8"
-                      strokeWidth="3.2"
-                      strokeDasharray="119.4"
-                      strokeDashoffset={119.4 * (1 - Math.min(1, Math.max(0, partnerAudioProgress || 0)))}
-                      strokeLinecap="round"
-                      className="transition-[stroke-dashoffset] duration-75 ease-linear"
-                    />
-                  </svg>
-                )}
+                <PartnerProgressRing 
+                  isActive={!!(isPlayingPartnerAudio || isPartnerListeningToMyAudio)} 
+                  startTime={audioPlaybackStartTime} 
+                  duration={audioPlaybackDuration} 
+                />
 
                 {/* Inner Icon */}
                 {(isPlayingPartnerAudio || isPartnerListeningToMyAudio) ? (

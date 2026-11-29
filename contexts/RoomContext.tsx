@@ -85,7 +85,7 @@ interface RoomContextProps {
   killRoom: () => Promise<void>;
   broadcastAction: (action: RoomAction) => void;
   syncClip: (clip: any) => void;
-  syncAudio: (audioBase64: string) => void;
+  syncAudio: (audioBase64: string, duration?: number) => void;
   syncDictation: (lesson: any) => void;
   syncPlayback: (state: Partial<RoomPlaybackState>) => void;
   lastAction: RoomAction | null;
@@ -524,12 +524,12 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const syncAudio = (audioBase64: string) => {
+  const syncAudio = (audioBase64: string, duration?: number) => {
     if (!roomId || !audioBase64) return;
     const mySenderId = tabSessionIdRef.current;
     const storedName = localStorage.getItem('toolker_device_username') || '';
     const myName = (storedName && storedName.trim()) ? storedName.trim() : 'Partner';
-    syncRoomAudio(roomId, audioBase64, mySenderId, myName);
+    syncRoomAudio(roomId, audioBase64, mySenderId, myName, duration);
   };
 
   const syncDictation = (lesson: any) => {
@@ -571,19 +571,13 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const syncAudioPlayStatus = (isPlaying: boolean, progress: number, duration?: number, startTime?: number) => {
     if (!roomId) return;
-    const now = performance.now();
-    // Throttle progress updates to at most once per 100ms, but ALWAYS send start (progress===0) and stop (!isPlaying || progress===1)
-    if (isPlaying && progress > 0 && progress < 1 && (now - lastAudioStatusBroadcastRef.current) < 100) {
-      return;
-    }
-    lastAudioStatusBroadcastRef.current = now;
     const senderId = tabSessionIdRef.current;
     const payload: RoomAudioPlayStatus = {
       isPlaying,
       progress,
       senderId,
       startTime: startTime || Date.now(),
-      duration,
+      duration: (duration && duration > 0) ? duration : 3.0,
       timestamp: Date.now()
     };
     syncRoomAudioPlayStatus(roomId, payload);

@@ -96,7 +96,8 @@ export function playStandardAudioWithProgress(
   base64OrDataUri: string,
   onProgress?: (progress: number, currentTime: number, duration: number) => void,
   onEnded?: () => void,
-  expectedDuration?: number
+  expectedDuration?: number,
+  onPlayStart?: (startTime: number, duration: number) => void
 ): HTMLAudioElement {
   stopAllAudio();
   const src = base64OrDataUri.startsWith('data:') 
@@ -104,30 +105,17 @@ export function playStandardAudioWithProgress(
     : `data:audio/webm;base64,${base64OrDataUri}`;
   const audio = new Audio(src);
   let animFrameId: number | null = null;
-  let hasResolvedDuration = false;
   let resolvedDuration = (expectedDuration && expectedDuration > 0) ? expectedDuration : 0;
+  let hasNotifiedPlayStart = false;
 
-  // Resolve duration across browsers (including Chrome MediaRecorder WebM Infinity bug)
-  const handleDuration = () => {
+  const handleMetadata = () => {
     if (audio.duration && isFinite(audio.duration) && audio.duration > 0) {
       resolvedDuration = audio.duration;
-      hasResolvedDuration = true;
-    } else if (audio.duration === Infinity && !hasResolvedDuration) {
-      // Chrome MediaRecorder WebM trick: seek to high number to calculate duration, then reset to 0
-      audio.currentTime = 1e101;
-      audio.ontimeupdate = () => {
-        audio.ontimeupdate = null;
-        if (isFinite(audio.duration) && audio.duration > 0) {
-          resolvedDuration = audio.duration;
-          hasResolvedDuration = true;
-        }
-        audio.currentTime = 0;
-      };
     }
   };
 
-  audio.addEventListener('loadedmetadata', handleDuration);
-  audio.addEventListener('durationchange', handleDuration);
+  audio.addEventListener('loadedmetadata', handleMetadata);
+  audio.addEventListener('durationchange', handleMetadata);
 
   const trackProgress = () => {
     if (!audio || audio.paused || audio.ended) {
@@ -145,38 +133,51 @@ export function playStandardAudioWithProgress(
       const prog = Math.min(1, Math.max(0, cur / dur));
       if (onProgress) onProgress(prog, cur, dur);
     } else if (onProgress) {
-      // Even if duration is resolving, report current playback activity
       onProgress(0, audio.currentTime, 0);
     }
 
-    // Keep RAF loop running continuously during playback
     animFrameId = requestAnimationFrame(trackProgress);
   };
 
   const cleanup = () => {
     if (animFrameId) cancelAnimationFrame(animFrameId);
     animFrameId = null;
+    audio.removeEventListener('loadedmetadata', handleMetadata);
+    audio.removeEventListener('durationchange', handleMetadata);
+    audio.onplay = null;
+    audio.onended = null;
+    audio.onerror = null;
+    audio.onpause = null;
   };
 
   audio.onplay = () => {
+    if (!hasNotifiedPlayStart) {
+      hasNotifiedPlayStart = true;
+      const dur = resolvedDuration || expectedDuration || (isFinite(audio.duration) ? audio.duration : 0) || 3.0;
+      if (onPlayStart) onPlayStart(Date.now(), dur);
+    }
     if (!animFrameId) {
       animFrameId = requestAnimationFrame(trackProgress);
     }
   };
+
   audio.onended = () => {
     cleanup();
     if (onProgress) onProgress(1, resolvedDuration || audio.duration || 0, resolvedDuration || audio.duration || 0);
     if (onEnded) onEnded();
     globalAudio = null;
   };
+
   audio.onerror = (e) => {
     cleanup();
     console.warn("Audio playback error:", e);
     if (onEnded) onEnded();
     globalAudio = null;
   };
+
   audio.onpause = () => {
-    cleanup();
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    animFrameId = null;
   };
 
   const playPromise = audio.play();
