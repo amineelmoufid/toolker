@@ -30,7 +30,7 @@ if build_res.returncode != 0:
 
 print("\nStep 2: Deploying to Cloudflare Pages (toolker, branch: main)...")
 deploy_res = subprocess.run(
-    ["npx.cmd", "wrangler", "pages", "deploy", "dist", "--project-name", "toolker", "--branch", "main"],
+    ["npx.cmd", "wrangler", "pages", "deploy", "dist", "--project-name", "toolker", "--branch", "main", "--commit-dirty=true"],
     env=env,
     capture_output=True,
     text=True
