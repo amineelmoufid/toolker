@@ -1,10 +1,17 @@
 /**
  * Cloudflare Pages Function: /api/gemini
  * Serverless edge proxy for Google Gemini API.
- * Transforms text into deep cognitive micro-games, quizzes, and 3D flashcards.
+ * Supports:
+ *   1. mode: 'transcribe' -> Native YouTube video transcription via Gemini fileData + durable KV caching
+ *   2. Default -> Transforms text into deep cognitive micro-games, quizzes, and 3D flashcards
  */
 
-const DEFAULT_API_KEY = ['AQ.Ab8RN6LGwvK6dI6u', 'Oy-XPICcI_xq3TBcb2V', 'lB1xrtutNLQoYIg'].join('');
+import {
+  extractVideoId,
+  readTranscriptFromKV,
+  transcribeYouTubeWithGeminiEdge,
+  writeTranscriptToKV
+} from './_shared';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -322,6 +329,82 @@ function normalizeGameData(data) {
   };
 }
 
+async function handleTranscribeMode(context, body, apiKey) {
+  const videoId = extractVideoId(body.videoId || body.v || body.youtubeUrl || body.url);
+  if (!videoId) {
+    return new Response(JSON.stringify({
+      ok: false,
+      success: false,
+      error: 'Valid YouTube videoId or youtubeUrl is required'
+    }), {
+      status: 400,
+      headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+    });
+  }
+
+  if (!body.force) {
+    const cached = await readTranscriptFromKV(context.env, videoId);
+    if (cached) {
+      return new Response(JSON.stringify({
+        ...cached,
+        success: true,
+        cached: true
+      }), {
+        status: 200,
+        headers: { ...CORS_HEADERS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+      });
+    }
+  }
+
+  const result = await transcribeYouTubeWithGeminiEdge(context.env, videoId, {
+    apiKey,
+    youtubeUrl: body.youtubeUrl || body.url,
+    lang: body.lang,
+    title: body.title,
+    timeoutMs: 50000
+  });
+
+  if (!result.ok) {
+    return new Response(JSON.stringify({
+      ok: false,
+      success: false,
+      videoId,
+      error: result.error || 'Gemini video transcription failed'
+    }), {
+      status: 502,
+      headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+    });
+  }
+
+  const payload = {
+    ok: true,
+    videoId: result.videoId,
+    title: result.title,
+    language: result.language,
+    trackKind: result.trackKind,
+    source: result.source,
+    subtitles: result.subtitles
+  };
+
+  if (context.waitUntil) {
+    context.waitUntil(writeTranscriptToKV(context.env, videoId, payload));
+  } else {
+    await writeTranscriptToKV(context.env, videoId, payload);
+  }
+
+  return new Response(JSON.stringify({
+    ...payload,
+    success: true
+  }), {
+    status: 200,
+    headers: {
+      ...CORS_HEADERS,
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store'
+    }
+  });
+}
+
 export async function onRequestOptions() {
   return new Response(null, {
     status: 204,
@@ -340,6 +423,23 @@ export async function onRequestPost(context) {
       body = JSON.parse(text);
     }
 
+    const headerKey = context.request.headers.get('x-gemini-api-key');
+    const apiKey = headerKey || body.apiKey || context.env?.GEMINI_API_KEY;
+    if (!apiKey) {
+      return new Response(JSON.stringify({
+        ok: false,
+        success: false,
+        error: 'GEMINI_API_KEY secret is not configured'
+      }), {
+        status: 500,
+        headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+      });
+    }
+
+    if (body.mode === 'transcribe') {
+      return await handleTranscribeMode(context, body, apiKey);
+    }
+
     const inputText = (body.text || '').trim();
     if (!inputText) {
       return new Response(JSON.stringify({ error: 'Text parameter is required' }), {
@@ -348,9 +448,7 @@ export async function onRequestPost(context) {
       });
     }
 
-    const apiKey = body.apiKey || context.env?.GEMINI_API_KEY || DEFAULT_API_KEY;
     const depth = body.difficulty === 'sprint' ? 'Fast Sprint' : 'Deep Critical Thinking';
-
     const prompt = buildPrompt(inputText, depth, body.lang || 'en');
 
     // Prioritize high-throughput, healthy models with 65k output token limits

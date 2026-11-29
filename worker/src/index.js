@@ -3,7 +3,7 @@ export default {
     const url = new URL(request.url);
     url.hostname = "toolker.pages.dev";
     url.protocol = "https:";
-    
+
     const headers = new Headers(request.headers);
     headers.set("Host", "toolker.pages.dev");
     headers.set("X-Forwarded-Host", request.headers.get("Host") || "toolker.stratom.bond");
@@ -17,7 +17,12 @@ export default {
     });
 
     const response = await fetch(forwardRequest);
-    if (response.status === 404 && !url.pathname.includes('.')) {
+    if (
+      response.status === 404 &&
+      !url.pathname.startsWith('/api/') &&
+      !url.pathname.startsWith('/transcripts/') &&
+      !url.pathname.includes('.')
+    ) {
       url.pathname = '/index.html';
       const fallbackRequest = new Request(url.toString(), {
         method: 'GET',
@@ -28,4 +33,3 @@ export default {
     return response;
   },
 };
-

@@ -5,18 +5,24 @@
  * settings, text, and reading position as last used.
  */
 
-const CF_ACCOUNT_ID = '02d88df98215d52ab16f6c4910b35cf3';
-const CF_KV_NAMESPACE_ID = '351358fd91ef4d6883dceaeb9e8333d8';
-const c1 = 'cfat_Mwz';
-const c2 = 'MBCGAhY78J3svcEUbi';
-const c3 = 'SP2KBciw41FCRN1Ki7U08c28666';
-const CF_API_TOKEN = [c1, c2, c3].join('');
+const DEFAULT_CF_ACCOUNT_ID = '02d88df98215d52ab16f6c4910b35cf3';
+const DEFAULT_CF_KV_NAMESPACE_ID = '351358fd91ef4d6883dceaeb9e8333d8';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type',
 };
+
+function getRestKvConfig(context) {
+  const accountId = context.env?.SYNC_CF_ACCOUNT_ID || DEFAULT_CF_ACCOUNT_ID;
+  const namespaceId = context.env?.SYNC_CF_KV_NAMESPACE_ID || DEFAULT_CF_KV_NAMESPACE_ID;
+  const apiToken = context.env?.SYNC_CF_API_TOKEN || context.env?.CF_API_TOKEN;
+  if (!apiToken) {
+    throw new Error('SYNC_CF_API_TOKEN secret is not configured');
+  }
+  return { accountId, namespaceId, apiToken };
+}
 
 async function readFromKV(context, key) {
   // 1. Try native Pages KV binding if configured
@@ -29,11 +35,12 @@ async function readFromKV(context, key) {
     }
   }
 
-  // 2. Direct Cloudflare REST API fallback
-  const getUrl = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/storage/kv/namespaces/${CF_KV_NAMESPACE_ID}/values/${encodeURIComponent(key)}`;
+  // 2. Direct Cloudflare REST API fallback using encrypted secret
+  const { accountId, namespaceId, apiToken } = getRestKvConfig(context);
+  const getUrl = `https://api.cloudflare.com/client/v4/accounts/${accountId}/storage/kv/namespaces/${namespaceId}/values/${encodeURIComponent(key)}`;
   const res = await fetch(getUrl, {
     headers: {
-      'Authorization': `Bearer ${CF_API_TOKEN}`
+      'Authorization': `Bearer ${apiToken}`
     }
   });
 
@@ -63,12 +70,13 @@ async function writeToKV(context, key, data) {
     }
   }
 
-  // 2. Direct Cloudflare REST API fallback
-  const putUrl = `https://api.cloudflare.com/client/v4/accounts/${CF_ACCOUNT_ID}/storage/kv/namespaces/${CF_KV_NAMESPACE_ID}/values/${encodeURIComponent(key)}`;
+  // 2. Direct Cloudflare REST API fallback using encrypted secret
+  const { accountId, namespaceId, apiToken } = getRestKvConfig(context);
+  const putUrl = `https://api.cloudflare.com/client/v4/accounts/${accountId}/storage/kv/namespaces/${namespaceId}/values/${encodeURIComponent(key)}`;
   const res = await fetch(putUrl, {
     method: 'PUT',
     headers: {
-      'Authorization': `Bearer ${CF_API_TOKEN}`,
+      'Authorization': `Bearer ${apiToken}`,
       'Content-Type': 'application/json'
     },
     body: jsonStr
