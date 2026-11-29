@@ -268,7 +268,6 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       const result = await fetchSubtitlesWithDiagnostics({
         videoId: ytId,
         title: clipTitle,
-        lang: inferLanguageHint(clipTitle),
         hasExtension: hasExtensionRef.current,
         extensionVersion: extensionVersionRef.current,
         pollMaxAttempts: 60,

@@ -78,14 +78,14 @@ export function inferLanguageHint(title?: string): string {
   const t = title.toLowerCase();
   if (
     /[éèêëàâôûùçîïœæ]/i.test(title) ||
-    /\b(french|français|francais|pourquoi|comment|dans|avec|paris|methode|méthode|nature|chapitre|leçon|bonjour)\b/i.test(t)
+    /\b(français|francais|pourquoi|méthode|chapitre|leçon|bonjour)\b/i.test(t)
   ) {
     return 'fr';
   }
-  if (/[áéíóúüñ¿¡]/i.test(title) || /\b(spanish|español|espanol|por qué|como|cuando|capitulo|capítulo)\b/i.test(t)) {
+  if (/[áéíóúüñ¿¡]/i.test(title) || /\b(español|espanol|por qué|capítulo)\b/i.test(t)) {
     return 'es';
   }
-  if (/[äöüß]/i.test(title) || /\b(german|deutsch|warum|wie|kapitel)\b/i.test(t)) {
+  if (/[äöüß]/i.test(title) || /\b(deutsch|warum|kapitel)\b/i.test(t)) {
     return 'de';
   }
   if (/[\u0600-\u06FF\u0750-\u077F]/.test(title)) {
@@ -278,7 +278,9 @@ export async function fetchSubtitlesWithDiagnostics(
     onProgress
   } = options;
 
-  const effectiveLang = lang || inferLanguageHint(title);
+  // Pass only explicit requested lang to extension so authoritative audioTracks metadata takes priority
+  const explicitLang = lang || '';
+  const effectiveLang = explicitLang || inferLanguageHint(title);
   const attempts: SubtitleAttempt[] = [];
   let cloudPending = false;
 
@@ -318,7 +320,7 @@ export async function fetchSubtitlesWithDiagnostics(
   const extResult = await requestExtensionSubtitles({
     videoId,
     title,
-    lang: effectiveLang,
+    lang: explicitLang,
     hasExtension,
     timeoutMs: 12000,
     signal

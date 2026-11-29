@@ -8,7 +8,6 @@ import {
   MIN_EXTENSION_VERSION,
   extractYouTubeId,
   fetchSubtitlesWithDiagnostics,
-  inferLanguageHint,
   isExtensionVersionSupported
 } from './transcriptSync';
 
@@ -21,7 +20,7 @@ interface VideoLibraryModalProps {
 const buildBookmarkletCode = (targetOrigin: string): string => {
   const safeOrigin = targetOrigin && targetOrigin.startsWith('http') ? targetOrigin : 'https://toolker.stratom.bond';
   const targetUrl = `${safeOrigin}/#shadowing`;
-  return `javascript:(function(){try{var v=(new URLSearchParams(location.search)).get('v');if(!v){var pm=location.pathname.match(/\\/(?:shorts|live|embed)\\/([a-zA-Z0-9_-]{11})/);if(pm)v=pm[1];}if(!v&&location.hostname==='youtu.be'){var ym=location.pathname.match(/^\\/([a-zA-Z0-9_-]{11})/);if(ym)v=ym[1];}if(!v){alert('Please open a YouTube video first!');return;}var targetOrigin='${safeOrigin}';var w=window.open('${targetUrl}','_blank');if(!w){alert('Popup blocked! Allow popups for youtube.com and click again.');return;}var title=document.title.replace(/\\s*-\\s*YouTube$/,'').trim();var mp=document.getElementById('movie_player');var pr=(mp&&mp.getPlayerResponse&&mp.getPlayerResponse())||null;if(!pr||(pr.videoDetails&&pr.videoDetails.videoId!==v)){pr=(window.ytInitialPlayerResponse&&(!window.ytInitialPlayerResponse.videoDetails||window.ytInitialPlayerResponse.videoDetails.videoId===v))?window.ytInitialPlayerResponse:null;}var ren=pr&&pr.captions&&pr.captions.playerCaptionsTracklistRenderer;var tracks=(ren&&ren.captionTracks)||[];var pref='';try{var opt=mp&&mp.getOption&&mp.getOption('captions','track');if(opt&&opt.languageCode)pref=opt.languageCode.split('-')[0].toLowerCase();}catch(e){}if(!pref&&ren&&Array.isArray(ren.audioTracks)){var da=ren.audioTracks[ren.defaultAudioTrackIndex||0];if(da&&da.audioTrackId)pref=da.audioTrackId.split('.')[0].split('-')[0].toLowerCase();else if(da&&Array.isArray(da.captionTrackIndices)&&da.captionTrackIndices.length&&tracks[da.captionTrackIndices[0]])pref=(tracks[da.captionTrackIndices[0]].languageCode||'').split('-')[0].toLowerCase();}if(!pref&&/[éèêëàâôûùçîïœæ]|\\b(french|français|methode|méthode|chapitre)\\b/i.test(title))pref='fr';var tr=null;if(tracks.length){if(pref)tr=tracks.find(function(t){return t.languageCode&&t.languageCode.toLowerCase().startsWith(pref)&&t.kind!=='asr';})||tracks.find(function(t){return t.languageCode&&t.languageCode.toLowerCase().startsWith(pref);});if(!tr)tr=tracks.find(function(t){return t.isDefault&&t.kind!=='asr';})||tracks.find(function(t){return t.kind!=='asr';})||tracks.find(function(t){return t.isDefault;})||tracks[0];}var lang=(tr&&tr.languageCode)||pref||'en';var sent=false;var send=function(data){if(sent)return;var json=JSON.stringify(data);try{w.name='TOOLKER_DATA:'+btoa(unescape(encodeURIComponent(json)));}catch(e){}var tries=0;var iv=setInterval(function(){if(sent||w.closed||tries++>40){clearInterval(iv);return;}try{w.postMessage({type:'TOOLKER_IMPORT_XML',payload:json},targetOrigin);}catch(e){}},400);var onMsg=function(ev){if(!ev.data)return;if(ev.data.type==='TOOLKER_READY_FOR_IMPORT'){try{w.postMessage({type:'TOOLKER_IMPORT_XML',payload:json},targetOrigin);}catch(e){}}else if(ev.data.type==='TOOLKER_IMPORT_ACK'&&ev.data.videoId===v){sent=true;clearInterval(iv);window.removeEventListener('message',onMsg);}};window.addEventListener('message',onMsg);};var findPerfUrl=function(){try{var es=performance.getEntriesByType('resource');for(var i=es.length-1;i>=0;i--){var n=es[i].name||'';if(n.indexOf('/api/timedtext')!==-1&&n.indexOf('v='+v)!==-1)return n;}}catch(e){}return '';};var tryFetch=function(u){if(!u)return Promise.resolve('');var cands=[u.indexOf('fmt=')===-1?u+'&fmt=srv3':u,u.replace(/fmt=[^&]+/,'fmt=json3'),u];var idx=0;var next=function(){if(idx>=cands.length)return Promise.resolve('');var cur=cands[idx++];return fetch(cur).then(function(r){return r.ok?r.text():'';}).then(function(t){return(t&&t.trim().length>30)?t:next();}).catch(function(){return next();});};return next();};var scrapeDom=function(){var els=document.querySelectorAll('ytd-transcript-segment-renderer');if(!els.length)return null;var out=[];for(var i=0;i<els.length;i++){var tsEl=els[i].querySelector('.segment-timestamp');var txEl=els[i].querySelector('.segment-text');var tx=txEl?txEl.textContent.trim():'';if(!tx)continue;var parts=(tsEl?tsEl.textContent.trim():'0:00').split(':').map(Number);var sec=parts.length===3?parts[0]*3600+parts[1]*60+parts[2]:(parts.length===2?parts[0]*60+parts[1]:0);out.push({id:'bm-'+i,start:sec,end:sec+3.5,text:tx});}for(var j=0;j<out.length-1;j++){out[j].end=Math.max(out[j].start+0.5,out[j+1].start);}return out.length?out:null;};(async function(){var xml='';var pu=findPerfUrl();if(pu)xml=await tryFetch(pu);if(!xml&&tr&&tr.baseUrl)xml=await tryFetch(tr.baseUrl);if(!xml&&mp){try{mp.loadModule&&mp.loadModule('captions');mp.setOption&&mp.setOption('captions','track',{languageCode:lang});await new Promise(function(r){setTimeout(r,850);});var pu2=findPerfUrl();if(pu2)xml=await tryFetch(pu2);}catch(e){}}if(xml){send({v:v,title:title,xml:xml,lang:lang});return;}var cues=scrapeDom();if(!cues){var btn=document.querySelector('ytd-video-description-transcript-section-renderer button,button[aria-label*="transcript" i]');if(btn){btn.click();for(var k=0;k<8;k++){await new Promise(function(r){setTimeout(r,300);});cues=scrapeDom();if(cues)break;}}}if(cues&&cues.length){send({v:v,title:title,subtitles:cues,lang:lang});return;}send({v:v,title:title,xml:'',lang:lang});})();}catch(e){alert('Bookmarklet error: '+e.message);}})();`;
+  return `javascript:(function(){try{var v=(new URLSearchParams(location.search)).get('v');if(!v){var pm=location.pathname.match(/\\/(?:shorts|live|embed)\\/([a-zA-Z0-9_-]{11})/);if(pm)v=pm[1];}if(!v&&location.hostname==='youtu.be'){var ym=location.pathname.match(/^\\/([a-zA-Z0-9_-]{11})/);if(ym)v=ym[1];}if(!v){alert('Please open a YouTube video first!');return;}var targetOrigin='${safeOrigin}';var w=window.open('${targetUrl}','_blank');if(!w){alert('Popup blocked! Allow popups for youtube.com and click again.');return;}var title=document.title.replace(/\\s*-\\s*YouTube$/,'').trim();var mp=document.getElementById('movie_player');var pr=(mp&&mp.getPlayerResponse&&mp.getPlayerResponse())||null;if(!pr||(pr.videoDetails&&pr.videoDetails.videoId!==v)){pr=(window.ytInitialPlayerResponse&&(!window.ytInitialPlayerResponse.videoDetails||window.ytInitialPlayerResponse.videoDetails.videoId===v))?window.ytInitialPlayerResponse:null;}var ren=pr&&pr.captions&&pr.captions.playerCaptionsTracklistRenderer;var tracks=(ren&&ren.captionTracks)||[];var pref='';try{var opt=mp&&mp.getOption&&mp.getOption('captions','track');if(opt&&opt.languageCode)pref=opt.languageCode.split('-')[0].toLowerCase();}catch(e){}if(!pref&&ren&&Array.isArray(ren.audioTracks)){var da=ren.audioTracks[ren.defaultAudioTrackIndex||0];if(da&&da.audioTrackId)pref=da.audioTrackId.split('.')[0].split('-')[0].toLowerCase();else if(da&&typeof da.defaultCaptionTrackIndex==='number'&&tracks[da.defaultCaptionTrackIndex])pref=(tracks[da.defaultCaptionTrackIndex].languageCode||'').split('-')[0].toLowerCase();else if(da&&Array.isArray(da.captionTrackIndices)&&da.captionTrackIndices.length===1&&tracks[da.captionTrackIndices[0]])pref=(tracks[da.captionTrackIndices[0]].languageCode||'').split('-')[0].toLowerCase();}if(!pref&&/[éèêëàâôûùçîïœæ]|\\b(français|francais|methode|méthode|chapitre|leçon|bonjour)\\b/i.test(title))pref='fr';var tr=null;if(tracks.length){if(pref)tr=tracks.find(function(t){return t.languageCode&&t.languageCode.toLowerCase().startsWith(pref)&&t.kind!=='asr';})||tracks.find(function(t){return t.languageCode&&t.languageCode.toLowerCase().startsWith(pref);});if(!tr)tr=tracks.find(function(t){return t.isDefault&&t.kind!=='asr';})||tracks.find(function(t){return t.kind!=='asr';})||tracks.find(function(t){return t.isDefault;})||tracks[0];}var lang=(tr&&tr.languageCode)||pref||'en';var sent=false;var send=function(data){if(sent)return;var json=JSON.stringify(data);try{w.name='TOOLKER_DATA:'+btoa(unescape(encodeURIComponent(json)));}catch(e){}var tries=0;var iv=setInterval(function(){if(sent||w.closed||tries++>40){clearInterval(iv);return;}try{w.postMessage({type:'TOOLKER_IMPORT_XML',payload:json},targetOrigin);}catch(e){}},400);var onMsg=function(ev){if(!ev.data)return;if(ev.data.type==='TOOLKER_READY_FOR_IMPORT'){try{w.postMessage({type:'TOOLKER_IMPORT_XML',payload:json},targetOrigin);}catch(e){}}else if(ev.data.type==='TOOLKER_IMPORT_ACK'&&ev.data.videoId===v){sent=true;clearInterval(iv);window.removeEventListener('message',onMsg);}};window.addEventListener('message',onMsg);};var findPerfUrl=function(){try{var es=performance.getEntriesByType('resource');for(var i=es.length-1;i>=0;i--){var n=es[i].name||'';if(n.indexOf('/api/timedtext')!==-1&&n.indexOf('v='+v)!==-1)return n;}}catch(e){}return '';};var withFmt=function(url,f){return url.indexOf('fmt=')===-1?(url+(url.indexOf('?')===-1?'?':'&')+'fmt='+f):url.replace(/fmt=[^&]+/,'fmt='+f);};var tryFetch=function(u){if(!u)return Promise.resolve('');var cands=[withFmt(u,'srv3'),withFmt(u,'json3'),u];var idx=0;var next=function(){if(idx>=cands.length)return Promise.resolve('');var cur=cands[idx++];return fetch(cur).then(function(r){return r.ok?r.text():'';}).then(function(t){return(t&&t.trim().length>30)?t:next();}).catch(function(){return next();});};return next();};var scrapeDom=function(){var els=document.querySelectorAll('ytd-transcript-segment-renderer');if(!els.length)return null;var out=[];for(var i=0;i<els.length;i++){var tsEl=els[i].querySelector('.segment-timestamp');var txEl=els[i].querySelector('.segment-text');var tx=txEl?txEl.textContent.trim():'';if(!tx)continue;var parts=(tsEl?tsEl.textContent.trim():'0:00').split(':').map(Number);var sec=parts.length===3?parts[0]*3600+parts[1]*60+parts[2]:(parts.length===2?parts[0]*60+parts[1]:0);out.push({id:'bm-'+i,start:sec,end:sec+3.5,text:tx});}for(var j=0;j<out.length-1;j++){out[j].end=Math.max(out[j].start+0.5,out[j+1].start);}return out.length?out:null;};(async function(){var xml='';var pu=findPerfUrl();if(pu)xml=await tryFetch(pu);if(!xml&&tr&&tr.baseUrl)xml=await tryFetch(tr.baseUrl);if(!xml&&mp){try{mp.loadModule&&mp.loadModule('captions');mp.setOption&&mp.setOption('captions','track',{languageCode:lang});await new Promise(function(r){setTimeout(r,850);});var pu2=findPerfUrl();if(pu2)xml=await tryFetch(pu2);}catch(e){}}if(xml){send({v:v,title:title,xml:xml,lang:lang});return;}var cues=scrapeDom();if(!cues){var btn=document.querySelector('ytd-video-description-transcript-section-renderer button,button[aria-label*="transcript" i]');if(btn){btn.click();for(var k=0;k<8;k++){await new Promise(function(r){setTimeout(r,300);});cues=scrapeDom();if(cues)break;}}}if(cues&&cues.length){send({v:v,title:title,subtitles:cues,lang:lang});return;}send({v:v,title:title,xml:'',lang:lang});})();}catch(e){alert('Bookmarklet error: '+e.message);}})();`;
 };
 
 const BOOKMARKLET_CODE = buildBookmarkletCode(
@@ -87,6 +86,7 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
   const extensionVersionRef = useRef<string | null>(null);
   const syncSeqRef = useRef<number>(0);
   const syncAbortRef = useRef<AbortController | null>(null);
+  const lastUrlVideoIdRef = useRef<string>('');
   const [resyncFeedback, setResyncFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const [showExtensionModal, setShowExtensionModal] = useState<boolean>(false);
@@ -172,7 +172,7 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
     };
   }, []);
 
-  const syncYouTubeVideo = async (ytId: string, _fullUrl: string) => {
+  const syncYouTubeVideo = async (ytId: string, _fullUrl: string, initialTitle: string = '') => {
     const seq = ++syncSeqRef.current;
     syncAbortRef.current?.abort();
     const controller = new AbortController();
@@ -184,7 +184,7 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
     setSyncedSubtitles(null);
     setIsEmbedRestricted(false);
 
-    let detectedTitle = customTitle.trim();
+    let detectedTitle = initialTitle.trim();
 
     try {
       const oembedRes = await fetch(
@@ -208,11 +208,9 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
       console.warn('oEmbed fetch notice:', e);
     }
 
-    const langHint = inferLanguageHint(detectedTitle);
     const result = await fetchSubtitlesWithDiagnostics({
       videoId: ytId,
       title: detectedTitle,
-      lang: langHint,
       hasExtension: hasExtensionRef.current,
       extensionVersion: extensionVersionRef.current,
       pollMaxAttempts: 12,
@@ -277,17 +275,23 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
     const ytId = extractYouTubeId(newUrl.trim());
 
     if (ytId) {
+      if (lastUrlVideoIdRef.current !== ytId) {
+        lastUrlVideoIdRef.current = ytId;
+        setCustomTitle('');
+      }
 
       setVideoThumbnail(`https://img.youtube.com/vi/${ytId}/hqdefault.jpg`);
 
       urlDebounceRef.current = setTimeout(() => {
 
-        syncYouTubeVideo(ytId, newUrl.trim());
+        syncYouTubeVideo(ytId, newUrl.trim(), '');
 
       }, 300);
 
     } else {
 
+      lastUrlVideoIdRef.current = '';
+      setCustomTitle('');
       syncSeqRef.current++;
       syncAbortRef.current?.abort();
       setIsSyncing(false);
@@ -448,7 +452,6 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
     const result = await fetchSubtitlesWithDiagnostics({
       videoId: clip.youtubeId,
       title: clip.title,
-      lang: inferLanguageHint(clip.title),
       hasExtension: hasExtensionRef.current,
       extensionVersion: extensionVersionRef.current,
       pollMaxAttempts: 12,
@@ -1076,7 +1079,13 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
                     <a
 
-                      href={BOOKMARKLET_CODE}
+                      ref={(el) => {
+                        if (el && el.getAttribute('href') !== BOOKMARKLET_CODE) {
+                          el.setAttribute('href', BOOKMARKLET_CODE);
+                        }
+                      }}
+
+                      draggable
 
                       onClick={(e) => {
 
