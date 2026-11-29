@@ -128,6 +128,16 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const connRef = useRef<DataConnection | null>(null);
   const lastAudioTimestampRef = useRef<number>(0);
   const lastShadowTimestampRef = useRef<number>(0);
+  const processedAudioFingerprintsRef = useRef<Map<string, number>>(new Map());
+
+  const getAudioFingerprint = (audioPayload: any): string => {
+    if (!audioPayload) return '';
+    if (typeof audioPayload === 'string') {
+      return audioPayload.slice(0, 32) + '_' + audioPayload.slice(-32);
+    }
+    const b64 = audioPayload.audioBase64 || audioPayload.audio || '';
+    return (b64.slice(0, 32) + '_' + b64.slice(-32));
+  };
 
   // Presence & Member Registration in Firebase Realtime Database
   useEffect(() => {
@@ -198,6 +208,16 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     if (action.type === 'AUDIO_PLAY_STATUS') {
       setPartnerAudioStatus(action.payload);
+    }
+    if (action.type === 'AUDIO_SYNC') {
+      const fingerprint = getAudioFingerprint(action.payload);
+      const now = Date.now();
+      const lastSeen = processedAudioFingerprintsRef.current.get(fingerprint);
+      if (lastSeen && (now - lastSeen) < 15000) {
+        return; // Ignore duplicate audio arriving via secondary rail
+      }
+      processedAudioFingerprintsRef.current.set(fingerprint, now);
+      lastAudioTimestampRef.current = Math.max(lastAudioTimestampRef.current, action.timestamp || now);
     }
     setLastAction(action as RoomAction);
   };
@@ -282,14 +302,28 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       // 2. Synchronize Shadow Audio (from latestAudio)
       if (data.latestAudio) {
-        const { audioBase64, senderId, timestamp } = data.latestAudio;
+        const { audioBase64, senderId, timestamp, duration } = data.latestAudio;
         const mySenderId = tabSessionIdRef.current;
         const myUserId = getStoredUserId();
         const isSelf = senderId === mySenderId || senderId === myUserId || (peerId && senderId === peerId);
         
         if (!isSelf && timestamp > lastAudioTimestampRef.current) {
-          lastAudioTimestampRef.current = timestamp;
-          setLastAction({ type: 'AUDIO_SYNC', payload: audioBase64 });
+          const actualB64 = typeof audioBase64 === 'string' ? audioBase64 : (audioBase64?.audioBase64 || '');
+          const actualDur = duration || (typeof audioBase64 === 'object' ? audioBase64?.duration : undefined);
+          const fingerprint = getAudioFingerprint(actualB64);
+          const now = Date.now();
+          const lastSeen = processedAudioFingerprintsRef.current.get(fingerprint);
+
+          if (!lastSeen || (now - lastSeen) >= 15000) {
+            processedAudioFingerprintsRef.current.set(fingerprint, now);
+            lastAudioTimestampRef.current = timestamp;
+            setLastAction({ 
+              type: 'AUDIO_SYNC', 
+              payload: { audioBase64: actualB64, duration: actualDur } 
+            });
+          } else {
+            lastAudioTimestampRef.current = Math.max(lastAudioTimestampRef.current, timestamp);
+          }
         }
       }
     });
@@ -301,19 +335,35 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const myUserId = getStoredUserId();
 
       // Find newest audio from any partner in the room
-      let newestPartnerAudio: { audioBase64: string; timestamp: number } | null = null;
+      let newestPartnerAudio: { audioBase64: any; timestamp: number; duration?: number } | null = null;
       for (const [sId, entry] of Object.entries(userAudios)) {
         const isSelf = sId === mySenderId || sId === myUserId || (peerId && sId === peerId);
         if (!isSelf && entry && entry.audioBase64) {
           if (!newestPartnerAudio || entry.timestamp > newestPartnerAudio.timestamp) {
-            newestPartnerAudio = entry;
+            newestPartnerAudio = entry as any;
           }
         }
       }
 
       if (newestPartnerAudio && newestPartnerAudio.timestamp > lastAudioTimestampRef.current) {
-        lastAudioTimestampRef.current = newestPartnerAudio.timestamp;
-        setLastAction({ type: 'AUDIO_SYNC', payload: newestPartnerAudio.audioBase64 });
+        const actualB64 = typeof newestPartnerAudio.audioBase64 === 'string' 
+          ? newestPartnerAudio.audioBase64 
+          : (newestPartnerAudio.audioBase64?.audioBase64 || '');
+        const actualDur = newestPartnerAudio.duration || (typeof newestPartnerAudio.audioBase64 === 'object' ? newestPartnerAudio.audioBase64?.duration : undefined);
+        const fingerprint = getAudioFingerprint(actualB64);
+        const now = Date.now();
+        const lastSeen = processedAudioFingerprintsRef.current.get(fingerprint);
+
+        if (!lastSeen || (now - lastSeen) >= 15000) {
+          processedAudioFingerprintsRef.current.set(fingerprint, now);
+          lastAudioTimestampRef.current = newestPartnerAudio.timestamp;
+          setLastAction({ 
+            type: 'AUDIO_SYNC', 
+            payload: { audioBase64: actualB64, duration: actualDur } 
+          });
+        } else {
+          lastAudioTimestampRef.current = Math.max(lastAudioTimestampRef.current, newestPartnerAudio.timestamp);
+        }
       }
     });
 
@@ -606,7 +656,15 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
       broadcastRoomActionToFirebase(roomId, fullAction as any);
 
       if (action.type === 'AUDIO_SYNC') {
-        syncRoomAudio(roomId, action.payload, senderId);
+        const audioBase64 = typeof action.payload === 'string' 
+          ? action.payload 
+          : (action.payload?.audioBase64 || action.payload?.audio);
+        const audioDuration = typeof action.payload === 'object' 
+          ? action.payload?.duration 
+          : undefined;
+        const storedName = localStorage.getItem('toolker_device_username') || '';
+        const myName = (storedName && storedName.trim()) ? storedName.trim() : 'Partner';
+        syncRoomAudio(roomId, audioBase64, senderId, myName, audioDuration);
       } else if (action.type === 'SYNC_VIDEO') {
         syncRoomClip(roomId, action.payload);
       } else if (action.type === 'SYNC_DICTATION') {
