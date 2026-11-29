@@ -49,7 +49,7 @@ export const reconstructSubtitlesSemantically = (lines: SubtitleLine[]): Subtitl
   // 2. Clean word tokens: strip sound tags, music symbols, speaker prefixes, decode entities
   const cleanWords: { text: string; start: number; end: number }[] = [];
   let prevText = '';
-  let prevStart = -1;
+  let prevEnd = -1;
 
   for (const w of rawWords) {
     let t = decodeEntities(w.text)
@@ -64,10 +64,11 @@ export const reconstructSubtitlesSemantically = (lines: SubtitleLine[]): Subtitl
     t = t.replace(/[♪♫]/g, '').trim();
     if (!t) continue;
 
-    // Deduplicate repeated ASR rolling words within 0.8s window
-    const wClean = t.replace(/[^\w]/g, '').toLowerCase();
-    const pClean = prevText.replace(/[^\w]/g, '').toLowerCase();
-    if (wClean && wClean === pClean && Math.abs(w.start - prevStart) < 0.8) {
+    // Only deduplicate overlapping rolling ASR duplicates (never delete valid repeated words like "Nous nous")
+    const wClean = t.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+    const pClean = prevText.replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
+    if (wClean && wClean === pClean && prevEnd >= 0 && w.start < prevEnd - 0.05) {
+      prevEnd = Math.max(prevEnd, w.end);
       continue;
     }
 
@@ -77,12 +78,13 @@ export const reconstructSubtitlesSemantically = (lines: SubtitleLine[]): Subtitl
       end: w.end
     });
     prevText = t;
-    prevStart = w.start;
+    prevEnd = w.end;
   }
 
   if (cleanWords.length === 0) return [];
 
-  // 3. Assemble into single, complete sentences ending with terminal punctuation (dot '.')
+  // 3. Assemble into single, complete sentences ending with terminal punctuation
+  const terminalPunctRegex = /[.?!؟。！？…]["'”’»)]?$/u;
   const sentences: SubtitleLine[] = [];
   let currentWords: { text: string; start: number; end: number }[] = [];
 
@@ -91,8 +93,8 @@ export const reconstructSubtitlesSemantically = (lines: SubtitleLine[]): Subtitl
     currentWords.push({ ...word });
     const isLast = i === cleanWords.length - 1;
 
-    // Sentence termination check
-    const endsWithTerminal = /[.?!]["'”’]?$/.test(word.text) && !COMMON_ABBREVIATIONS.has(word.text.toLowerCase());
+    // Sentence termination check (Unicode-aware)
+    const endsWithTerminal = terminalPunctRegex.test(word.text) && !COMMON_ABBREVIATIONS.has(word.text.toLowerCase());
     
     // Natural pause check: only break on speech pause if no punctuation for 8+ words
     let isPause = false;
@@ -125,11 +127,11 @@ export const reconstructSubtitlesSemantically = (lines: SubtitleLine[]): Subtitl
         currentWords[0].text = currentWords[0].text.charAt(0).toUpperCase() + currentWords[0].text.slice(1);
       }
 
-      // Guarantee ending with terminal dot '.' (or ? / !)
-      if (!/[.?!]["']?$/.test(sentenceText)) {
-        sentenceText = sentenceText.replace(/[,;:-]$/, '') + '.';
+      // Guarantee ending with terminal punctuation
+      if (!terminalPunctRegex.test(sentenceText)) {
+        sentenceText = sentenceText.replace(/[,;:\-–—]+$/u, '') + '.';
         const lastIdx = currentWords.length - 1;
-        currentWords[lastIdx].text = currentWords[lastIdx].text.replace(/[,;:-]$/, '') + '.';
+        currentWords[lastIdx].text = currentWords[lastIdx].text.replace(/[,;:\-–—]+$/u, '') + '.';
       }
 
       const sStart = Math.round(currentWords[0].start * 100) / 100;
@@ -172,38 +174,132 @@ function decodeEntities(text: string): string {
     .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
 }
 
-export function parseTranscriptXml(xml: string): SubtitleLine[] {
-  const pRegex = /<p\s+t="(\d+)"(?:\s+d="(\d+)")?[^>]*>([\s\S]*?)<\/p>/g;
-  const sRegex = /<s(?:\s+t="(\d+)")?[^>]*>([\s\S]*?)<\/s>/g;
+export function parseTranscriptXml(raw: string): SubtitleLine[] {
+  if (!raw || typeof raw !== 'string') return [];
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
 
-  let allWords: any[] = [];
-  let pMatch;
+  // 1. JSON3 / JSON subtitle payloads
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (parsed && Array.isArray(parsed.events)) {
+        const jsonWords: { text: string; start: number; end: number }[] = [];
+        for (const ev of parsed.events) {
+          if (!ev || !Array.isArray(ev.segs) || ev.segs.length === 0) continue;
+          const evStartMs = Number(ev.tStartMs) || 0;
+          const evDurMs = Math.max(200, Number(ev.dDurationMs) || 2500);
+          const segsWithText = ev.segs
+            .map((seg: any) => ({
+              text: decodeEntities(String(seg?.utf8 ?? '').replace(/<[^>]+>/g, '')).trim(),
+              offsetMs: typeof seg?.tOffsetMs === 'number' ? seg.tOffsetMs : null
+            }))
+            .filter((s: { text: string }) => s.text && !/^\[.*?\]$/.test(s.text) && !/^\(.*?\)$/.test(s.text));
 
-  while ((pMatch = pRegex.exec(xml)) !== null) {
-    const pStartMs = parseInt(pMatch[1], 10);
-    const inner = pMatch[3].trim();
+          if (segsWithText.length === 0) continue;
+
+          const evWords: { text: string; start: number; end: number }[] = [];
+          for (let i = 0; i < segsWithText.length; i++) {
+            const seg = segsWithText[i];
+            const segStartMs = seg.offsetMs !== null
+              ? evStartMs + seg.offsetMs
+              : evStartMs + (i / segsWithText.length) * evDurMs;
+            const nextSegStartMs = (i + 1 < segsWithText.length && segsWithText[i + 1].offsetMs !== null)
+              ? evStartMs + segsWithText[i + 1].offsetMs!
+              : evStartMs + evDurMs;
+            const segEndMs = Math.max(segStartMs + 150, Math.min(evStartMs + evDurMs, nextSegStartMs));
+            const tokens = seg.text.split(/\s+/).filter(Boolean);
+            const tokDur = (segEndMs - segStartMs) / Math.max(tokens.length, 1);
+            tokens.forEach((tok: string, idx: number) => {
+              const wStart = Math.round((segStartMs + idx * tokDur) / 10) / 100;
+              const wEnd = Math.round((segStartMs + (idx + 1) * tokDur) / 10) / 100;
+              evWords.push({ text: tok, start: wStart, end: Math.max(wEnd, wStart + 0.1) });
+            });
+          }
+          jsonWords.push(...evWords);
+        }
+        if (jsonWords.length > 0) {
+          return reconstructSubtitlesSemantically([{
+            id: 'json3-raw',
+            start: jsonWords[0].start,
+            end: jsonWords[jsonWords.length - 1].end,
+            text: jsonWords.map(w => w.text).join(' '),
+            words: jsonWords
+          }]);
+        }
+        return [];
+      }
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return reconstructSubtitlesSemantically(parsed);
+      }
+      if (parsed && Array.isArray(parsed.subtitles) && parsed.subtitles.length > 0) {
+        return reconstructSubtitlesSemantically(parsed.subtitles);
+      }
+    } catch (_) {}
+  }
+
+  // 2. WebVTT / SRT fallback when input is timecoded text rather than YouTube XML
+  const looksLikeTimedXml = /<(?:p|text|transcript|timedtext)\b/i.test(trimmed);
+  if (!looksLikeTimedXml && (/^WEBVTT/i.test(trimmed) || /(?:\d{1,2}:)?\d{2}:\d{2}[.,]\d{2,3}\s*-->/m.test(trimmed))) {
+    return parseRawSRTtoSubtitles(trimmed);
+  }
+
+  let allWords: { text: string; start: number; end: number }[] = [];
+
+  // 3. srv3 XML (<p ...> with arbitrary attribute order + non-reused <s> regex)
+  const pRegex = /<p\b([^>]*)>([\s\S]*?)<\/p>/gi;
+  let pMatch: RegExpExecArray | null;
+
+  while ((pMatch = pRegex.exec(trimmed)) !== null) {
+    const pAttrs = pMatch[1] || '';
+    const inner = (pMatch[2] || '').trim();
     if (!inner || (inner.startsWith('[') && inner.endsWith(']'))) continue;
 
-    let sMatch;
+    const tAttr = pAttrs.match(/\bt=["'](\d+(?:\.\d+)?)["']/i);
+    const dAttr = pAttrs.match(/\bd=["'](\d+(?:\.\d+)?)["']/i);
+    if (!tAttr && !dAttr) continue;
+
+    const pStartMs = tAttr ? parseFloat(tAttr[1]) : 0;
+    const pDurMs = dAttr ? parseFloat(dAttr[1]) : 2500;
+    const pEndSec = Math.round((pStartMs + pDurMs) / 10) / 100;
+
+    const sRegex = /<s\b([^>]*)>([\s\S]*?)<\/s>/gi;
+    const pWords: { text: string; start: number; end: number }[] = [];
+    let sMatch: RegExpExecArray | null;
     let hasS = false;
+
     while ((sMatch = sRegex.exec(inner)) !== null) {
       hasS = true;
-      const sOffsetMs = sMatch[1] ? parseInt(sMatch[1], 10) : 0;
-      const wordText = decodeEntities(sMatch[2]).trim();
-      if (!wordText) continue;
+      const sAttrs = sMatch[1] || '';
+      const sTAttr = sAttrs.match(/\bt=["'](\d+(?:\.\d+)?)["']/i);
+      const sOffsetMs = sTAttr ? parseFloat(sTAttr[1]) : 0;
+      const wordText = decodeEntities((sMatch[2] || '').replace(/<[^>]+>/g, '')).trim();
+      if (!wordText || /^\[.*?\]$/.test(wordText) || /^\(.*?\)$/.test(wordText)) continue;
 
-      const wStart = Math.round((pStartMs + sOffsetMs) / 10) / 100;
-      allWords.push({
-        text: wordText,
-        start: wStart,
-        end: wStart + 0.35
+      const sStart = Math.round((pStartMs + sOffsetMs) / 10) / 100;
+      const tokens = wordText.split(/\s+/).filter(Boolean);
+      const tokDur = Math.max(0.15, Math.min(0.35, (pEndSec - sStart) / Math.max(tokens.length, 1)));
+      tokens.forEach((tok, idx) => {
+        const wStart = Math.round((sStart + idx * tokDur) * 100) / 100;
+        pWords.push({
+          text: tok,
+          start: wStart,
+          end: Math.round((wStart + tokDur) * 100) / 100
+        });
       });
     }
 
-    if (!hasS) {
-      const text = decodeEntities(inner.replace(/<[^>]+>/g, '')).trim();
-      if (text) {
-        const pDurMs = pMatch[2] ? parseInt(pMatch[2], 10) : 2500;
+    if (hasS) {
+      // Bound each word's end cleanly to the next word within the same <p> so fast adjacent words never appear overlapping
+      for (let i = 0; i < pWords.length - 1; i++) {
+        if (pWords[i + 1].start > pWords[i].start) {
+          pWords[i].end = Math.min(pWords[i].end, pWords[i + 1].start);
+        }
+      }
+      allWords.push(...pWords);
+    } else {
+      const text = decodeEntities(inner.replace(/<[^>]+>/g, ' ')).trim();
+      if (text && !/^\[.*?\]$/.test(text) && !/^\(.*?\)$/.test(text)) {
         const start = Math.round(pStartMs / 10) / 100;
         const dur = Math.round(pDurMs / 10) / 100;
         const rawWords = text.split(/\s+/).filter(Boolean);
@@ -219,13 +315,18 @@ export function parseTranscriptXml(xml: string): SubtitleLine[] {
     }
   }
 
+  // 4. Classic <text start="..." dur="..."> XML fallback (attribute-order independent)
   if (allWords.length === 0) {
-    const classicRegex = /<text\s+start="([\d.]+)"(?:\s+dur="([\d.]+)")?[^>]*>([\s\S]*?)<\/text>/g;
-    let cMatch;
-    while ((cMatch = classicRegex.exec(xml)) !== null) {
-      const start = parseFloat(cMatch[1]);
-      const dur = cMatch[2] ? parseFloat(cMatch[2]) : 2.5;
-      const text = decodeEntities(cMatch[3].replace(/<[^>]+>/g, '')).trim();
+    const classicRegex = /<text\b([^>]*)>([\s\S]*?)<\/text>/gi;
+    let cMatch: RegExpExecArray | null;
+    while ((cMatch = classicRegex.exec(trimmed)) !== null) {
+      const attrs = cMatch[1] || '';
+      const startAttr = attrs.match(/\bstart=["']([\d.]+)["']/i);
+      if (!startAttr) continue;
+      const durAttr = attrs.match(/\bdur=["']([\d.]+)["']/i);
+      const start = parseFloat(startAttr[1]);
+      const dur = durAttr ? parseFloat(durAttr[1]) : 2.5;
+      const text = decodeEntities((cMatch[2] || '').replace(/<[^>]+>/g, ' ')).trim();
       if (!text || (text.startsWith('[') && text.endsWith(']'))) continue;
 
       const rawWords = text.split(/\s+/).filter(Boolean);
@@ -240,17 +341,40 @@ export function parseTranscriptXml(xml: string): SubtitleLine[] {
     }
   }
 
-  if (allWords.length === 0) return [];
+  // 5. Standalone <s> tags outside <p> fallback
+  if (allWords.length === 0) {
+    const standaloneSRegex = /<s\b([^>]*)>([\s\S]*?)<\/s>/gi;
+    let sMatch: RegExpExecArray | null;
+    let seqIdx = 0;
+    while ((sMatch = standaloneSRegex.exec(trimmed)) !== null) {
+      const sAttrs = sMatch[1] || '';
+      const tAttr = sAttrs.match(/\bt=["'](\d+(?:\.\d+)?)["']/i);
+      const wordText = decodeEntities((sMatch[2] || '').replace(/<[^>]+>/g, ' ')).trim();
+      if (!wordText || /^\[.*?\]$/.test(wordText) || /^\(.*?\)$/.test(wordText)) continue;
+      const baseStart = tAttr ? Math.round(parseFloat(tAttr[1]) / 10) / 100 : Math.round(seqIdx * 0.45 * 100) / 100;
+      const tokens = wordText.split(/\s+/).filter(Boolean);
+      tokens.forEach((tok, idx) => {
+        const wStart = Math.round((baseStart + idx * 0.3) * 100) / 100;
+        allWords.push({ text: tok, start: wStart, end: Math.round((wStart + 0.3) * 100) / 100 });
+        seqIdx++;
+      });
+    }
+  }
 
+  if (allWords.length === 0) {
+    return !looksLikeTimedXml && trimmed.includes('-->') ? parseRawSRTtoSubtitles(trimmed) : [];
+  }
+
+  const terminalPunctRegex = /[.?!؟。！？…]["'”’»)]?$/u;
   const sentences: SubtitleLine[] = [];
-  let currentWords: any[] = [];
+  let currentWords: { text: string; start: number; end: number }[] = [];
 
   for (let i = 0; i < allWords.length; i++) {
     const word = allWords[i];
     currentWords.push(word);
 
-    const hasEndPunct = /[.?!]”?"?$/.test(word.text);
-    const isPause = i < allWords.length - 1 && (allWords[i+1].start - word.end > 0.8);
+    const hasEndPunct = terminalPunctRegex.test(word.text);
+    const isPause = i < allWords.length - 1 && (allWords[i + 1].start - word.end > 0.8);
     const isTooLong = currentWords.length > 20;
     const isLast = i === allWords.length - 1;
 
@@ -281,8 +405,8 @@ export function parseTranscriptXml(xml: string): SubtitleLine[] {
 export const parseRawSRTtoSubtitles = (rawText: string): SubtitleLine[] => {
   if (!rawText || !rawText.trim()) return [];
 
-  // Check if XML format
-  if (rawText.includes('<p ') || rawText.includes('<text ') || rawText.includes('<transcript>')) {
+  // Check if XML format (only when not SRT/VTT timecoded)
+  if (!rawText.includes('-->') && /<(?:p|text|transcript|timedtext|s)\b/i.test(rawText)) {
     return parseTranscriptXml(rawText);
   }
 
@@ -379,10 +503,13 @@ export const parseUniversalSubtitles = (input: string): SubtitleLine[] => {
   if (!input || !input.trim()) return [];
   const trimmed = input.trim();
 
-  // 1. JSON
+  // 1. JSON (including YouTube JSON3 events)
   if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
     try {
       const parsed = JSON.parse(trimmed);
+      if (parsed && Array.isArray(parsed.events)) {
+        return parseTranscriptXml(trimmed);
+      }
       if (Array.isArray(parsed) && parsed.length > 0) {
         return reconstructSubtitlesSemantically(parsed);
       }
@@ -393,7 +520,7 @@ export const parseUniversalSubtitles = (input: string): SubtitleLine[] => {
   }
 
   // 2. XML
-  if (trimmed.includes('<p ') || trimmed.includes('<text ') || trimmed.includes('<transcript>')) {
+  if (!trimmed.includes('-->') && /<(?:p|text|transcript|timedtext|s)\b/i.test(trimmed)) {
     return parseTranscriptXml(trimmed);
   }
 

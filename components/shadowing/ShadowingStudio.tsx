@@ -1,6 +1,11 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { ShadowingClip, SubtitleLine, AppMode } from '../../types';
-import { PRESET_CLIPS, reconstructSubtitlesSemantically, parseTranscriptXml } from './mockClips';
+import { reconstructSubtitlesSemantically, parseTranscriptXml } from './mockClips';
+import {
+  fetchSubtitlesWithDiagnostics,
+  inferLanguageHint,
+  seedEdgeCache
+} from './transcriptSync';
 import YouTubePlayer, { YouTubePlayerRef } from './YouTubePlayer';
 import SubtitleStage from './SubtitleStage';
 import ControlDock from './ControlDock';
@@ -113,53 +118,75 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   const [isLibraryOpen, setIsLibraryOpen] = useState<boolean>(currentClip === null);
   const [isAutoHealingSubtitles, setIsAutoHealingSubtitles] = useState<boolean>(false);
   const [subtitlesError, setSubtitlesError] = useState<string | null>(null);
+  const hasExtensionRef = useRef<boolean>(false);
+  const extensionVersionRef = useRef<string | null>(null);
+  const lastBookmarkletImportRef = useRef<string>('');
 
-  // Listen for 1-Click Bookmarklet Ingestion (via window.name or window postMessage)
+  // Track Companion Extension readiness for Studio auto-heal
   useEffect(() => {
-    const processPayload = (payloadStr: string) => {
+    const handleExtMsg = (e: MessageEvent) => {
+      if (e.source === window && e.data?.type === 'TOOLKER_EXTENSION_READY') {
+        hasExtensionRef.current = true;
+        if (e.data.version) extensionVersionRef.current = e.data.version;
+      }
+    };
+    window.addEventListener('message', handleExtMsg);
+    window.postMessage({ type: 'TOOLKER_EXTENSION_PING' }, '*');
+    return () => window.removeEventListener('message', handleExtMsg);
+  }, []);
+
+  // Listen for 1-Click Bookmarklet Ingestion (via window.name or window postMessage handshake)
+  useEffect(() => {
+    const processPayload = (payloadStr: string, sourceWin?: Window | null) => {
       try {
         const data = JSON.parse(payloadStr);
-        if (data && data.v && data.xml) {
-          const subs = parseTranscriptXml(data.xml);
-          if (subs && subs.length > 0) {
-            const cleanSubs = reconstructSubtitlesSemantically(subs);
-            const importedClip: ShadowingClip = {
-              id: `imported-${Date.now()}`,
-              title: data.title || `YouTube Clip (${data.v})`,
-              youtubeId: data.v,
-              thumbnail: `https://img.youtube.com/vi/${data.v}/hqdefault.jpg`,
-              category: 'BOOKMARKLET IMPORT',
-              subtitles: cleanSubs
-            };
-            setCurrentClip(importedClip);
-            setCurrentTime(0);
-            setIsLibraryOpen(false);
-            showToast(`⭐ 100% Subtitles Imported from YouTube (${cleanSubs.length} sentences)`);
+        if (!data || !data.v) return;
 
-            // Save to localStorage
-            try {
-              const storedClips = localStorage.getItem('toolker_custom_clips');
-              const list = storedClips ? JSON.parse(storedClips) : [];
-              const updated = [importedClip, ...list.filter((c: any) => c.youtubeId !== data.v)];
-              localStorage.setItem('toolker_custom_clips', JSON.stringify(updated));
-            } catch (_) {}
+        // Send ACK immediately so bookmarklet stops retrying
+        if (sourceWin && typeof sourceWin.postMessage === 'function') {
+          try {
+            sourceWin.postMessage({ type: 'TOOLKER_IMPORT_ACK', videoId: data.v }, '*');
+          } catch (_) {}
+        }
 
-            // Crowdsource to edge cache
-            try {
-              fetch('/api/cache', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  videoId: data.v,
-                  title: importedClip.title,
-                  subtitles: cleanSubs
-                })
-              }).catch(() => {});
-            } catch (_) {}
-          }
+        const dedupKey = `${data.v}:${payloadStr.length}`;
+        if (lastBookmarkletImportRef.current === dedupKey) return;
+        lastBookmarkletImportRef.current = dedupKey;
+
+        const rawSubs = data.xml
+          ? parseTranscriptXml(data.xml)
+          : Array.isArray(data.subtitles)
+          ? data.subtitles
+          : [];
+        const cleanSubs = reconstructSubtitlesSemantically(rawSubs);
+
+        const importedClip: ShadowingClip = {
+          id: `imported-${Date.now()}`,
+          title: data.title || `YouTube Clip (${data.v})`,
+          youtubeId: data.v,
+          thumbnail: `https://img.youtube.com/vi/${data.v}/hqdefault.jpg`,
+          category: 'BOOKMARKLET IMPORT',
+          subtitles: cleanSubs
+        };
+
+        setCurrentClip(importedClip);
+        setCurrentTime(0);
+        setIsLibraryOpen(false);
+
+        if (cleanSubs.length > 0) {
+          showToast(`⭐ 100% Subtitles Imported from YouTube (${cleanSubs.length} sentences)`);
+          try {
+            const storedClips = localStorage.getItem('toolker_custom_clips');
+            const list = storedClips ? JSON.parse(storedClips) : [];
+            const updated = [importedClip, ...list.filter((c: any) => c.youtubeId !== data.v)];
+            localStorage.setItem('toolker_custom_clips', JSON.stringify(updated));
+          } catch (_) {}
+          seedEdgeCache(data.v, importedClip.title, cleanSubs, data.lang);
+        } else {
+          showToast('⚠️ Bookmarklet found empty captions — running auto-sync & AI fallback...');
         }
       } catch (err) {
-        console.warn("Failed to process bookmarklet payload:", err);
+        console.warn('Failed to process bookmarklet payload:', err);
       }
     };
 
@@ -176,10 +203,18 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     // Listen for cross-window message
     const handleMessage = (e: MessageEvent) => {
       if (e.data && e.data.type === 'TOOLKER_IMPORT_XML' && e.data.payload) {
-        processPayload(e.data.payload);
+        processPayload(e.data.payload, e.source as Window | null);
       }
     };
     window.addEventListener('message', handleMessage);
+
+    // Signal opener if launched by bookmarklet
+    try {
+      if (window.opener && !window.opener.closed) {
+        window.opener.postMessage({ type: 'TOOLKER_READY_FOR_IMPORT' }, '*');
+      }
+    } catch (_) {}
+
     return () => window.removeEventListener('message', handleMessage);
   }, []);
 
@@ -195,10 +230,9 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     }
 
     let isMounted = true;
-    let pollInterval: any = null;
-    let attempts = 0;
-    const maxAttempts = 60;
+    const controller = new AbortController();
     const ytId = currentClip.youtubeId;
+    const clipTitle = currentClip.title || '';
 
     setIsAutoHealingSubtitles(true);
     setSubtitlesError(null);
@@ -206,6 +240,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     const applySubtitles = (subs: SubtitleLine[]) => {
       if (!isMounted || !subs || subs.length === 0) return;
       const cleanSubs = reconstructSubtitlesSemantically(subs);
+      if (cleanSubs.length === 0) return;
       setCurrentClip(prev => {
         if (!prev || prev.youtubeId !== ytId) return prev;
         const updated = { ...prev, subtitles: cleanSubs };
@@ -218,7 +253,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
           const storedClips = localStorage.getItem('toolker_custom_clips');
           if (storedClips) {
             const parsedList = JSON.parse(storedClips);
-            const updatedList = parsedList.map((c: any) => c.youtubeId === ytId ? { ...c, subtitles: subs } : c);
+            const updatedList = parsedList.map((c: any) => c.youtubeId === ytId ? { ...c, subtitles: cleanSubs } : c);
             localStorage.setItem('toolker_custom_clips', JSON.stringify(updatedList));
           }
         } catch (_) {}
@@ -226,142 +261,38 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       });
       setIsAutoHealingSubtitles(false);
       setSubtitlesError(null);
-      showToast(`✓ Subtitles Loaded (${subs.length} cues)`);
+      showToast(`✓ Subtitles Loaded (${cleanSubs.length} cues)`);
     };
 
     const runExtraction = async () => {
-      // -0.5. Instant Toolker Extension Residential Fetch (sub-second, 100% authentic)
-      try {
-        const extResult = await new Promise<any>((resolve) => {
-          const reqId = `req-studio-${Date.now()}-${Math.random()}`;
-          const timer = setTimeout(() => resolve(null), 4000);
-          const listener = (event: MessageEvent) => {
-            if (event.data && event.data.type === 'TOOLKER_RES_SUBTITLES' && event.data.requestId === reqId) {
-              clearTimeout(timer);
-              window.removeEventListener('message', listener);
-              resolve(event.data);
-            }
-          };
-          window.addEventListener('message', listener);
-          window.postMessage({ 
-            type: 'TOOLKER_REQ_SUBTITLES', 
-            videoId: ytId, 
-            requestId: reqId,
-            title: currentClip.title || ''
-          }, '*');
-        });
-        if (extResult && extResult.ok && extResult.xml) {
-          const parsed = parseTranscriptXml(extResult.xml);
-          if (parsed && parsed.length > 0) {
-            applySubtitles(parsed);
-            return;
-          }
-        }
-      } catch (_) {}
+      const result = await fetchSubtitlesWithDiagnostics({
+        videoId: ytId,
+        title: clipTitle,
+        lang: inferLanguageHint(clipTitle),
+        hasExtension: hasExtensionRef.current,
+        extensionVersion: extensionVersionRef.current,
+        pollMaxAttempts: 60,
+        pollIntervalMs: 2000,
+        enableLocalDaemon: true,
+        enableGeminiFallback: true,
+        signal: controller.signal
+      });
 
-      // 0. Instant Serverless Edge Extractor (/api/transcript)
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 25000);
-        const edgeRes = await fetch(`/api/transcript?v=${ytId}&_t=${Date.now()}`, {
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        if (edgeRes.ok) {
-          const edgeData = await edgeRes.json();
-          if (edgeData.ok && Array.isArray(edgeData.subtitles) && edgeData.subtitles.length > 0) {
-            applySubtitles(edgeData.subtitles);
-            return;
-          }
-        }
-      } catch (_) {}
+      if (!isMounted || controller.signal.aborted) return;
 
-      // 0.5. Ultra-Fast Local Extractor Daemon (instant 2s on-the-fly extraction)
-      try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4500);
-        if (window.location.protocol === 'https:') throw new Error('skip http on https');
-        const localRes = await fetch(`http://127.0.0.1:38472/transcript?v=${ytId}`, {
-          signal: controller.signal
-        });
-        clearTimeout(timeoutId);
-        if (localRes.ok) {
-          const localData = await localRes.json();
-          if (localData.ok && Array.isArray(localData.subtitles) && localData.subtitles.length > 0) {
-            applySubtitles(localData.subtitles);
-            return;
-          }
-        }
-      } catch (_) {}
-
-      // 1. Direct static check
-      try {
-        const staticRes = await fetch(`/transcripts/${ytId}.json?_t=${Date.now()}`);
-        const contentType = staticRes.headers.get('content-type') || '';
-        if (staticRes.ok && contentType.includes('application/json')) {
-          const staticData = await staticRes.json();
-          if (staticData.ok && Array.isArray(staticData.subtitles) && staticData.subtitles.length > 0) {
-            applySubtitles(staticData.subtitles);
-            return;
-          }
-        }
-      } catch (_) {}
-
-      // 2. Direct API check
-      try {
-        const checkRes = await fetch(`/api/extract?v=${ytId}&_t=${Date.now()}`);
-        if (checkRes.ok) {
-          const checkData = await checkRes.json();
-          if (checkData.ok && Array.isArray(checkData.subtitles) && checkData.subtitles.length > 0) {
-            applySubtitles(checkData.subtitles);
-            return;
-          }
-        }
-      } catch (_) {}
-
-      // 3. Trigger cloud extractor
-      try {
-        await fetch('/api/extract', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ videoId: ytId })
-        });
-      } catch (_) {}
-
-      // 4. Poll every 2 seconds
-      pollInterval = setInterval(async () => {
-        if (!isMounted) {
-          clearInterval(pollInterval);
-          return;
-        }
-        attempts++;
-        try {
-          const pollRes = await fetch(`/api/extract?v=${ytId}&_t=${Date.now()}`);
-          if (pollRes.ok) {
-            const pollData = await pollRes.json();
-            if (pollData.ok && Array.isArray(pollData.subtitles) && pollData.subtitles.length > 0) {
-              clearInterval(pollInterval);
-              applySubtitles(pollData.subtitles);
-              return;
-            }
-          }
-        } catch (_) {}
-
-        if (attempts >= maxAttempts) {
-          clearInterval(pollInterval);
-          if (isMounted) {
-            setIsAutoHealingSubtitles(false);
-            setSubtitlesError("No subtitles available on YouTube for this video.");
-          }
-        }
-      }, 2000);
+      if (result.subtitles && result.subtitles.length > 0) {
+        applySubtitles(result.subtitles);
+      } else {
+        setIsAutoHealingSubtitles(false);
+        setSubtitlesError(result.error || 'No subtitles could be extracted for this video.');
+      }
     };
 
     runExtraction();
 
     return () => {
       isMounted = false;
-      if (pollInterval) clearInterval(pollInterval);
+      controller.abort();
     };
   }, [currentClip?.youtubeId, currentClip?.subtitles?.length]);
 

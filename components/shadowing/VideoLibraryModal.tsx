@@ -1,37 +1,32 @@
-import React, { useState } from 'react';
-
+import React, { useState, useRef, useEffect } from 'react';
 import { ShadowingClip, SubtitleLine } from '../../types';
-
 import {
-  PRESET_CLIPS,
-  parseTranscriptXml,
   reconstructSubtitlesSemantically,
   parseUniversalSubtitles
 } from './mockClips';
-
 import {
-
-  interpolateWords,
-
-  translateSubtitlesToFrench
-
-} from '../../services/geminiService';
-
-
+  MIN_EXTENSION_VERSION,
+  extractYouTubeId,
+  fetchSubtitlesWithDiagnostics,
+  inferLanguageHint,
+  isExtensionVersionSupported
+} from './transcriptSync';
 
 interface VideoLibraryModalProps {
-
   currentClipId: string | null;
-
   onSelectClip: (clip: ShadowingClip) => void;
-
   onClose: () => void;
-
 }
 
+const buildBookmarkletCode = (targetOrigin: string): string => {
+  const safeOrigin = targetOrigin && targetOrigin.startsWith('http') ? targetOrigin : 'https://toolker.stratom.bond';
+  const targetUrl = `${safeOrigin}/#shadowing`;
+  return `javascript:(function(){try{var v=(new URLSearchParams(location.search)).get('v');if(!v){var pm=location.pathname.match(/\\/(?:shorts|live|embed)\\/([a-zA-Z0-9_-]{11})/);if(pm)v=pm[1];}if(!v&&location.hostname==='youtu.be'){var ym=location.pathname.match(/^\\/([a-zA-Z0-9_-]{11})/);if(ym)v=ym[1];}if(!v){alert('Please open a YouTube video first!');return;}var targetOrigin='${safeOrigin}';var w=window.open('${targetUrl}','_blank');if(!w){alert('Popup blocked! Allow popups for youtube.com and click again.');return;}var title=document.title.replace(/\\s*-\\s*YouTube$/,'').trim();var mp=document.getElementById('movie_player');var pr=(mp&&mp.getPlayerResponse&&mp.getPlayerResponse())||null;if(!pr||(pr.videoDetails&&pr.videoDetails.videoId!==v)){pr=(window.ytInitialPlayerResponse&&(!window.ytInitialPlayerResponse.videoDetails||window.ytInitialPlayerResponse.videoDetails.videoId===v))?window.ytInitialPlayerResponse:null;}var ren=pr&&pr.captions&&pr.captions.playerCaptionsTracklistRenderer;var tracks=(ren&&ren.captionTracks)||[];var pref='';try{var opt=mp&&mp.getOption&&mp.getOption('captions','track');if(opt&&opt.languageCode)pref=opt.languageCode.split('-')[0].toLowerCase();}catch(e){}if(!pref&&ren&&Array.isArray(ren.audioTracks)){var da=ren.audioTracks[ren.defaultAudioTrackIndex||0];if(da&&da.audioTrackId)pref=da.audioTrackId.split('.')[0].split('-')[0].toLowerCase();else if(da&&Array.isArray(da.captionTrackIndices)&&da.captionTrackIndices.length&&tracks[da.captionTrackIndices[0]])pref=(tracks[da.captionTrackIndices[0]].languageCode||'').split('-')[0].toLowerCase();}if(!pref&&/[éèêëàâôûùçîïœæ]|\\b(french|français|methode|méthode|chapitre)\\b/i.test(title))pref='fr';var tr=null;if(tracks.length){if(pref)tr=tracks.find(function(t){return t.languageCode&&t.languageCode.toLowerCase().startsWith(pref)&&t.kind!=='asr';})||tracks.find(function(t){return t.languageCode&&t.languageCode.toLowerCase().startsWith(pref);});if(!tr)tr=tracks.find(function(t){return t.isDefault&&t.kind!=='asr';})||tracks.find(function(t){return t.kind!=='asr';})||tracks.find(function(t){return t.isDefault;})||tracks[0];}var lang=(tr&&tr.languageCode)||pref||'en';var sent=false;var send=function(data){if(sent)return;var json=JSON.stringify(data);try{w.name='TOOLKER_DATA:'+btoa(unescape(encodeURIComponent(json)));}catch(e){}var tries=0;var iv=setInterval(function(){if(sent||w.closed||tries++>40){clearInterval(iv);return;}try{w.postMessage({type:'TOOLKER_IMPORT_XML',payload:json},targetOrigin);}catch(e){}},400);var onMsg=function(ev){if(!ev.data)return;if(ev.data.type==='TOOLKER_READY_FOR_IMPORT'){try{w.postMessage({type:'TOOLKER_IMPORT_XML',payload:json},targetOrigin);}catch(e){}}else if(ev.data.type==='TOOLKER_IMPORT_ACK'&&ev.data.videoId===v){sent=true;clearInterval(iv);window.removeEventListener('message',onMsg);}};window.addEventListener('message',onMsg);};var findPerfUrl=function(){try{var es=performance.getEntriesByType('resource');for(var i=es.length-1;i>=0;i--){var n=es[i].name||'';if(n.indexOf('/api/timedtext')!==-1&&n.indexOf('v='+v)!==-1)return n;}}catch(e){}return '';};var tryFetch=function(u){if(!u)return Promise.resolve('');var cands=[u.indexOf('fmt=')===-1?u+'&fmt=srv3':u,u.replace(/fmt=[^&]+/,'fmt=json3'),u];var idx=0;var next=function(){if(idx>=cands.length)return Promise.resolve('');var cur=cands[idx++];return fetch(cur).then(function(r){return r.ok?r.text():'';}).then(function(t){return(t&&t.trim().length>30)?t:next();}).catch(function(){return next();});};return next();};var scrapeDom=function(){var els=document.querySelectorAll('ytd-transcript-segment-renderer');if(!els.length)return null;var out=[];for(var i=0;i<els.length;i++){var tsEl=els[i].querySelector('.segment-timestamp');var txEl=els[i].querySelector('.segment-text');var tx=txEl?txEl.textContent.trim():'';if(!tx)continue;var parts=(tsEl?tsEl.textContent.trim():'0:00').split(':').map(Number);var sec=parts.length===3?parts[0]*3600+parts[1]*60+parts[2]:(parts.length===2?parts[0]*60+parts[1]:0);out.push({id:'bm-'+i,start:sec,end:sec+3.5,text:tx});}for(var j=0;j<out.length-1;j++){out[j].end=Math.max(out[j].start+0.5,out[j+1].start);}return out.length?out:null;};(async function(){var xml='';var pu=findPerfUrl();if(pu)xml=await tryFetch(pu);if(!xml&&tr&&tr.baseUrl)xml=await tryFetch(tr.baseUrl);if(!xml&&mp){try{mp.loadModule&&mp.loadModule('captions');mp.setOption&&mp.setOption('captions','track',{languageCode:lang});await new Promise(function(r){setTimeout(r,850);});var pu2=findPerfUrl();if(pu2)xml=await tryFetch(pu2);}catch(e){}}if(xml){send({v:v,title:title,xml:xml,lang:lang});return;}var cues=scrapeDom();if(!cues){var btn=document.querySelector('ytd-video-description-transcript-section-renderer button,button[aria-label*="transcript" i]');if(btn){btn.click();for(var k=0;k<8;k++){await new Promise(function(r){setTimeout(r,300);});cues=scrapeDom();if(cues)break;}}}if(cues&&cues.length){send({v:v,title:title,subtitles:cues,lang:lang});return;}send({v:v,title:title,xml:'',lang:lang});})();}catch(e){alert('Bookmarklet error: '+e.message);}})();`;
+};
 
-
-const BOOKMARKLET_CODE = `javascript:(function(){try{var v=(new URLSearchParams(window.location.search)).get('v');if(!v){alert('Please open a YouTube video first!');return;}var pr=window.ytInitialPlayerResponse||(window.ytplayer&&window.ytplayer.config&&window.ytplayer.config.args&&JSON.parse(window.ytplayer.config.args.player_response));var tracks=pr?.captions?.playerCaptionsTracklistRenderer?.captionTracks;if(!tracks||!tracks.length){alert('No captions found on YouTube for this video.');return;}var tr=tracks.find(function(t){return t.kind==='asr';})||tracks.find(function(t){return t.isDefault;})||tracks[0];var u=tr.baseUrl;if(!u.includes('fmt='))u+='&fmt=srv3';fetch(u).then(function(r){return r.text();}).then(function(xml){var payload=JSON.stringify({v:v,title:document.title.replace(' - YouTube',''),xml:xml,lang:tr.languageCode||'en'});var w=window.open('https://toolker.stratom.bond/#shadowing','_blank');if(w){w.name='TOOLKER_DATA:'+btoa(unescape(encodeURIComponent(payload)));}}).catch(function(e){alert('Error fetching subtitles: '+e.message);});}catch(e){alert('Bookmarklet error: '+e.message);}})();`;
+const BOOKMARKLET_CODE = buildBookmarkletCode(
+  typeof window !== 'undefined' ? window.location.origin : 'https://toolker.stratom.bond'
+);
 
 
 
@@ -88,6 +83,11 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
   const [hasExtension, setHasExtension] = useState<boolean>(false);
   const [extensionVersion, setExtensionVersion] = useState<string | null>(null);
+  const hasExtensionRef = useRef<boolean>(false);
+  const extensionVersionRef = useRef<string | null>(null);
+  const syncSeqRef = useRef<number>(0);
+  const syncAbortRef = useRef<AbortController | null>(null);
+  const [resyncFeedback, setResyncFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const [showExtensionModal, setShowExtensionModal] = useState<boolean>(false);
 
@@ -119,307 +119,148 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setManualParseError('');
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (event) => {
       const text = event.target?.result as string;
-      if (text) {
-        setManualTranscriptText(text);
-        try {
-          const parsed = parseUniversalSubtitles(text);
-          if (parsed && parsed.length > 0) {
-            setSyncedSubtitles(parsed);
-            setSyncStatus('success');
-            const wordCount = parsed.reduce((acc, sub) => acc + (sub.words?.length || 0), 0);
-            setSyncMessage(`✓ Loaded ${parsed.length} cues (${wordCount} words) from ${file.name}`);
-            setShowManualTranscript(false);
-          }
-        } catch (_) {}
+      if (!text || !text.trim()) {
+        setManualParseError(`File "${file.name}" is empty.`);
+        return;
       }
+      setManualTranscriptText(text);
+      try {
+        const parsed = parseUniversalSubtitles(text);
+        if (parsed && parsed.length > 0) {
+          setSyncedSubtitles(parsed);
+          setSyncStatus('success');
+          const wordCount = parsed.reduce((acc, sub) => acc + (sub.words?.length || 0), 0);
+          setSyncMessage(`✓ Loaded ${parsed.length} cues (${wordCount} words) from ${file.name}`);
+          setShowManualTranscript(false);
+        } else {
+          setManualParseError(`No valid subtitle cues found in "${file.name}". Ensure it is valid SRT, VTT, XML, JSON, or timestamped text.`);
+        }
+      } catch (err: any) {
+        setManualParseError(`Failed to parse "${file.name}": ${err?.message || err}`);
+      }
+    };
+    reader.onerror = () => {
+      setManualParseError(`Could not read "${file.name}".`);
     };
     reader.readAsText(file);
   };
 
-  // Detect Toolker Companion Extension
-  React.useEffect(() => {
+  // Detect Toolker Companion Extension and abort in-flight syncs on unmount
+  useEffect(() => {
     const handleMsg = (e: MessageEvent) => {
-      if (e.data && e.data.type === 'TOOLKER_EXTENSION_READY') {
+      if (e.source !== window || !e.data) return;
+      if (e.data.type === 'TOOLKER_EXTENSION_READY') {
+        hasExtensionRef.current = true;
         setHasExtension(true);
         if (e.data.version) {
+          extensionVersionRef.current = e.data.version;
           setExtensionVersion(e.data.version);
         }
       }
     };
     window.addEventListener('message', handleMsg);
     window.postMessage({ type: 'TOOLKER_EXTENSION_PING' }, '*');
-    return () => window.removeEventListener('message', handleMsg);
+    return () => {
+      window.removeEventListener('message', handleMsg);
+      syncAbortRef.current?.abort();
+    };
   }, []);
 
-
-
-  const extractYouTubeId = (input: string): string | null => {
-
-    if (!input) return null;
-
-    const clean = input.trim();
-
-    if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
-
-    const regExp = /(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/|live\/))([a-zA-Z0-9_-]{11})/;
-
-    const match = clean.match(regExp);
-
-    return match ? match[1] : null;
-
-  };
-
-
-
-  const fetchSubtitlesForVideo = async (ytId: string, _titleHint: string): Promise<SubtitleLine[]> => {
-
-    // 0. Check window.name or bookmarklet payload (0ms)
-
-    try {
-
-      if (window.name && window.name.startsWith('TOOLKER_DATA:')) {
-
-        const payloadStr = decodeURIComponent(escape(atob(window.name.replace('TOOLKER_DATA:', ''))));
-
-        const payload = JSON.parse(payloadStr);
-
-        if (payload.v === ytId && payload.xml) {
-
-          const raw = parseTranscriptXml(payload.xml);
-
-          const clean = reconstructSubtitlesSemantically(raw);
-
-          if (clean.length > 0) return clean;
-
-        }
-
-      }
-
-    } catch (_) {}
-
-
-
-    // 0.5. Check Toolker Companion Extension (instant residential browser fetch)
-    try {
-      const extResult = await new Promise<any>((resolve) => {
-        const reqId = `req-${Date.now()}-${Math.random()}`;
-        const timer = setTimeout(() => resolve(null), 6000);
-        const listener = (event: MessageEvent) => {
-          if (event.data && event.data.type === 'TOOLKER_RES_SUBTITLES' && event.data.requestId === reqId) {
-            clearTimeout(timer);
-            window.removeEventListener('message', listener);
-            resolve(event.data);
-          }
-        };
-        window.addEventListener('message', listener);
-        window.postMessage({ 
-          type: 'TOOLKER_REQ_SUBTITLES', 
-          videoId: ytId, 
-          requestId: reqId, 
-          title: _titleHint || customTitle 
-        }, '*');
-      });
-      if (extResult && extResult.ok && extResult.xml) {
-        const parsed = parseTranscriptXml(extResult.xml);
-        if (parsed && parsed.length > 0) {
-          const clean = reconstructSubtitlesSemantically(parsed);
-          console.log('[Toolker Subtitles] Loaded via Companion Extension:', clean.length);
-          setSyncMessage(`✓ Extracted dialogue via Companion Extension (${clean.length} sentences)`);
-          // Automatically seed edge cache for mobile and other devices
-          fetch('/api/cache', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ videoId: ytId, title: customTitle || `YouTube Video (${ytId})`, subtitles: clean })
-          }).catch(() => {});
-          return clean;
-        }
-      } else if (extResult && !extResult.ok) {
-        console.warn('[Toolker Subtitles] Companion Extension notice:', extResult.error);
-      }
-    } catch (_) {}
-    // 1. PRIMARY FAST-PATH: Direct Serverless Edge Extractor (/api/transcript)
-
-    // Instant ~300ms YouTube caption extraction in the video's original spoken language
-
-    try {
-
-      setSyncMessage('⚡ Extracting original dialogue from YouTube in real-time...');
-
-      const controller = new AbortController();
-
-      console.log('[Toolker Subtitles] Fetching /api/transcript for:', ytId);
-      const timeoutId = setTimeout(() => controller.abort(), 25000);
-
-      const res = await fetch(`/api/transcript?v=${ytId}&_t=${Date.now()}`, {
-
-        signal: controller.signal
-
-      });
-
-      clearTimeout(timeoutId);
-
-      if (res.ok) {
-
-        const data = await res.json();
-
-        if (data.ok && Array.isArray(data.subtitles) && data.subtitles.length > 0) {
-
-          return data.subtitles;
-
-        }
-
-      }
-
-    } catch (apiErr) {
-
-      console.warn("API transcript notice:", apiErr);
-
-    }
-
-
-
-    // 2. Static pre-cached asset check
-
-    try {
-
-      const staticRes = await fetch(`/transcripts/${ytId}.json?_t=${Date.now()}`);
-
-      const contentType = staticRes.headers.get('content-type') || '';
-
-      if (staticRes.ok && contentType.includes('application/json')) {
-
-        const staticData = await staticRes.json();
-
-        if (staticData.ok && Array.isArray(staticData.subtitles) && staticData.subtitles.length > 0) {
-
-          return staticData.subtitles;
-
-        }
-
-      }
-
-    } catch (_) {}
-
-
-
-    // 3. Crowdsourced Cloudflare Edge Cache
-
-    try {
-
-      const cacheRes = await fetch(`/api/cache?v=${ytId}&_t=${Date.now()}`);
-
-      if (cacheRes.ok) {
-
-        const cacheData = await cacheRes.json();
-        if (cacheData.ok && Array.isArray(cacheData.subtitles) && cacheData.subtitles.length > 0) {
-          return cacheData.subtitles;
-        }
-      }
-    } catch (_) {}
-
-    // 4. Check GitHub Cloud Extractor API
-    try {
-      setSyncMessage('Checking cloud transcript cache...');
-      const extRes = await fetch(`/api/extract?v=${ytId}&_t=${Date.now()}`);
-      if (extRes.ok) {
-        const extData = await extRes.json();
-        if (extData.ok && Array.isArray(extData.subtitles) && extData.subtitles.length > 0) {
-          return extData.subtitles;
-        }
-      }
-    } catch (_) {}
-
-    // 5. Trigger Cloud Actions Runner if not yet ready
-    try {
-      setSyncMessage('🚀 Launching autonomous cloud runner...');
-      await fetch('/api/extract', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ videoId: ytId })
-      });
-      // Short initial poll (3 attempts = 6s)
-      for (let p = 0; p < 3; p++) {
-        await new Promise(r => setTimeout(r, 2000));
-        const poll = await fetch(`/api/extract?v=${ytId}&_t=${Date.now()}`);
-        if (poll.ok) {
-          const pData = await poll.json();
-          if (pData.ok && Array.isArray(pData.subtitles) && pData.subtitles.length > 0) {
-            return pData.subtitles;
-          }
-        }
-      }
-    } catch (_) {}
-
-    return [];
-
-  };
-
-
-
   const syncYouTubeVideo = async (ytId: string, _fullUrl: string) => {
+    const seq = ++syncSeqRef.current;
+    syncAbortRef.current?.abort();
+    const controller = new AbortController();
+    syncAbortRef.current = controller;
 
     setIsSyncing(true);
-
     setSyncStatus('loading');
-
     setSyncMessage('Extracting subtitles & speech dialogue in original language...');
-
-
-
+    setSyncedSubtitles(null);
     setIsEmbedRestricted(false);
+
     let detectedTitle = customTitle.trim();
 
     try {
-      const oembedRes = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${ytId}&format=json`);
+      const oembedRes = await fetch(
+        `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${ytId}&format=json`,
+        { signal: controller.signal }
+      );
+      if (seq !== syncSeqRef.current || controller.signal.aborted) return;
       if (oembedRes.ok) {
         const oembedData = await oembedRes.json();
+        if (seq !== syncSeqRef.current || controller.signal.aborted) return;
         if (oembedData.title) {
           detectedTitle = oembedData.title;
           setCustomTitle(oembedData.title);
         }
       } else if (oembedRes.status === 401) {
-        console.warn("YouTube oEmbed returned 401: Video embedding restricted by creator (Error 150)");
+        console.warn('YouTube oEmbed returned 401: Video embedding restricted by creator (Error 150)');
         setIsEmbedRestricted(true);
       }
-    } catch (e) {
-      console.warn("oEmbed fetch notice:", e);
+    } catch (e: any) {
+      if (e?.name === 'AbortError' || seq !== syncSeqRef.current) return;
+      console.warn('oEmbed fetch notice:', e);
     }
 
+    const langHint = inferLanguageHint(detectedTitle);
+    const result = await fetchSubtitlesWithDiagnostics({
+      videoId: ytId,
+      title: detectedTitle,
+      lang: langHint,
+      hasExtension: hasExtensionRef.current,
+      extensionVersion: extensionVersionRef.current,
+      pollMaxAttempts: 12,
+      pollIntervalMs: 2000,
+      enableLocalDaemon: false,
+      enableGeminiFallback: true,
+      signal: controller.signal,
+      onProgress: (msg) => {
+        if (seq === syncSeqRef.current && !controller.signal.aborted) {
+          setSyncMessage(msg);
+        }
+      }
+    });
 
+    if (seq !== syncSeqRef.current || controller.signal.aborted) return;
 
-    const subs = await fetchSubtitlesForVideo(ytId, detectedTitle);
+    if (result.title && !detectedTitle) {
+      setCustomTitle(result.title);
+    }
 
-    const cleanSubs = reconstructSubtitlesSemantically(subs);
-
+    const cleanSubs = reconstructSubtitlesSemantically(result.subtitles);
     setSyncedSubtitles(cleanSubs);
 
     if (cleanSubs.length > 0) {
       setSyncStatus('success');
       const wordCount = cleanSubs.reduce((acc: number, sub: any) => acc + (sub.words?.length || 0), 0);
-      setSyncMessage(`✓ Synchronized dialogue (${cleanSubs.length} cues, ${wordCount} words)`);
+      const sourceLabel =
+        result.source === 'gemini'
+          ? 'Gemini AI'
+          : result.source === 'extension'
+          ? 'Companion Extension'
+          : result.source === 'bookmarklet'
+          ? 'Bookmarklet'
+          : result.source === 'edge'
+          ? 'Edge Extractor'
+          : 'Cloud Cache';
+      setSyncMessage(`✓ Synchronized dialogue via ${sourceLabel} (${cleanSubs.length} cues, ${wordCount} words)`);
     } else {
       setSyncStatus('error');
-      if (hasExtension && !['1.0.3', '1.0.4', '1.0.5'].includes(extensionVersion)) {
-        setSyncMessage(`⚠️ Extension update pending. Please reload extension in chrome://extensions and click RE-SYNC.`);
-      } else if (hasExtension) {
-        setSyncMessage(`⚠️ Extension did not detect captions for this video. You can paste transcript or upload SRT below!`);
-      } else {
-        setSyncMessage(`⚠️ Cloud runner queued. You can also paste transcript or drag the Bookmarklet!`);
-      }
+      setSyncMessage(`⚠️ ${result.error || 'Could not extract captions. Paste transcript or upload SRT below.'}`);
       setShowManualTranscript(true);
     }
     setIsSyncing(false);
-
   };
 
 
 
-  const urlDebounceRef = React.useRef<any>(null);
+  const urlDebounceRef = useRef<any>(null);
 
 
 
@@ -446,6 +287,10 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
       }, 300);
 
     } else {
+
+      syncSeqRef.current++;
+      syncAbortRef.current?.abort();
+      setIsSyncing(false);
 
       setSyncStatus('idle');
 
@@ -596,43 +441,40 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
 
   const handleResyncClip = async (e: React.MouseEvent, clip: ShadowingClip) => {
-
     e.stopPropagation();
-
     setIsResyncingId(clip.id);
+    setResyncFeedback(null);
 
+    const result = await fetchSubtitlesWithDiagnostics({
+      videoId: clip.youtubeId,
+      title: clip.title,
+      lang: inferLanguageHint(clip.title),
+      hasExtension: hasExtensionRef.current,
+      extensionVersion: extensionVersionRef.current,
+      pollMaxAttempts: 12,
+      pollIntervalMs: 2000,
+      enableGeminiFallback: true
+    });
 
-
-    const rawSubs = await fetchSubtitlesForVideo(clip.youtubeId, clip.title);
-
-    const newSubs = reconstructSubtitlesSemantically(rawSubs);
+    const newSubs = reconstructSubtitlesSemantically(result.subtitles);
 
     if (newSubs && newSubs.length > 0) {
-
       const updatedClip = { ...clip, subtitles: newSubs };
-
       const updatedClips = customClips.map(c => c.id === clip.id ? updatedClip : c);
-
       setCustomClips(updatedClips);
-
       try {
-
         localStorage.setItem('toolker_custom_clips', JSON.stringify(updatedClips));
-
       } catch (err) {}
 
-
-
       if (clip.id === currentClipId) {
-
         onSelectClip(updatedClip);
-
       }
-
+      setResyncFeedback({ type: 'success', text: `✓ Re-synced "${clip.title}" (${newSubs.length} cues)` });
+    } else {
+      setResyncFeedback({ type: 'error', text: `⚠️ ${result.error || `Re-sync failed for "${clip.title}".`}` });
     }
 
     setIsResyncingId(null);
-
   };
 
 
@@ -756,6 +598,16 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
         {activeTab === 'presets' && (
 
           <div className="flex-1 overflow-y-auto space-y-3 pr-1">
+
+            {resyncFeedback && (
+              <div className={`p-2.5 rounded border-2 text-xs font-mono ${
+                resyncFeedback.type === 'success'
+                  ? 'bg-[#14261d] border-[#3d7a4d] text-[#8fc49b]'
+                  : 'bg-[#2d1a1a] border-[#cf573c] text-[#fca5a5]'
+              }`}>
+                {resyncFeedback.text}
+              </div>
+            )}
 
             {customClips.length === 0 ? (
 
@@ -1015,6 +867,10 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
                   ? 'bg-[#1b2234] border-[#1c1d20] text-[#a0b4d8]'
 
+                  : syncStatus === 'error'
+
+                  ? 'bg-[#2d1a1a] border-[#cf573c] text-[#fca5a5]'
+
                   : syncedSubtitles && syncedSubtitles.length > 0
 
                   ? 'bg-[#14261d] border-[#1c1d20] text-[#8fc49b]'
@@ -1025,22 +881,25 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
                 <div className="flex items-center justify-between font-bold">
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
 
-                    {syncStatus === 'loading' && <span className="animate-spin">⏳</span>}
+                    {syncStatus === 'loading' && <span className="animate-spin shrink-0">⏳</span>}
 
                     {syncStatus === 'success' && (
 
-                      <span>{syncedSubtitles && syncedSubtitles.length > 0 ? '⚡ 100% SUBTITLES SYNCHRONIZED' : 'ℹ️ VIDEO READY'}</span>
+                      <span className="shrink-0">{syncedSubtitles && syncedSubtitles.length > 0 ? '⚡ 100% SUBTITLES SYNCHRONIZED' : 'ℹ️ VIDEO READY'}</span>
 
                     )}
 
-                    <span className="text-[10px] font-normal tracking-wide">{syncMessage}</span>
+                    {syncStatus === 'error' && (
+
+                      <span className="shrink-0 text-[#cf573c]">⚠️ SYNC NOTICE</span>
+
+                    )}
+
+                    <span className="text-[10px] font-normal tracking-wide break-words">{syncMessage}</span>
 
                   </div>
-
-
-                    
 
                 </div>
 
@@ -1172,9 +1031,15 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
                 </span>
 
                 {hasExtension ? (
-                  <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#1e4620] text-[#a3e635] border border-[#1c1d20]">
-                    {extensionVersion ? `COMPANION v${extensionVersion} ACTIVE ✓` : 'COMPANION ACTIVE ✓'}
-                  </span>
+                  isExtensionVersionSupported(extensionVersion) ? (
+                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#1e4620] text-[#a3e635] border border-[#1c1d20]">
+                      {`COMPANION v${extensionVersion} ACTIVE ✓`}
+                    </span>
+                  ) : (
+                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#7c2d12] text-[#fed7aa] border border-[#1c1d20]">
+                      {`UPDATE EXTENSION (v${extensionVersion || '?'} → v${MIN_EXTENSION_VERSION}+)`}
+                    </span>
+                  )
                 ) : (
                   <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#476171] text-[#ebe6d8] border border-[#1c1d20]">
                     ZERO-CORS READY
@@ -1215,11 +1080,13 @@ const VideoLibraryModal: React.FC<VideoLibraryModalProps> = ({
 
                       onClick={(e) => {
 
-                        // Allow dragging, but if clicked, copy code
+                        // Prevent accidental execution inside Toolker; dragging to bookmarks bar still uses href
+
+                        e.preventDefault();
 
                         if (e.isTrusted) {
 
-                          navigator.clipboard.writeText(BOOKMARKLET_CODE);
+                          navigator.clipboard?.writeText(BOOKMARKLET_CODE).catch(() => {});
 
                           setCopiedBookmarklet(true);
 

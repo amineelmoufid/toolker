@@ -25,8 +25,8 @@ export const VideoDictationInput: React.FC<VideoDictationInputProps> = ({
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Clean raw character tokens (letters and digits require typing; spaces & punctuation auto-fill)
-  const isTypeable = (char: string) => /[a-zA-Z0-9]/.test(char);
+  // Clean raw character tokens (Unicode letters and digits require typing; spaces & punctuation auto-fill)
+  const isTypeable = (char: string) => /[\p{L}\p{N}]/u.test(char);
 
   // Reset when targetText changes
   useEffect(() => {
