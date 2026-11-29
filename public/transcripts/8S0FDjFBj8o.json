@@ -1,0 +1,4952 @@
+{
+  "ok": true,
+  "videoId": "8S0FDjFBj8o",
+  "title": "How to sound smart in your TEDx Talk | Will Stephen | TEDxNewYork",
+  "language": "en",
+  "trackKind": "ai_gemini",
+  "subtitles": [
+    {
+      "id": "cue-1",
+      "start": 16.96,
+      "end": 20.32,
+      "text": "Hear that?",
+      "words": [
+        {
+          "text": "Hear",
+          "start": 16.96,
+          "end": 18.64
+        },
+        {
+          "text": "that?",
+          "start": 18.64,
+          "end": 20.32
+        }
+      ]
+    },
+    {
+      "id": "cue-2",
+      "start": 21.36,
+      "end": 22.48,
+      "text": "That's",
+      "words": [
+        {
+          "text": "That's",
+          "start": 21.36,
+          "end": 22.48
+        }
+      ]
+    },
+    {
+      "id": "cue-3",
+      "start": 23.44,
+      "end": 24.32,
+      "text": "nothing.",
+      "words": [
+        {
+          "text": "nothing.",
+          "start": 23.44,
+          "end": 24.32
+        }
+      ]
+    },
+    {
+      "id": "cue-4",
+      "start": 24.96,
+      "end": 30.2,
+      "text": "Which is what I, as a speaker at today's conference, have for you all.",
+      "words": [
+        {
+          "text": "Which",
+          "start": 24.96,
+          "end": 25.33
+        },
+        {
+          "text": "is",
+          "start": 25.33,
+          "end": 25.7
+        },
+        {
+          "text": "what",
+          "start": 25.7,
+          "end": 26.07
+        },
+        {
+          "text": "I,",
+          "start": 26.07,
+          "end": 26.44
+        },
+        {
+          "text": "as",
+          "start": 26.44,
+          "end": 26.81
+        },
+        {
+          "text": "a",
+          "start": 26.81,
+          "end": 27.18
+        },
+        {
+          "text": "speaker",
+          "start": 27.18,
+          "end": 27.55
+        },
+        {
+          "text": "at",
+          "start": 27.55,
+          "end": 27.92
+        },
+        {
+          "text": "today's",
+          "start": 27.92,
+          "end": 28.29
+        },
+        {
+          "text": "conference,",
+          "start": 28.29,
+          "end": 28.66
+        },
+        {
+          "text": "have",
+          "start": 28.66,
+          "end": 29.03
+        },
+        {
+          "text": "for",
+          "start": 29.03,
+          "end": 29.4
+        },
+        {
+          "text": "you",
+          "start": 29.4,
+          "end": 29.77
+        },
+        {
+          "text": "all.",
+          "start": 29.77,
+          "end": 30.14
+        }
+      ]
+    },
+    {
+      "id": "cue-5",
+      "start": 30.92,
+      "end": 32.24,
+      "text": "I have nothing.",
+      "words": [
+        {
+          "text": "I",
+          "start": 30.92,
+          "end": 31.36
+        },
+        {
+          "text": "have",
+          "start": 31.36,
+          "end": 31.8
+        },
+        {
+          "text": "nothing.",
+          "start": 31.8,
+          "end": 32.24
+        }
+      ]
+    },
+    {
+      "id": "cue-6",
+      "start": 33.16,
+      "end": 37.64,
+      "text": "Nada, zip, zilch, zippo.",
+      "words": [
+        {
+          "text": "Nada,",
+          "start": 33.16,
+          "end": 34.28
+        },
+        {
+          "text": "zip,",
+          "start": 34.28,
+          "end": 35.4
+        },
+        {
+          "text": "zilch,",
+          "start": 35.4,
+          "end": 36.52
+        },
+        {
+          "text": "zippo.",
+          "start": 36.52,
+          "end": 37.64
+        }
+      ]
+    },
+    {
+      "id": "cue-7",
+      "start": 38.6,
+      "end": 39.84,
+      "text": "Nothing smart,",
+      "words": [
+        {
+          "text": "Nothing",
+          "start": 38.6,
+          "end": 39.22
+        },
+        {
+          "text": "smart,",
+          "start": 39.22,
+          "end": 39.84
+        }
+      ]
+    },
+    {
+      "id": "cue-8",
+      "start": 40.52,
+      "end": 41.68,
+      "text": "nothing inspirational,",
+      "words": [
+        {
+          "text": "nothing",
+          "start": 40.52,
+          "end": 41.1
+        },
+        {
+          "text": "inspirational,",
+          "start": 41.1,
+          "end": 41.68
+        }
+      ]
+    },
+    {
+      "id": "cue-9",
+      "start": 41.68,
+      "end": 44.44,
+      "text": "nothing even remotely researched at all.",
+      "words": [
+        {
+          "text": "nothing",
+          "start": 41.68,
+          "end": 42.14
+        },
+        {
+          "text": "even",
+          "start": 42.14,
+          "end": 42.6
+        },
+        {
+          "text": "remotely",
+          "start": 42.6,
+          "end": 43.06
+        },
+        {
+          "text": "researched",
+          "start": 43.06,
+          "end": 43.52
+        },
+        {
+          "text": "at",
+          "start": 43.52,
+          "end": 43.98
+        },
+        {
+          "text": "all.",
+          "start": 43.98,
+          "end": 44.44
+        }
+      ]
+    },
+    {
+      "id": "cue-10",
+      "start": 45.4,
+      "end": 46.76,
+      "text": "I have absolutely nothing to say whatsoever.",
+      "words": [
+        {
+          "text": "I",
+          "start": 45.4,
+          "end": 45.59
+        },
+        {
+          "text": "have",
+          "start": 45.59,
+          "end": 45.78
+        },
+        {
+          "text": "absolutely",
+          "start": 45.78,
+          "end": 45.97
+        },
+        {
+          "text": "nothing",
+          "start": 45.97,
+          "end": 46.16
+        },
+        {
+          "text": "to",
+          "start": 46.16,
+          "end": 46.35
+        },
+        {
+          "text": "say",
+          "start": 46.35,
+          "end": 46.54
+        },
+        {
+          "text": "whatsoever.",
+          "start": 46.54,
+          "end": 46.73
+        }
+      ]
+    },
+    {
+      "id": "cue-11",
+      "start": 47.52,
+      "end": 52.68,
+      "text": "And yet, through my manner of speaking, I will make it seem like I do.",
+      "words": [
+        {
+          "text": "And",
+          "start": 47.52,
+          "end": 47.86
+        },
+        {
+          "text": "yet,",
+          "start": 47.86,
+          "end": 48.2
+        },
+        {
+          "text": "through",
+          "start": 48.2,
+          "end": 48.54
+        },
+        {
+          "text": "my",
+          "start": 48.54,
+          "end": 48.88
+        },
+        {
+          "text": "manner",
+          "start": 48.88,
+          "end": 49.22
+        },
+        {
+          "text": "of",
+          "start": 49.22,
+          "end": 49.56
+        },
+        {
+          "text": "speaking,",
+          "start": 49.56,
+          "end": 49.9
+        },
+        {
+          "text": "I",
+          "start": 49.9,
+          "end": 50.24
+        },
+        {
+          "text": "will",
+          "start": 50.24,
+          "end": 50.58
+        },
+        {
+          "text": "make",
+          "start": 50.58,
+          "end": 50.92
+        },
+        {
+          "text": "it",
+          "start": 50.92,
+          "end": 51.26
+        },
+        {
+          "text": "seem",
+          "start": 51.26,
+          "end": 51.6
+        },
+        {
+          "text": "like",
+          "start": 51.6,
+          "end": 51.94
+        },
+        {
+          "text": "I",
+          "start": 51.94,
+          "end": 52.28
+        },
+        {
+          "text": "do.",
+          "start": 52.28,
+          "end": 52.62
+        }
+      ]
+    },
+    {
+      "id": "cue-12",
+      "start": 53.96,
+      "end": 57.18,
+      "text": "Like what I am saying is brilliant.",
+      "words": [
+        {
+          "text": "Like",
+          "start": 53.96,
+          "end": 54.42
+        },
+        {
+          "text": "what",
+          "start": 54.42,
+          "end": 54.88
+        },
+        {
+          "text": "I",
+          "start": 54.88,
+          "end": 55.34
+        },
+        {
+          "text": "am",
+          "start": 55.34,
+          "end": 55.8
+        },
+        {
+          "text": "saying",
+          "start": 55.8,
+          "end": 56.26
+        },
+        {
+          "text": "is",
+          "start": 56.26,
+          "end": 56.72
+        },
+        {
+          "text": "brilliant.",
+          "start": 56.72,
+          "end": 57.18
+        }
+      ]
+    },
+    {
+      "id": "cue-13",
+      "start": 57.6,
+      "end": 61.34,
+      "text": "And maybe, just maybe, you will feel like you've learned something.",
+      "words": [
+        {
+          "text": "And",
+          "start": 57.6,
+          "end": 57.94
+        },
+        {
+          "text": "maybe,",
+          "start": 57.94,
+          "end": 58.28
+        },
+        {
+          "text": "just",
+          "start": 58.28,
+          "end": 58.62
+        },
+        {
+          "text": "maybe,",
+          "start": 58.62,
+          "end": 58.96
+        },
+        {
+          "text": "you",
+          "start": 58.96,
+          "end": 59.3
+        },
+        {
+          "text": "will",
+          "start": 59.3,
+          "end": 59.64
+        },
+        {
+          "text": "feel",
+          "start": 59.64,
+          "end": 59.98
+        },
+        {
+          "text": "like",
+          "start": 59.98,
+          "end": 60.32
+        },
+        {
+          "text": "you've",
+          "start": 60.32,
+          "end": 60.66
+        },
+        {
+          "text": "learned",
+          "start": 60.66,
+          "end": 61.0
+        },
+        {
+          "text": "something.",
+          "start": 61.0,
+          "end": 61.34
+        }
+      ]
+    },
+    {
+      "id": "cue-14",
+      "start": 62.48,
+      "end": 64.92,
+      "text": "Now, I'm going to get started with the opening.",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 62.48,
+          "end": 62.75
+        },
+        {
+          "text": "I'm",
+          "start": 62.75,
+          "end": 63.02
+        },
+        {
+          "text": "going",
+          "start": 63.02,
+          "end": 63.29
+        },
+        {
+          "text": "to",
+          "start": 63.29,
+          "end": 63.56
+        },
+        {
+          "text": "get",
+          "start": 63.56,
+          "end": 63.83
+        },
+        {
+          "text": "started",
+          "start": 63.83,
+          "end": 64.1
+        },
+        {
+          "text": "with",
+          "start": 64.1,
+          "end": 64.37
+        },
+        {
+          "text": "the",
+          "start": 64.37,
+          "end": 64.64
+        },
+        {
+          "text": "opening.",
+          "start": 64.64,
+          "end": 64.91
+        }
+      ]
+    },
+    {
+      "id": "cue-15",
+      "start": 64.92,
+      "end": 66.9,
+      "text": "I'm going to make a lot of hand gestures.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 64.92,
+          "end": 65.14
+        },
+        {
+          "text": "going",
+          "start": 65.14,
+          "end": 65.36
+        },
+        {
+          "text": "to",
+          "start": 65.36,
+          "end": 65.58
+        },
+        {
+          "text": "make",
+          "start": 65.58,
+          "end": 65.8
+        },
+        {
+          "text": "a",
+          "start": 65.8,
+          "end": 66.02
+        },
+        {
+          "text": "lot",
+          "start": 66.02,
+          "end": 66.24
+        },
+        {
+          "text": "of",
+          "start": 66.24,
+          "end": 66.46
+        },
+        {
+          "text": "hand",
+          "start": 66.46,
+          "end": 66.68
+        },
+        {
+          "text": "gestures.",
+          "start": 66.68,
+          "end": 66.9
+        }
+      ]
+    },
+    {
+      "id": "cue-16",
+      "start": 67.36,
+      "end": 68.98,
+      "text": "I'm going to do this with my right hand.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 67.36,
+          "end": 67.54
+        },
+        {
+          "text": "going",
+          "start": 67.54,
+          "end": 67.72
+        },
+        {
+          "text": "to",
+          "start": 67.72,
+          "end": 67.9
+        },
+        {
+          "text": "do",
+          "start": 67.9,
+          "end": 68.08
+        },
+        {
+          "text": "this",
+          "start": 68.08,
+          "end": 68.26
+        },
+        {
+          "text": "with",
+          "start": 68.26,
+          "end": 68.44
+        },
+        {
+          "text": "my",
+          "start": 68.44,
+          "end": 68.62
+        },
+        {
+          "text": "right",
+          "start": 68.62,
+          "end": 68.8
+        },
+        {
+          "text": "hand.",
+          "start": 68.8,
+          "end": 68.98
+        }
+      ]
+    },
+    {
+      "id": "cue-17",
+      "start": 68.98,
+      "end": 70.1,
+      "text": "I'm going to do this with my left.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 68.98,
+          "end": 69.12
+        },
+        {
+          "text": "going",
+          "start": 69.12,
+          "end": 69.26
+        },
+        {
+          "text": "to",
+          "start": 69.26,
+          "end": 69.4
+        },
+        {
+          "text": "do",
+          "start": 69.4,
+          "end": 69.54
+        },
+        {
+          "text": "this",
+          "start": 69.54,
+          "end": 69.68
+        },
+        {
+          "text": "with",
+          "start": 69.68,
+          "end": 69.82
+        },
+        {
+          "text": "my",
+          "start": 69.82,
+          "end": 69.96
+        },
+        {
+          "text": "left.",
+          "start": 69.96,
+          "end": 70.1
+        }
+      ]
+    },
+    {
+      "id": "cue-18",
+      "start": 70.1,
+      "end": 71.99,
+      "text": "I I'm going to adjust my glasses.",
+      "words": [
+        {
+          "text": "I",
+          "start": 70.1,
+          "end": 70.37
+        },
+        {
+          "text": "I'm",
+          "start": 70.37,
+          "end": 70.64
+        },
+        {
+          "text": "going",
+          "start": 70.64,
+          "end": 70.91
+        },
+        {
+          "text": "to",
+          "start": 70.91,
+          "end": 71.18
+        },
+        {
+          "text": "adjust",
+          "start": 71.18,
+          "end": 71.45
+        },
+        {
+          "text": "my",
+          "start": 71.45,
+          "end": 71.72
+        },
+        {
+          "text": "glasses.",
+          "start": 71.72,
+          "end": 71.99
+        }
+      ]
+    },
+    {
+      "id": "cue-19",
+      "start": 72.8,
+      "end": 74.9,
+      "text": "And then I'm going to ask you all a question.",
+      "words": [
+        {
+          "text": "And",
+          "start": 72.8,
+          "end": 73.01
+        },
+        {
+          "text": "then",
+          "start": 73.01,
+          "end": 73.22
+        },
+        {
+          "text": "I'm",
+          "start": 73.22,
+          "end": 73.43
+        },
+        {
+          "text": "going",
+          "start": 73.43,
+          "end": 73.64
+        },
+        {
+          "text": "to",
+          "start": 73.64,
+          "end": 73.85
+        },
+        {
+          "text": "ask",
+          "start": 73.85,
+          "end": 74.06
+        },
+        {
+          "text": "you",
+          "start": 74.06,
+          "end": 74.27
+        },
+        {
+          "text": "all",
+          "start": 74.27,
+          "end": 74.48
+        },
+        {
+          "text": "a",
+          "start": 74.48,
+          "end": 74.69
+        },
+        {
+          "text": "question.",
+          "start": 74.69,
+          "end": 74.9
+        }
+      ]
+    },
+    {
+      "id": "cue-20",
+      "start": 74.9,
+      "end": 77.48,
+      "text": "Uh by show of hands, how many of you all have been asked a question before?",
+      "words": [
+        {
+          "text": "Uh",
+          "start": 74.9,
+          "end": 75.06
+        },
+        {
+          "text": "by",
+          "start": 75.06,
+          "end": 75.22
+        },
+        {
+          "text": "show",
+          "start": 75.22,
+          "end": 75.38
+        },
+        {
+          "text": "of",
+          "start": 75.38,
+          "end": 75.54
+        },
+        {
+          "text": "hands,",
+          "start": 75.54,
+          "end": 75.7
+        },
+        {
+          "text": "how",
+          "start": 75.7,
+          "end": 75.86
+        },
+        {
+          "text": "many",
+          "start": 75.86,
+          "end": 76.02
+        },
+        {
+          "text": "of",
+          "start": 76.02,
+          "end": 76.18
+        },
+        {
+          "text": "you",
+          "start": 76.18,
+          "end": 76.34
+        },
+        {
+          "text": "all",
+          "start": 76.34,
+          "end": 76.5
+        },
+        {
+          "text": "have",
+          "start": 76.5,
+          "end": 76.66
+        },
+        {
+          "text": "been",
+          "start": 76.66,
+          "end": 76.82
+        },
+        {
+          "text": "asked",
+          "start": 76.82,
+          "end": 76.98
+        },
+        {
+          "text": "a",
+          "start": 76.98,
+          "end": 77.14
+        },
+        {
+          "text": "question",
+          "start": 77.14,
+          "end": 77.3
+        },
+        {
+          "text": "before?",
+          "start": 77.3,
+          "end": 77.46
+        }
+      ]
+    },
+    {
+      "id": "cue-21",
+      "start": 78.52,
+      "end": 80.08,
+      "text": "Okay, great. I'm seeing some hands.",
+      "words": [
+        {
+          "text": "Okay,",
+          "start": 78.52,
+          "end": 78.78
+        },
+        {
+          "text": "great.",
+          "start": 78.78,
+          "end": 79.04
+        },
+        {
+          "text": "I'm",
+          "start": 79.04,
+          "end": 79.3
+        },
+        {
+          "text": "seeing",
+          "start": 79.3,
+          "end": 79.56
+        },
+        {
+          "text": "some",
+          "start": 79.56,
+          "end": 79.82
+        },
+        {
+          "text": "hands.",
+          "start": 79.82,
+          "end": 80.08
+        }
+      ]
+    },
+    {
+      "id": "cue-22",
+      "start": 80.08,
+      "end": 81.36,
+      "text": "And again, I have nothing here.",
+      "words": [
+        {
+          "text": "And",
+          "start": 80.08,
+          "end": 80.29
+        },
+        {
+          "text": "again,",
+          "start": 80.29,
+          "end": 80.5
+        },
+        {
+          "text": "I",
+          "start": 80.5,
+          "end": 80.71
+        },
+        {
+          "text": "have",
+          "start": 80.71,
+          "end": 80.92
+        },
+        {
+          "text": "nothing",
+          "start": 80.92,
+          "end": 81.13
+        },
+        {
+          "text": "here.",
+          "start": 81.13,
+          "end": 81.34
+        }
+      ]
+    },
+    {
+      "id": "cue-23",
+      "start": 83.36,
+      "end": 87.2,
+      "text": "Now, I'm going to react to that and act like I'm telling you a personal anecdote.",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 83.36,
+          "end": 83.6
+        },
+        {
+          "text": "I'm",
+          "start": 83.6,
+          "end": 83.84
+        },
+        {
+          "text": "going",
+          "start": 83.84,
+          "end": 84.08
+        },
+        {
+          "text": "to",
+          "start": 84.08,
+          "end": 84.32
+        },
+        {
+          "text": "react",
+          "start": 84.32,
+          "end": 84.56
+        },
+        {
+          "text": "to",
+          "start": 84.56,
+          "end": 84.8
+        },
+        {
+          "text": "that",
+          "start": 84.8,
+          "end": 85.04
+        },
+        {
+          "text": "and",
+          "start": 85.04,
+          "end": 85.28
+        },
+        {
+          "text": "act",
+          "start": 85.28,
+          "end": 85.52
+        },
+        {
+          "text": "like",
+          "start": 85.52,
+          "end": 85.76
+        },
+        {
+          "text": "I'm",
+          "start": 85.76,
+          "end": 86.0
+        },
+        {
+          "text": "telling",
+          "start": 86.0,
+          "end": 86.24
+        },
+        {
+          "text": "you",
+          "start": 86.24,
+          "end": 86.48
+        },
+        {
+          "text": "a",
+          "start": 86.48,
+          "end": 86.72
+        },
+        {
+          "text": "personal",
+          "start": 86.72,
+          "end": 86.96
+        },
+        {
+          "text": "anecdote.",
+          "start": 86.96,
+          "end": 87.2
+        }
+      ]
+    },
+    {
+      "id": "cue-24",
+      "start": 88.76,
+      "end": 90.46,
+      "text": "Something to break the tension.",
+      "words": [
+        {
+          "text": "Something",
+          "start": 88.76,
+          "end": 89.1
+        },
+        {
+          "text": "to",
+          "start": 89.1,
+          "end": 89.44
+        },
+        {
+          "text": "break",
+          "start": 89.44,
+          "end": 89.78
+        },
+        {
+          "text": "the",
+          "start": 89.78,
+          "end": 90.12
+        },
+        {
+          "text": "tension.",
+          "start": 90.12,
+          "end": 90.46
+        }
+      ]
+    },
+    {
+      "id": "cue-25",
+      "start": 91.2,
+      "end": 93.37,
+      "text": "Something to endear myself a little bit.",
+      "words": [
+        {
+          "text": "Something",
+          "start": 91.2,
+          "end": 91.51
+        },
+        {
+          "text": "to",
+          "start": 91.51,
+          "end": 91.82
+        },
+        {
+          "text": "endear",
+          "start": 91.82,
+          "end": 92.13
+        },
+        {
+          "text": "myself",
+          "start": 92.13,
+          "end": 92.44
+        },
+        {
+          "text": "a",
+          "start": 92.44,
+          "end": 92.75
+        },
+        {
+          "text": "little",
+          "start": 92.75,
+          "end": 93.06
+        },
+        {
+          "text": "bit.",
+          "start": 93.06,
+          "end": 93.37
+        }
+      ]
+    },
+    {
+      "id": "cue-26",
+      "start": 93.92,
+      "end": 96.52,
+      "text": "Something kind of uh embarrassing.",
+      "words": [
+        {
+          "text": "Something",
+          "start": 93.92,
+          "end": 94.44
+        },
+        {
+          "text": "kind",
+          "start": 94.44,
+          "end": 94.96
+        },
+        {
+          "text": "of",
+          "start": 94.96,
+          "end": 95.48
+        },
+        {
+          "text": "uh",
+          "start": 95.48,
+          "end": 96.0
+        },
+        {
+          "text": "embarrassing.",
+          "start": 96.0,
+          "end": 96.52
+        }
+      ]
+    },
+    {
+      "id": "cue-27",
+      "start": 98.4,
+      "end": 99.9,
+      "text": "And you guys are going to make an aw sound.",
+      "words": [
+        {
+          "text": "And",
+          "start": 98.4,
+          "end": 98.55
+        },
+        {
+          "text": "you",
+          "start": 98.55,
+          "end": 98.7
+        },
+        {
+          "text": "guys",
+          "start": 98.7,
+          "end": 98.85
+        },
+        {
+          "text": "are",
+          "start": 98.85,
+          "end": 99.0
+        },
+        {
+          "text": "going",
+          "start": 99.0,
+          "end": 99.15
+        },
+        {
+          "text": "to",
+          "start": 99.15,
+          "end": 99.3
+        },
+        {
+          "text": "make",
+          "start": 99.3,
+          "end": 99.45
+        },
+        {
+          "text": "an",
+          "start": 99.45,
+          "end": 99.6
+        },
+        {
+          "text": "aw",
+          "start": 99.6,
+          "end": 99.75
+        },
+        {
+          "text": "sound.",
+          "start": 99.75,
+          "end": 99.9
+        }
+      ]
+    },
+    {
+      "id": "cue-28",
+      "start": 100.84,
+      "end": 101.56,
+      "text": "It's true.",
+      "words": [
+        {
+          "text": "It's",
+          "start": 100.84,
+          "end": 101.2
+        },
+        {
+          "text": "true.",
+          "start": 101.2,
+          "end": 101.56
+        }
+      ]
+    },
+    {
+      "id": "cue-29",
+      "start": 101.76,
+      "end": 102.48,
+      "text": "It really happened.",
+      "words": [
+        {
+          "text": "It",
+          "start": 101.76,
+          "end": 102.0
+        },
+        {
+          "text": "really",
+          "start": 102.0,
+          "end": 102.24
+        },
+        {
+          "text": "happened.",
+          "start": 102.24,
+          "end": 102.48
+        }
+      ]
+    },
+    {
+      "id": "cue-30",
+      "start": 105.16,
+      "end": 106.37,
+      "text": "And now I'm going to bring it to a broader point.",
+      "words": [
+        {
+          "text": "And",
+          "start": 105.16,
+          "end": 105.27
+        },
+        {
+          "text": "now",
+          "start": 105.27,
+          "end": 105.38
+        },
+        {
+          "text": "I'm",
+          "start": 105.38,
+          "end": 105.49
+        },
+        {
+          "text": "going",
+          "start": 105.49,
+          "end": 105.6
+        },
+        {
+          "text": "to",
+          "start": 105.6,
+          "end": 105.71
+        },
+        {
+          "text": "bring",
+          "start": 105.71,
+          "end": 105.82
+        },
+        {
+          "text": "it",
+          "start": 105.82,
+          "end": 105.93
+        },
+        {
+          "text": "to",
+          "start": 105.93,
+          "end": 106.04
+        },
+        {
+          "text": "a",
+          "start": 106.04,
+          "end": 106.15
+        },
+        {
+          "text": "broader",
+          "start": 106.15,
+          "end": 106.26
+        },
+        {
+          "text": "point.",
+          "start": 106.26,
+          "end": 106.37
+        }
+      ]
+    },
+    {
+      "id": "cue-31",
+      "start": 107.0,
+      "end": 107.98,
+      "text": "I'm going to reel you back in.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 107.0,
+          "end": 107.14
+        },
+        {
+          "text": "going",
+          "start": 107.14,
+          "end": 107.28
+        },
+        {
+          "text": "to",
+          "start": 107.28,
+          "end": 107.42
+        },
+        {
+          "text": "reel",
+          "start": 107.42,
+          "end": 107.56
+        },
+        {
+          "text": "you",
+          "start": 107.56,
+          "end": 107.7
+        },
+        {
+          "text": "back",
+          "start": 107.7,
+          "end": 107.84
+        },
+        {
+          "text": "in.",
+          "start": 107.84,
+          "end": 107.98
+        }
+      ]
+    },
+    {
+      "id": "cue-32",
+      "start": 109.52,
+      "end": 110.84,
+      "text": "I'm going to make it intellectual.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 109.52,
+          "end": 109.74
+        },
+        {
+          "text": "going",
+          "start": 109.74,
+          "end": 109.96
+        },
+        {
+          "text": "to",
+          "start": 109.96,
+          "end": 110.18
+        },
+        {
+          "text": "make",
+          "start": 110.18,
+          "end": 110.4
+        },
+        {
+          "text": "it",
+          "start": 110.4,
+          "end": 110.62
+        },
+        {
+          "text": "intellectual.",
+          "start": 110.62,
+          "end": 110.84
+        }
+      ]
+    },
+    {
+      "id": "cue-33",
+      "start": 111.96,
+      "end": 113.68,
+      "text": "I'm going to bring it to this man right here.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 111.96,
+          "end": 112.13
+        },
+        {
+          "text": "going",
+          "start": 112.13,
+          "end": 112.3
+        },
+        {
+          "text": "to",
+          "start": 112.3,
+          "end": 112.47
+        },
+        {
+          "text": "bring",
+          "start": 112.47,
+          "end": 112.64
+        },
+        {
+          "text": "it",
+          "start": 112.64,
+          "end": 112.81
+        },
+        {
+          "text": "to",
+          "start": 112.81,
+          "end": 112.98
+        },
+        {
+          "text": "this",
+          "start": 112.98,
+          "end": 113.15
+        },
+        {
+          "text": "man",
+          "start": 113.15,
+          "end": 113.32
+        },
+        {
+          "text": "right",
+          "start": 113.32,
+          "end": 113.49
+        },
+        {
+          "text": "here.",
+          "start": 113.49,
+          "end": 113.66
+        }
+      ]
+    },
+    {
+      "id": "cue-34",
+      "start": 115.32,
+      "end": 119.55,
+      "text": "Now, what this man did was important, I'm sure.",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 115.32,
+          "end": 115.79
+        },
+        {
+          "text": "what",
+          "start": 115.79,
+          "end": 116.26
+        },
+        {
+          "text": "this",
+          "start": 116.26,
+          "end": 116.73
+        },
+        {
+          "text": "man",
+          "start": 116.73,
+          "end": 117.2
+        },
+        {
+          "text": "did",
+          "start": 117.2,
+          "end": 117.67
+        },
+        {
+          "text": "was",
+          "start": 117.67,
+          "end": 118.14
+        },
+        {
+          "text": "important,",
+          "start": 118.14,
+          "end": 118.61
+        },
+        {
+          "text": "I'm",
+          "start": 118.61,
+          "end": 119.08
+        },
+        {
+          "text": "sure.",
+          "start": 119.08,
+          "end": 119.55
+        }
+      ]
+    },
+    {
+      "id": "cue-35",
+      "start": 121.32,
+      "end": 123.56,
+      "text": "But I, for one, have no idea who he is.",
+      "words": [
+        {
+          "text": "But",
+          "start": 121.32,
+          "end": 121.54
+        },
+        {
+          "text": "I,",
+          "start": 121.54,
+          "end": 121.76
+        },
+        {
+          "text": "for",
+          "start": 121.76,
+          "end": 121.98
+        },
+        {
+          "text": "one,",
+          "start": 121.98,
+          "end": 122.2
+        },
+        {
+          "text": "have",
+          "start": 122.2,
+          "end": 122.42
+        },
+        {
+          "text": "no",
+          "start": 122.42,
+          "end": 122.64
+        },
+        {
+          "text": "idea",
+          "start": 122.64,
+          "end": 122.86
+        },
+        {
+          "text": "who",
+          "start": 122.86,
+          "end": 123.08
+        },
+        {
+          "text": "he",
+          "start": 123.08,
+          "end": 123.3
+        },
+        {
+          "text": "is.",
+          "start": 123.3,
+          "end": 123.52
+        }
+      ]
+    },
+    {
+      "id": "cue-36",
+      "start": 125.04,
+      "end": 127.32,
+      "text": "I simply Google-imaged the word \"scientist\".",
+      "words": [
+        {
+          "text": "I",
+          "start": 125.04,
+          "end": 125.42
+        },
+        {
+          "text": "simply",
+          "start": 125.42,
+          "end": 125.8
+        },
+        {
+          "text": "Google-imaged",
+          "start": 125.8,
+          "end": 126.18
+        },
+        {
+          "text": "the",
+          "start": 126.18,
+          "end": 126.56
+        },
+        {
+          "text": "word",
+          "start": 126.56,
+          "end": 126.94
+        },
+        {
+          "text": "\"scientist\".",
+          "start": 126.94,
+          "end": 127.32
+        }
+      ]
+    },
+    {
+      "id": "cue-37",
+      "start": 128.84,
+      "end": 131.7,
+      "text": "And now, you see, I'd like it to seem like I'm making points.",
+      "words": [
+        {
+          "text": "And",
+          "start": 128.84,
+          "end": 129.06
+        },
+        {
+          "text": "now,",
+          "start": 129.06,
+          "end": 129.28
+        },
+        {
+          "text": "you",
+          "start": 129.28,
+          "end": 129.5
+        },
+        {
+          "text": "see,",
+          "start": 129.5,
+          "end": 129.72
+        },
+        {
+          "text": "I'd",
+          "start": 129.72,
+          "end": 129.94
+        },
+        {
+          "text": "like",
+          "start": 129.94,
+          "end": 130.16
+        },
+        {
+          "text": "it",
+          "start": 130.16,
+          "end": 130.38
+        },
+        {
+          "text": "to",
+          "start": 130.38,
+          "end": 130.6
+        },
+        {
+          "text": "seem",
+          "start": 130.6,
+          "end": 130.82
+        },
+        {
+          "text": "like",
+          "start": 130.82,
+          "end": 131.04
+        },
+        {
+          "text": "I'm",
+          "start": 131.04,
+          "end": 131.26
+        },
+        {
+          "text": "making",
+          "start": 131.26,
+          "end": 131.48
+        },
+        {
+          "text": "points.",
+          "start": 131.48,
+          "end": 131.7
+        }
+      ]
+    },
+    {
+      "id": "cue-38",
+      "start": 132.28,
+      "end": 135.52,
+      "text": "Building an argument, inspiring you to change your life.",
+      "words": [
+        {
+          "text": "Building",
+          "start": 132.28,
+          "end": 132.64
+        },
+        {
+          "text": "an",
+          "start": 132.64,
+          "end": 133.0
+        },
+        {
+          "text": "argument,",
+          "start": 133.0,
+          "end": 133.36
+        },
+        {
+          "text": "inspiring",
+          "start": 133.36,
+          "end": 133.72
+        },
+        {
+          "text": "you",
+          "start": 133.72,
+          "end": 134.08
+        },
+        {
+          "text": "to",
+          "start": 134.08,
+          "end": 134.44
+        },
+        {
+          "text": "change",
+          "start": 134.44,
+          "end": 134.8
+        },
+        {
+          "text": "your",
+          "start": 134.8,
+          "end": 135.16
+        },
+        {
+          "text": "life.",
+          "start": 135.16,
+          "end": 135.52
+        }
+      ]
+    },
+    {
+      "id": "cue-39",
+      "start": 136.08,
+      "end": 139.77,
+      "text": "When in reality, this is just me buying time.",
+      "words": [
+        {
+          "text": "When",
+          "start": 136.08,
+          "end": 136.49
+        },
+        {
+          "text": "in",
+          "start": 136.49,
+          "end": 136.9
+        },
+        {
+          "text": "reality,",
+          "start": 136.9,
+          "end": 137.31
+        },
+        {
+          "text": "this",
+          "start": 137.31,
+          "end": 137.72
+        },
+        {
+          "text": "is",
+          "start": 137.72,
+          "end": 138.13
+        },
+        {
+          "text": "just",
+          "start": 138.13,
+          "end": 138.54
+        },
+        {
+          "text": "me",
+          "start": 138.54,
+          "end": 138.95
+        },
+        {
+          "text": "buying",
+          "start": 138.95,
+          "end": 139.36
+        },
+        {
+          "text": "time.",
+          "start": 139.36,
+          "end": 139.77
+        }
+      ]
+    },
+    {
+      "id": "cue-40",
+      "start": 141.6,
+      "end": 143.29,
+      "text": "Now, if you don't believe me, let's take a look at the numbers.",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 141.6,
+          "end": 141.73
+        },
+        {
+          "text": "if",
+          "start": 141.73,
+          "end": 141.86
+        },
+        {
+          "text": "you",
+          "start": 141.86,
+          "end": 141.99
+        },
+        {
+          "text": "don't",
+          "start": 141.99,
+          "end": 142.12
+        },
+        {
+          "text": "believe",
+          "start": 142.12,
+          "end": 142.25
+        },
+        {
+          "text": "me,",
+          "start": 142.25,
+          "end": 142.38
+        },
+        {
+          "text": "let's",
+          "start": 142.38,
+          "end": 142.51
+        },
+        {
+          "text": "take",
+          "start": 142.51,
+          "end": 142.64
+        },
+        {
+          "text": "a",
+          "start": 142.64,
+          "end": 142.77
+        },
+        {
+          "text": "look",
+          "start": 142.77,
+          "end": 142.9
+        },
+        {
+          "text": "at",
+          "start": 142.9,
+          "end": 143.03
+        },
+        {
+          "text": "the",
+          "start": 143.03,
+          "end": 143.16
+        },
+        {
+          "text": "numbers.",
+          "start": 143.16,
+          "end": 143.29
+        }
+      ]
+    },
+    {
+      "id": "cue-41",
+      "start": 143.29,
+      "end": 144.37,
+      "text": "This is a real thing that's happening right now.",
+      "words": [
+        {
+          "text": "This",
+          "start": 143.29,
+          "end": 143.41
+        },
+        {
+          "text": "is",
+          "start": 143.41,
+          "end": 143.53
+        },
+        {
+          "text": "a",
+          "start": 143.53,
+          "end": 143.65
+        },
+        {
+          "text": "real",
+          "start": 143.65,
+          "end": 143.77
+        },
+        {
+          "text": "thing",
+          "start": 143.77,
+          "end": 143.89
+        },
+        {
+          "text": "that's",
+          "start": 143.89,
+          "end": 144.01
+        },
+        {
+          "text": "happening",
+          "start": 144.01,
+          "end": 144.13
+        },
+        {
+          "text": "right",
+          "start": 144.13,
+          "end": 144.25
+        },
+        {
+          "text": "now.",
+          "start": 144.25,
+          "end": 144.37
+        }
+      ]
+    },
+    {
+      "id": "cue-42",
+      "start": 145.44,
+      "end": 147.16,
+      "text": "The number of talks that I'm giving is one.",
+      "words": [
+        {
+          "text": "The",
+          "start": 145.44,
+          "end": 145.63
+        },
+        {
+          "text": "number",
+          "start": 145.63,
+          "end": 145.82
+        },
+        {
+          "text": "of",
+          "start": 145.82,
+          "end": 146.01
+        },
+        {
+          "text": "talks",
+          "start": 146.01,
+          "end": 146.2
+        },
+        {
+          "text": "that",
+          "start": 146.2,
+          "end": 146.39
+        },
+        {
+          "text": "I'm",
+          "start": 146.39,
+          "end": 146.58
+        },
+        {
+          "text": "giving",
+          "start": 146.58,
+          "end": 146.77
+        },
+        {
+          "text": "is",
+          "start": 146.77,
+          "end": 146.96
+        },
+        {
+          "text": "one.",
+          "start": 146.96,
+          "end": 147.15
+        }
+      ]
+    },
+    {
+      "id": "cue-43",
+      "start": 148.96,
+      "end": 152.11,
+      "text": "Interesting facts imparted thus far in said talk, well that's going to be a zero.",
+      "words": [
+        {
+          "text": "Interesting",
+          "start": 148.96,
+          "end": 149.17
+        },
+        {
+          "text": "facts",
+          "start": 149.17,
+          "end": 149.38
+        },
+        {
+          "text": "imparted",
+          "start": 149.38,
+          "end": 149.59
+        },
+        {
+          "text": "thus",
+          "start": 149.59,
+          "end": 149.8
+        },
+        {
+          "text": "far",
+          "start": 149.8,
+          "end": 150.01
+        },
+        {
+          "text": "in",
+          "start": 150.01,
+          "end": 150.22
+        },
+        {
+          "text": "said",
+          "start": 150.22,
+          "end": 150.43
+        },
+        {
+          "text": "talk,",
+          "start": 150.43,
+          "end": 150.64
+        },
+        {
+          "text": "well",
+          "start": 150.64,
+          "end": 150.85
+        },
+        {
+          "text": "that's",
+          "start": 150.85,
+          "end": 151.06
+        },
+        {
+          "text": "going",
+          "start": 151.06,
+          "end": 151.27
+        },
+        {
+          "text": "to",
+          "start": 151.27,
+          "end": 151.48
+        },
+        {
+          "text": "be",
+          "start": 151.48,
+          "end": 151.69
+        },
+        {
+          "text": "a",
+          "start": 151.69,
+          "end": 151.9
+        },
+        {
+          "text": "zero.",
+          "start": 151.9,
+          "end": 152.11
+        }
+      ]
+    },
+    {
+      "id": "cue-44",
+      "start": 153.28,
+      "end": 156.46,
+      "text": "My height in inches is 70.5.",
+      "words": [
+        {
+          "text": "My",
+          "start": 153.28,
+          "end": 153.81
+        },
+        {
+          "text": "height",
+          "start": 153.81,
+          "end": 154.34
+        },
+        {
+          "text": "in",
+          "start": 154.34,
+          "end": 154.87
+        },
+        {
+          "text": "inches",
+          "start": 154.87,
+          "end": 155.4
+        },
+        {
+          "text": "is",
+          "start": 155.4,
+          "end": 155.93
+        },
+        {
+          "text": "70.5.",
+          "start": 155.93,
+          "end": 156.46
+        }
+      ]
+    },
+    {
+      "id": "cue-45",
+      "start": 156.46,
+      "end": 157.64,
+      "text": "Note the .5 there.",
+      "words": [
+        {
+          "text": "Note",
+          "start": 156.46,
+          "end": 156.75
+        },
+        {
+          "text": "the",
+          "start": 156.75,
+          "end": 157.04
+        },
+        {
+          "text": ".5",
+          "start": 157.04,
+          "end": 157.33
+        },
+        {
+          "text": "there.",
+          "start": 157.33,
+          "end": 157.62
+        }
+      ]
+    },
+    {
+      "id": "cue-46",
+      "start": 158.4,
+      "end": 160.8,
+      "text": "2 * 6 = 12.",
+      "words": [
+        {
+          "text": "2",
+          "start": 158.4,
+          "end": 158.88
+        },
+        {
+          "text": "*",
+          "start": 158.88,
+          "end": 159.36
+        },
+        {
+          "text": "6",
+          "start": 159.36,
+          "end": 159.84
+        },
+        {
+          "text": "=",
+          "start": 159.84,
+          "end": 160.32
+        },
+        {
+          "text": "12.",
+          "start": 160.32,
+          "end": 160.8
+        }
+      ]
+    },
+    {
+      "id": "cue-47",
+      "start": 161.0,
+      "end": 164.0,
+      "text": "And then, interestingly enough, 6 * 2 also equals 12.",
+      "words": [
+        {
+          "text": "And",
+          "start": 161.0,
+          "end": 161.3
+        },
+        {
+          "text": "then,",
+          "start": 161.3,
+          "end": 161.6
+        },
+        {
+          "text": "interestingly",
+          "start": 161.6,
+          "end": 161.9
+        },
+        {
+          "text": "enough,",
+          "start": 161.9,
+          "end": 162.2
+        },
+        {
+          "text": "6",
+          "start": 162.2,
+          "end": 162.5
+        },
+        {
+          "text": "*",
+          "start": 162.5,
+          "end": 162.8
+        },
+        {
+          "text": "2",
+          "start": 162.8,
+          "end": 163.1
+        },
+        {
+          "text": "also",
+          "start": 163.1,
+          "end": 163.4
+        },
+        {
+          "text": "equals",
+          "start": 163.4,
+          "end": 163.7
+        },
+        {
+          "text": "12.",
+          "start": 163.7,
+          "end": 164.0
+        }
+      ]
+    },
+    {
+      "id": "cue-48",
+      "start": 164.0,
+      "end": 164.84,
+      "text": "That's math.",
+      "words": [
+        {
+          "text": "That's",
+          "start": 164.0,
+          "end": 164.42
+        },
+        {
+          "text": "math.",
+          "start": 164.42,
+          "end": 164.84
+        }
+      ]
+    },
+    {
+      "id": "cue-49",
+      "start": 166.72,
+      "end": 168.82,
+      "text": "352 is a three-digit number.",
+      "words": [
+        {
+          "text": "352",
+          "start": 166.72,
+          "end": 167.14
+        },
+        {
+          "text": "is",
+          "start": 167.14,
+          "end": 167.56
+        },
+        {
+          "text": "a",
+          "start": 167.56,
+          "end": 167.98
+        },
+        {
+          "text": "three-digit",
+          "start": 167.98,
+          "end": 168.4
+        },
+        {
+          "text": "number.",
+          "start": 168.4,
+          "end": 168.82
+        }
+      ]
+    },
+    {
+      "id": "cue-50",
+      "start": 169.88,
+      "end": 174.56,
+      "text": "1, 2, 3, 4, 5, and then almost immediately following that we get 6, 7, 8, 9, 10.",
+      "words": [
+        {
+          "text": "1,",
+          "start": 169.88,
+          "end": 170.14
+        },
+        {
+          "text": "2,",
+          "start": 170.14,
+          "end": 170.4
+        },
+        {
+          "text": "3,",
+          "start": 170.4,
+          "end": 170.66
+        },
+        {
+          "text": "4,",
+          "start": 170.66,
+          "end": 170.92
+        },
+        {
+          "text": "5,",
+          "start": 170.92,
+          "end": 171.18
+        },
+        {
+          "text": "and",
+          "start": 171.18,
+          "end": 171.44
+        },
+        {
+          "text": "then",
+          "start": 171.44,
+          "end": 171.7
+        },
+        {
+          "text": "almost",
+          "start": 171.7,
+          "end": 171.96
+        },
+        {
+          "text": "immediately",
+          "start": 171.96,
+          "end": 172.22
+        },
+        {
+          "text": "following",
+          "start": 172.22,
+          "end": 172.48
+        },
+        {
+          "text": "that",
+          "start": 172.48,
+          "end": 172.74
+        },
+        {
+          "text": "we",
+          "start": 172.74,
+          "end": 173.0
+        },
+        {
+          "text": "get",
+          "start": 173.0,
+          "end": 173.26
+        },
+        {
+          "text": "6,",
+          "start": 173.26,
+          "end": 173.52
+        },
+        {
+          "text": "7,",
+          "start": 173.52,
+          "end": 173.78
+        },
+        {
+          "text": "8,",
+          "start": 173.78,
+          "end": 174.04
+        },
+        {
+          "text": "9,",
+          "start": 174.04,
+          "end": 174.3
+        },
+        {
+          "text": "10.",
+          "start": 174.3,
+          "end": 174.56
+        }
+      ]
+    },
+    {
+      "id": "cue-51",
+      "start": 176.44,
+      "end": 179.33,
+      "text": "Now, to add more filler here, I'm going to give you a couple more numbers to consider.",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 176.44,
+          "end": 176.61
+        },
+        {
+          "text": "to",
+          "start": 176.61,
+          "end": 176.78
+        },
+        {
+          "text": "add",
+          "start": 176.78,
+          "end": 176.95
+        },
+        {
+          "text": "more",
+          "start": 176.95,
+          "end": 177.12
+        },
+        {
+          "text": "filler",
+          "start": 177.12,
+          "end": 177.29
+        },
+        {
+          "text": "here,",
+          "start": 177.29,
+          "end": 177.46
+        },
+        {
+          "text": "I'm",
+          "start": 177.46,
+          "end": 177.63
+        },
+        {
+          "text": "going",
+          "start": 177.63,
+          "end": 177.8
+        },
+        {
+          "text": "to",
+          "start": 177.8,
+          "end": 177.97
+        },
+        {
+          "text": "give",
+          "start": 177.97,
+          "end": 178.14
+        },
+        {
+          "text": "you",
+          "start": 178.14,
+          "end": 178.31
+        },
+        {
+          "text": "a",
+          "start": 178.31,
+          "end": 178.48
+        },
+        {
+          "text": "couple",
+          "start": 178.48,
+          "end": 178.65
+        },
+        {
+          "text": "more",
+          "start": 178.65,
+          "end": 178.82
+        },
+        {
+          "text": "numbers",
+          "start": 178.82,
+          "end": 178.99
+        },
+        {
+          "text": "to",
+          "start": 178.99,
+          "end": 179.16
+        },
+        {
+          "text": "consider.",
+          "start": 179.16,
+          "end": 179.33
+        }
+      ]
+    },
+    {
+      "id": "cue-52",
+      "start": 179.88,
+      "end": 181.16,
+      "text": "Uh 18.",
+      "words": [
+        {
+          "text": "Uh",
+          "start": 179.88,
+          "end": 180.52
+        },
+        {
+          "text": "18.",
+          "start": 180.52,
+          "end": 181.16
+        }
+      ]
+    },
+    {
+      "id": "cue-53",
+      "start": 182.2,
+      "end": 183.68,
+      "text": "237.",
+      "words": [
+        {
+          "text": "237.",
+          "start": 182.2,
+          "end": 183.68
+        }
+      ]
+    },
+    {
+      "id": "cue-54",
+      "start": 184.44,
+      "end": 186.28,
+      "text": "5,601.",
+      "words": [
+        {
+          "text": "5,601.",
+          "start": 184.44,
+          "end": 186.28
+        }
+      ]
+    },
+    {
+      "id": "cue-55",
+      "start": 187.16,
+      "end": 189.12,
+      "text": "2.6 million.",
+      "words": [
+        {
+          "text": "2.6",
+          "start": 187.16,
+          "end": 188.14
+        },
+        {
+          "text": "million.",
+          "start": 188.14,
+          "end": 189.12
+        }
+      ]
+    },
+    {
+      "id": "cue-56",
+      "start": 189.8,
+      "end": 192.48,
+      "text": "4, 4, 24.",
+      "words": [
+        {
+          "text": "4,",
+          "start": 189.8,
+          "end": 190.69
+        },
+        {
+          "text": "4,",
+          "start": 190.69,
+          "end": 191.58
+        },
+        {
+          "text": "24.",
+          "start": 191.58,
+          "end": 192.47
+        }
+      ]
+    },
+    {
+      "id": "cue-57",
+      "start": 193.08,
+      "end": 193.84,
+      "text": "Staggering.",
+      "words": [
+        {
+          "text": "Staggering.",
+          "start": 193.08,
+          "end": 193.84
+        }
+      ]
+    },
+    {
+      "id": "cue-58",
+      "start": 196.2,
+      "end": 197.67,
+      "text": "These are real numbers, all of them.",
+      "words": [
+        {
+          "text": "These",
+          "start": 196.2,
+          "end": 196.41
+        },
+        {
+          "text": "are",
+          "start": 196.41,
+          "end": 196.62
+        },
+        {
+          "text": "real",
+          "start": 196.62,
+          "end": 196.83
+        },
+        {
+          "text": "numbers,",
+          "start": 196.83,
+          "end": 197.04
+        },
+        {
+          "text": "all",
+          "start": 197.04,
+          "end": 197.25
+        },
+        {
+          "text": "of",
+          "start": 197.25,
+          "end": 197.46
+        },
+        {
+          "text": "them.",
+          "start": 197.46,
+          "end": 197.67
+        }
+      ]
+    },
+    {
+      "id": "cue-59",
+      "start": 200.08,
+      "end": 201.76,
+      "text": "And to follow that up, let's take a look at some graphs.",
+      "words": [
+        {
+          "text": "And",
+          "start": 200.08,
+          "end": 200.22
+        },
+        {
+          "text": "to",
+          "start": 200.22,
+          "end": 200.36
+        },
+        {
+          "text": "follow",
+          "start": 200.36,
+          "end": 200.5
+        },
+        {
+          "text": "that",
+          "start": 200.5,
+          "end": 200.64
+        },
+        {
+          "text": "up,",
+          "start": 200.64,
+          "end": 200.78
+        },
+        {
+          "text": "let's",
+          "start": 200.78,
+          "end": 200.92
+        },
+        {
+          "text": "take",
+          "start": 200.92,
+          "end": 201.06
+        },
+        {
+          "text": "a",
+          "start": 201.06,
+          "end": 201.2
+        },
+        {
+          "text": "look",
+          "start": 201.2,
+          "end": 201.34
+        },
+        {
+          "text": "at",
+          "start": 201.34,
+          "end": 201.48
+        },
+        {
+          "text": "some",
+          "start": 201.48,
+          "end": 201.62
+        },
+        {
+          "text": "graphs.",
+          "start": 201.62,
+          "end": 201.76
+        }
+      ]
+    },
+    {
+      "id": "cue-60",
+      "start": 201.76,
+      "end": 205.9,
+      "text": "Now if you take a look at this pie chart, what you're going to see is that the majority far exceeds the minority.",
+      "words": [
+        {
+          "text": "Now",
+          "start": 201.76,
+          "end": 201.94
+        },
+        {
+          "text": "if",
+          "start": 201.94,
+          "end": 202.12
+        },
+        {
+          "text": "you",
+          "start": 202.12,
+          "end": 202.3
+        },
+        {
+          "text": "take",
+          "start": 202.3,
+          "end": 202.48
+        },
+        {
+          "text": "a",
+          "start": 202.48,
+          "end": 202.66
+        },
+        {
+          "text": "look",
+          "start": 202.66,
+          "end": 202.84
+        },
+        {
+          "text": "at",
+          "start": 202.84,
+          "end": 203.02
+        },
+        {
+          "text": "this",
+          "start": 203.02,
+          "end": 203.2
+        },
+        {
+          "text": "pie",
+          "start": 203.2,
+          "end": 203.38
+        },
+        {
+          "text": "chart,",
+          "start": 203.38,
+          "end": 203.56
+        },
+        {
+          "text": "what",
+          "start": 203.56,
+          "end": 203.74
+        },
+        {
+          "text": "you're",
+          "start": 203.74,
+          "end": 203.92
+        },
+        {
+          "text": "going",
+          "start": 203.92,
+          "end": 204.1
+        },
+        {
+          "text": "to",
+          "start": 204.1,
+          "end": 204.28
+        },
+        {
+          "text": "see",
+          "start": 204.28,
+          "end": 204.46
+        },
+        {
+          "text": "is",
+          "start": 204.46,
+          "end": 204.64
+        },
+        {
+          "text": "that",
+          "start": 204.64,
+          "end": 204.82
+        },
+        {
+          "text": "the",
+          "start": 204.82,
+          "end": 205.0
+        },
+        {
+          "text": "majority",
+          "start": 205.0,
+          "end": 205.18
+        },
+        {
+          "text": "far",
+          "start": 205.18,
+          "end": 205.36
+        },
+        {
+          "text": "exceeds",
+          "start": 205.36,
+          "end": 205.54
+        },
+        {
+          "text": "the",
+          "start": 205.54,
+          "end": 205.72
+        },
+        {
+          "text": "minority.",
+          "start": 205.72,
+          "end": 205.9
+        }
+      ]
+    },
+    {
+      "id": "cue-61",
+      "start": 207.24,
+      "end": 208.41,
+      "text": "Everybody see that?",
+      "words": [
+        {
+          "text": "Everybody",
+          "start": 207.24,
+          "end": 207.63
+        },
+        {
+          "text": "see",
+          "start": 207.63,
+          "end": 208.02
+        },
+        {
+          "text": "that?",
+          "start": 208.02,
+          "end": 208.41
+        }
+      ]
+    },
+    {
+      "id": "cue-62",
+      "start": 209.16,
+      "end": 210.36,
+      "text": "Cool, isn't it?",
+      "words": [
+        {
+          "text": "Cool,",
+          "start": 209.16,
+          "end": 209.56
+        },
+        {
+          "text": "isn't",
+          "start": 209.56,
+          "end": 209.96
+        },
+        {
+          "text": "it?",
+          "start": 209.96,
+          "end": 210.36
+        }
+      ]
+    },
+    {
+      "id": "cue-63",
+      "start": 211.0,
+      "end": 213.72,
+      "text": "And let's take a look at this bar graph because it shows similarly irrelevant data.",
+      "words": [
+        {
+          "text": "And",
+          "start": 211.0,
+          "end": 211.18
+        },
+        {
+          "text": "let's",
+          "start": 211.18,
+          "end": 211.36
+        },
+        {
+          "text": "take",
+          "start": 211.36,
+          "end": 211.54
+        },
+        {
+          "text": "a",
+          "start": 211.54,
+          "end": 211.72
+        },
+        {
+          "text": "look",
+          "start": 211.72,
+          "end": 211.9
+        },
+        {
+          "text": "at",
+          "start": 211.9,
+          "end": 212.08
+        },
+        {
+          "text": "this",
+          "start": 212.08,
+          "end": 212.26
+        },
+        {
+          "text": "bar",
+          "start": 212.26,
+          "end": 212.44
+        },
+        {
+          "text": "graph",
+          "start": 212.44,
+          "end": 212.62
+        },
+        {
+          "text": "because",
+          "start": 212.62,
+          "end": 212.8
+        },
+        {
+          "text": "it",
+          "start": 212.8,
+          "end": 212.98
+        },
+        {
+          "text": "shows",
+          "start": 212.98,
+          "end": 213.16
+        },
+        {
+          "text": "similarly",
+          "start": 213.16,
+          "end": 213.34
+        },
+        {
+          "text": "irrelevant",
+          "start": 213.34,
+          "end": 213.52
+        },
+        {
+          "text": "data.",
+          "start": 213.52,
+          "end": 213.7
+        }
+      ]
+    },
+    {
+      "id": "cue-64",
+      "start": 214.36,
+      "end": 215.16,
+      "text": "Now,",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 214.36,
+          "end": 215.16
+        }
+      ]
+    },
+    {
+      "id": "cue-65",
+      "start": 216.76,
+      "end": 220.66,
+      "text": "I'm doing this because I'd like to make it seem like I've done my homework.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 216.76,
+          "end": 217.02
+        },
+        {
+          "text": "doing",
+          "start": 217.02,
+          "end": 217.28
+        },
+        {
+          "text": "this",
+          "start": 217.28,
+          "end": 217.54
+        },
+        {
+          "text": "because",
+          "start": 217.54,
+          "end": 217.8
+        },
+        {
+          "text": "I'd",
+          "start": 217.8,
+          "end": 218.06
+        },
+        {
+          "text": "like",
+          "start": 218.06,
+          "end": 218.32
+        },
+        {
+          "text": "to",
+          "start": 218.32,
+          "end": 218.58
+        },
+        {
+          "text": "make",
+          "start": 218.58,
+          "end": 218.84
+        },
+        {
+          "text": "it",
+          "start": 218.84,
+          "end": 219.1
+        },
+        {
+          "text": "seem",
+          "start": 219.1,
+          "end": 219.36
+        },
+        {
+          "text": "like",
+          "start": 219.36,
+          "end": 219.62
+        },
+        {
+          "text": "I've",
+          "start": 219.62,
+          "end": 219.88
+        },
+        {
+          "text": "done",
+          "start": 219.88,
+          "end": 220.14
+        },
+        {
+          "text": "my",
+          "start": 220.14,
+          "end": 220.4
+        },
+        {
+          "text": "homework.",
+          "start": 220.4,
+          "end": 220.66
+        }
+      ]
+    },
+    {
+      "id": "cue-66",
+      "start": 221.24,
+      "end": 227.19,
+      "text": "If you were say watching this on YouTube with the sound off, you might think, \"Ha. Okay.",
+      "words": [
+        {
+          "text": "If",
+          "start": 221.24,
+          "end": 221.59
+        },
+        {
+          "text": "you",
+          "start": 221.59,
+          "end": 221.94
+        },
+        {
+          "text": "were",
+          "start": 221.94,
+          "end": 222.29
+        },
+        {
+          "text": "say",
+          "start": 222.29,
+          "end": 222.64
+        },
+        {
+          "text": "watching",
+          "start": 222.64,
+          "end": 222.99
+        },
+        {
+          "text": "this",
+          "start": 222.99,
+          "end": 223.34
+        },
+        {
+          "text": "on",
+          "start": 223.34,
+          "end": 223.69
+        },
+        {
+          "text": "YouTube",
+          "start": 223.69,
+          "end": 224.04
+        },
+        {
+          "text": "with",
+          "start": 224.04,
+          "end": 224.39
+        },
+        {
+          "text": "the",
+          "start": 224.39,
+          "end": 224.74
+        },
+        {
+          "text": "sound",
+          "start": 224.74,
+          "end": 225.09
+        },
+        {
+          "text": "off,",
+          "start": 225.09,
+          "end": 225.44
+        },
+        {
+          "text": "you",
+          "start": 225.44,
+          "end": 225.79
+        },
+        {
+          "text": "might",
+          "start": 225.79,
+          "end": 226.14
+        },
+        {
+          "text": "think,",
+          "start": 226.14,
+          "end": 226.49
+        },
+        {
+          "text": "\"Ha.",
+          "start": 226.49,
+          "end": 226.84
+        },
+        {
+          "text": "Okay.",
+          "start": 226.84,
+          "end": 227.19
+        }
+      ]
+    },
+    {
+      "id": "cue-67",
+      "start": 227.68,
+      "end": 229.44,
+      "text": "This guy knows what he's talking about.\"",
+      "words": [
+        {
+          "text": "This",
+          "start": 227.68,
+          "end": 227.93
+        },
+        {
+          "text": "guy",
+          "start": 227.93,
+          "end": 228.18
+        },
+        {
+          "text": "knows",
+          "start": 228.18,
+          "end": 228.43
+        },
+        {
+          "text": "what",
+          "start": 228.43,
+          "end": 228.68
+        },
+        {
+          "text": "he's",
+          "start": 228.68,
+          "end": 228.93
+        },
+        {
+          "text": "talking",
+          "start": 228.93,
+          "end": 229.18
+        },
+        {
+          "text": "about.\"",
+          "start": 229.18,
+          "end": 229.43
+        }
+      ]
+    },
+    {
+      "id": "cue-68",
+      "start": 230.36,
+      "end": 231.53,
+      "text": "But I don't.",
+      "words": [
+        {
+          "text": "But",
+          "start": 230.36,
+          "end": 230.75
+        },
+        {
+          "text": "I",
+          "start": 230.75,
+          "end": 231.14
+        },
+        {
+          "text": "don't.",
+          "start": 231.14,
+          "end": 231.53
+        }
+      ]
+    },
+    {
+      "id": "cue-69",
+      "start": 232.0,
+      "end": 235.32,
+      "text": "I'm floundering, panicking, I've got nothing.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 232.0,
+          "end": 232.55
+        },
+        {
+          "text": "floundering,",
+          "start": 232.55,
+          "end": 233.1
+        },
+        {
+          "text": "panicking,",
+          "start": 233.1,
+          "end": 233.65
+        },
+        {
+          "text": "I've",
+          "start": 233.65,
+          "end": 234.2
+        },
+        {
+          "text": "got",
+          "start": 234.2,
+          "end": 234.75
+        },
+        {
+          "text": "nothing.",
+          "start": 234.75,
+          "end": 235.3
+        }
+      ]
+    },
+    {
+      "id": "cue-70",
+      "start": 235.88,
+      "end": 237.64,
+      "text": "I'm a total and utter phony.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 235.88,
+          "end": 236.17
+        },
+        {
+          "text": "a",
+          "start": 236.17,
+          "end": 236.46
+        },
+        {
+          "text": "total",
+          "start": 236.46,
+          "end": 236.75
+        },
+        {
+          "text": "and",
+          "start": 236.75,
+          "end": 237.04
+        },
+        {
+          "text": "utter",
+          "start": 237.04,
+          "end": 237.33
+        },
+        {
+          "text": "phony.",
+          "start": 237.33,
+          "end": 237.62
+        }
+      ]
+    },
+    {
+      "id": "cue-71",
+      "start": 238.28,
+      "end": 240.2,
+      "text": "But you know what? I was offered a TED Talk,",
+      "words": [
+        {
+          "text": "But",
+          "start": 238.28,
+          "end": 238.47
+        },
+        {
+          "text": "you",
+          "start": 238.47,
+          "end": 238.66
+        },
+        {
+          "text": "know",
+          "start": 238.66,
+          "end": 238.85
+        },
+        {
+          "text": "what?",
+          "start": 238.85,
+          "end": 239.04
+        },
+        {
+          "text": "I",
+          "start": 239.04,
+          "end": 239.23
+        },
+        {
+          "text": "was",
+          "start": 239.23,
+          "end": 239.42
+        },
+        {
+          "text": "offered",
+          "start": 239.42,
+          "end": 239.61
+        },
+        {
+          "text": "a",
+          "start": 239.61,
+          "end": 239.8
+        },
+        {
+          "text": "TED",
+          "start": 239.8,
+          "end": 239.99
+        },
+        {
+          "text": "Talk,",
+          "start": 239.99,
+          "end": 240.18
+        }
+      ]
+    },
+    {
+      "id": "cue-72",
+      "start": 241.16,
+      "end": 242.87,
+      "text": "and damn it, I'm going to see it through.",
+      "words": [
+        {
+          "text": "and",
+          "start": 241.16,
+          "end": 241.35
+        },
+        {
+          "text": "damn",
+          "start": 241.35,
+          "end": 241.54
+        },
+        {
+          "text": "it,",
+          "start": 241.54,
+          "end": 241.73
+        },
+        {
+          "text": "I'm",
+          "start": 241.73,
+          "end": 241.92
+        },
+        {
+          "text": "going",
+          "start": 241.92,
+          "end": 242.11
+        },
+        {
+          "text": "to",
+          "start": 242.11,
+          "end": 242.3
+        },
+        {
+          "text": "see",
+          "start": 242.3,
+          "end": 242.49
+        },
+        {
+          "text": "it",
+          "start": 242.49,
+          "end": 242.68
+        },
+        {
+          "text": "through.",
+          "start": 242.68,
+          "end": 242.87
+        }
+      ]
+    },
+    {
+      "id": "cue-73",
+      "start": 245.0,
+      "end": 248.0,
+      "text": "Now, if you take a look behind me, these are just words,",
+      "words": [
+        {
+          "text": "Now,",
+          "start": 245.0,
+          "end": 245.25
+        },
+        {
+          "text": "if",
+          "start": 245.25,
+          "end": 245.5
+        },
+        {
+          "text": "you",
+          "start": 245.5,
+          "end": 245.75
+        },
+        {
+          "text": "take",
+          "start": 245.75,
+          "end": 246.0
+        },
+        {
+          "text": "a",
+          "start": 246.0,
+          "end": 246.25
+        },
+        {
+          "text": "look",
+          "start": 246.25,
+          "end": 246.5
+        },
+        {
+          "text": "behind",
+          "start": 246.5,
+          "end": 246.75
+        },
+        {
+          "text": "me,",
+          "start": 246.75,
+          "end": 247.0
+        },
+        {
+          "text": "these",
+          "start": 247.0,
+          "end": 247.25
+        },
+        {
+          "text": "are",
+          "start": 247.25,
+          "end": 247.5
+        },
+        {
+          "text": "just",
+          "start": 247.5,
+          "end": 247.75
+        },
+        {
+          "text": "words,",
+          "start": 247.75,
+          "end": 248.0
+        }
+      ]
+    },
+    {
+      "id": "cue-74",
+      "start": 248.56,
+      "end": 250.78,
+      "text": "paired with vaguely thought-provoking stock photos.",
+      "words": [
+        {
+          "text": "paired",
+          "start": 248.56,
+          "end": 248.93
+        },
+        {
+          "text": "with",
+          "start": 248.93,
+          "end": 249.3
+        },
+        {
+          "text": "vaguely",
+          "start": 249.3,
+          "end": 249.67
+        },
+        {
+          "text": "thought-provoking",
+          "start": 249.67,
+          "end": 250.04
+        },
+        {
+          "text": "stock",
+          "start": 250.04,
+          "end": 250.41
+        },
+        {
+          "text": "photos.",
+          "start": 250.41,
+          "end": 250.78
+        }
+      ]
+    },
+    {
+      "id": "cue-75",
+      "start": 251.76,
+      "end": 256.76,
+      "text": "I'm going to point at them like I'm making use both of my time as well as your time,",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 251.76,
+          "end": 252.02
+        },
+        {
+          "text": "going",
+          "start": 252.02,
+          "end": 252.28
+        },
+        {
+          "text": "to",
+          "start": 252.28,
+          "end": 252.54
+        },
+        {
+          "text": "point",
+          "start": 252.54,
+          "end": 252.8
+        },
+        {
+          "text": "at",
+          "start": 252.8,
+          "end": 253.06
+        },
+        {
+          "text": "them",
+          "start": 253.06,
+          "end": 253.32
+        },
+        {
+          "text": "like",
+          "start": 253.32,
+          "end": 253.58
+        },
+        {
+          "text": "I'm",
+          "start": 253.58,
+          "end": 253.84
+        },
+        {
+          "text": "making",
+          "start": 253.84,
+          "end": 254.1
+        },
+        {
+          "text": "use",
+          "start": 254.1,
+          "end": 254.36
+        },
+        {
+          "text": "both",
+          "start": 254.36,
+          "end": 254.62
+        },
+        {
+          "text": "of",
+          "start": 254.62,
+          "end": 254.88
+        },
+        {
+          "text": "my",
+          "start": 254.88,
+          "end": 255.14
+        },
+        {
+          "text": "time",
+          "start": 255.14,
+          "end": 255.4
+        },
+        {
+          "text": "as",
+          "start": 255.4,
+          "end": 255.66
+        },
+        {
+          "text": "well",
+          "start": 255.66,
+          "end": 255.92
+        },
+        {
+          "text": "as",
+          "start": 255.92,
+          "end": 256.18
+        },
+        {
+          "text": "your",
+          "start": 256.18,
+          "end": 256.44
+        },
+        {
+          "text": "time,",
+          "start": 256.44,
+          "end": 256.7
+        }
+      ]
+    },
+    {
+      "id": "cue-76",
+      "start": 257.08,
+      "end": 259.4,
+      "text": "but in reality, I don't know what half of them mean.",
+      "words": [
+        {
+          "text": "but",
+          "start": 257.08,
+          "end": 257.29
+        },
+        {
+          "text": "in",
+          "start": 257.29,
+          "end": 257.5
+        },
+        {
+          "text": "reality,",
+          "start": 257.5,
+          "end": 257.71
+        },
+        {
+          "text": "I",
+          "start": 257.71,
+          "end": 257.92
+        },
+        {
+          "text": "don't",
+          "start": 257.92,
+          "end": 258.13
+        },
+        {
+          "text": "know",
+          "start": 258.13,
+          "end": 258.34
+        },
+        {
+          "text": "what",
+          "start": 258.34,
+          "end": 258.55
+        },
+        {
+          "text": "half",
+          "start": 258.55,
+          "end": 258.76
+        },
+        {
+          "text": "of",
+          "start": 258.76,
+          "end": 258.97
+        },
+        {
+          "text": "them",
+          "start": 258.97,
+          "end": 259.18
+        },
+        {
+          "text": "mean.",
+          "start": 259.18,
+          "end": 259.39
+        }
+      ]
+    },
+    {
+      "id": "cue-77",
+      "start": 260.08,
+      "end": 262.88,
+      "text": "And now, as these continue, I'm just going to start saying gibberish.",
+      "words": [
+        {
+          "text": "And",
+          "start": 260.08,
+          "end": 260.31
+        },
+        {
+          "text": "now,",
+          "start": 260.31,
+          "end": 260.54
+        },
+        {
+          "text": "as",
+          "start": 260.54,
+          "end": 260.77
+        },
+        {
+          "text": "these",
+          "start": 260.77,
+          "end": 261.0
+        },
+        {
+          "text": "continue,",
+          "start": 261.0,
+          "end": 261.23
+        },
+        {
+          "text": "I'm",
+          "start": 261.23,
+          "end": 261.46
+        },
+        {
+          "text": "just",
+          "start": 261.46,
+          "end": 261.69
+        },
+        {
+          "text": "going",
+          "start": 261.69,
+          "end": 261.92
+        },
+        {
+          "text": "to",
+          "start": 261.92,
+          "end": 262.15
+        },
+        {
+          "text": "start",
+          "start": 262.15,
+          "end": 262.38
+        },
+        {
+          "text": "saying",
+          "start": 262.38,
+          "end": 262.61
+        },
+        {
+          "text": "gibberish.",
+          "start": 262.61,
+          "end": 262.84
+        }
+      ]
+    },
+    {
+      "id": "cue-78",
+      "start": 263.48,
+      "end": 265.8,
+      "text": "Waggawagga, gabba gabba,",
+      "words": [
+        {
+          "text": "Waggawagga,",
+          "start": 263.48,
+          "end": 264.25
+        },
+        {
+          "text": "gabba",
+          "start": 264.25,
+          "end": 265.02
+        },
+        {
+          "text": "gabba,",
+          "start": 265.02,
+          "end": 265.79
+        }
+      ]
+    },
+    {
+      "id": "cue-79",
+      "start": 266.36,
+      "end": 268.32,
+      "text": "turkey, mouth in a mouth,",
+      "words": [
+        {
+          "text": "turkey,",
+          "start": 266.36,
+          "end": 266.75
+        },
+        {
+          "text": "mouth",
+          "start": 266.75,
+          "end": 267.14
+        },
+        {
+          "text": "in",
+          "start": 267.14,
+          "end": 267.53
+        },
+        {
+          "text": "a",
+          "start": 267.53,
+          "end": 267.92
+        },
+        {
+          "text": "mouth,",
+          "start": 267.92,
+          "end": 268.31
+        }
+      ]
+    },
+    {
+      "id": "cue-80",
+      "start": 269.16,
+      "end": 271.72,
+      "text": "chip, trip, my dog skip.",
+      "words": [
+        {
+          "text": "chip,",
+          "start": 269.16,
+          "end": 269.67
+        },
+        {
+          "text": "trip,",
+          "start": 269.67,
+          "end": 270.18
+        },
+        {
+          "text": "my",
+          "start": 270.18,
+          "end": 270.69
+        },
+        {
+          "text": "dog",
+          "start": 270.69,
+          "end": 271.2
+        },
+        {
+          "text": "skip.",
+          "start": 271.2,
+          "end": 271.71
+        }
+      ]
+    },
+    {
+      "id": "cue-81",
+      "start": 272.76,
+      "end": 274.02,
+      "text": "Rip it and dip it, Richard.",
+      "words": [
+        {
+          "text": "Rip",
+          "start": 272.76,
+          "end": 272.97
+        },
+        {
+          "text": "it",
+          "start": 272.97,
+          "end": 273.18
+        },
+        {
+          "text": "and",
+          "start": 273.18,
+          "end": 273.39
+        },
+        {
+          "text": "dip",
+          "start": 273.39,
+          "end": 273.6
+        },
+        {
+          "text": "it,",
+          "start": 273.6,
+          "end": 273.81
+        },
+        {
+          "text": "Richard.",
+          "start": 273.81,
+          "end": 274.02
+        }
+      ]
+    },
+    {
+      "id": "cue-82",
+      "start": 275.52,
+      "end": 277.83,
+      "text": "I'm an itty-bitty baby bopper, and I'm hungry and my tum-tum.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 275.52,
+          "end": 275.73
+        },
+        {
+          "text": "an",
+          "start": 275.73,
+          "end": 275.94
+        },
+        {
+          "text": "itty-bitty",
+          "start": 275.94,
+          "end": 276.15
+        },
+        {
+          "text": "baby",
+          "start": 276.15,
+          "end": 276.36
+        },
+        {
+          "text": "bopper,",
+          "start": 276.36,
+          "end": 276.57
+        },
+        {
+          "text": "and",
+          "start": 276.57,
+          "end": 276.78
+        },
+        {
+          "text": "I'm",
+          "start": 276.78,
+          "end": 276.99
+        },
+        {
+          "text": "hungry",
+          "start": 276.99,
+          "end": 277.2
+        },
+        {
+          "text": "and",
+          "start": 277.2,
+          "end": 277.41
+        },
+        {
+          "text": "my",
+          "start": 277.41,
+          "end": 277.62
+        },
+        {
+          "text": "tum-tum.",
+          "start": 277.62,
+          "end": 277.83
+        }
+      ]
+    },
+    {
+      "id": "cue-83",
+      "start": 278.56,
+      "end": 279.76,
+      "text": "Brad Pitt,",
+      "words": [
+        {
+          "text": "Brad",
+          "start": 278.56,
+          "end": 279.16
+        },
+        {
+          "text": "Pitt,",
+          "start": 279.16,
+          "end": 279.76
+        }
+      ]
+    },
+    {
+      "id": "cue-84",
+      "start": 280.24,
+      "end": 281.28,
+      "text": "Uma Thurman.",
+      "words": [
+        {
+          "text": "Uma",
+          "start": 280.24,
+          "end": 280.76
+        },
+        {
+          "text": "Thurman.",
+          "start": 280.76,
+          "end": 281.28
+        }
+      ]
+    },
+    {
+      "id": "cue-85",
+      "start": 282.16,
+      "end": 285.8,
+      "text": "Names, things, words, words, and more things.",
+      "words": [
+        {
+          "text": "Names,",
+          "start": 282.16,
+          "end": 282.68
+        },
+        {
+          "text": "things,",
+          "start": 282.68,
+          "end": 283.2
+        },
+        {
+          "text": "words,",
+          "start": 283.2,
+          "end": 283.72
+        },
+        {
+          "text": "words,",
+          "start": 283.72,
+          "end": 284.24
+        },
+        {
+          "text": "and",
+          "start": 284.24,
+          "end": 284.76
+        },
+        {
+          "text": "more",
+          "start": 284.76,
+          "end": 285.28
+        },
+        {
+          "text": "things.",
+          "start": 285.28,
+          "end": 285.8
+        }
+      ]
+    },
+    {
+      "id": "cue-86",
+      "start": 285.8,
+      "end": 288.66,
+      "text": "And see, it feels like it might make sense, doesn't it?",
+      "words": [
+        {
+          "text": "And",
+          "start": 285.8,
+          "end": 286.06
+        },
+        {
+          "text": "see,",
+          "start": 286.06,
+          "end": 286.32
+        },
+        {
+          "text": "it",
+          "start": 286.32,
+          "end": 286.58
+        },
+        {
+          "text": "feels",
+          "start": 286.58,
+          "end": 286.84
+        },
+        {
+          "text": "like",
+          "start": 286.84,
+          "end": 287.1
+        },
+        {
+          "text": "it",
+          "start": 287.1,
+          "end": 287.36
+        },
+        {
+          "text": "might",
+          "start": 287.36,
+          "end": 287.62
+        },
+        {
+          "text": "make",
+          "start": 287.62,
+          "end": 287.88
+        },
+        {
+          "text": "sense,",
+          "start": 287.88,
+          "end": 288.14
+        },
+        {
+          "text": "doesn't",
+          "start": 288.14,
+          "end": 288.4
+        },
+        {
+          "text": "it?",
+          "start": 288.4,
+          "end": 288.66
+        }
+      ]
+    },
+    {
+      "id": "cue-87",
+      "start": 289.8,
+      "end": 293.92,
+      "text": "Like maybe, just maybe, I'm building to some sort of satisfying conclusion.",
+      "words": [
+        {
+          "text": "Like",
+          "start": 289.8,
+          "end": 290.14
+        },
+        {
+          "text": "maybe,",
+          "start": 290.14,
+          "end": 290.48
+        },
+        {
+          "text": "just",
+          "start": 290.48,
+          "end": 290.82
+        },
+        {
+          "text": "maybe,",
+          "start": 290.82,
+          "end": 291.16
+        },
+        {
+          "text": "I'm",
+          "start": 291.16,
+          "end": 291.5
+        },
+        {
+          "text": "building",
+          "start": 291.5,
+          "end": 291.84
+        },
+        {
+          "text": "to",
+          "start": 291.84,
+          "end": 292.18
+        },
+        {
+          "text": "some",
+          "start": 292.18,
+          "end": 292.52
+        },
+        {
+          "text": "sort",
+          "start": 292.52,
+          "end": 292.86
+        },
+        {
+          "text": "of",
+          "start": 292.86,
+          "end": 293.2
+        },
+        {
+          "text": "satisfying",
+          "start": 293.2,
+          "end": 293.54
+        },
+        {
+          "text": "conclusion.",
+          "start": 293.54,
+          "end": 293.88
+        }
+      ]
+    },
+    {
+      "id": "cue-88",
+      "start": 293.92,
+      "end": 296.0,
+      "text": "I mean, I'm gesticulating as though I am.",
+      "words": [
+        {
+          "text": "I",
+          "start": 293.92,
+          "end": 294.18
+        },
+        {
+          "text": "mean,",
+          "start": 294.18,
+          "end": 294.44
+        },
+        {
+          "text": "I'm",
+          "start": 294.44,
+          "end": 294.7
+        },
+        {
+          "text": "gesticulating",
+          "start": 294.7,
+          "end": 294.96
+        },
+        {
+          "text": "as",
+          "start": 294.96,
+          "end": 295.22
+        },
+        {
+          "text": "though",
+          "start": 295.22,
+          "end": 295.48
+        },
+        {
+          "text": "I",
+          "start": 295.48,
+          "end": 295.74
+        },
+        {
+          "text": "am.",
+          "start": 295.74,
+          "end": 296.0
+        }
+      ]
+    },
+    {
+      "id": "cue-89",
+      "start": 296.32,
+      "end": 298.0,
+      "text": "I'm pacing, I'm growing in intensity.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 296.32,
+          "end": 296.6
+        },
+        {
+          "text": "pacing,",
+          "start": 296.6,
+          "end": 296.88
+        },
+        {
+          "text": "I'm",
+          "start": 296.88,
+          "end": 297.16
+        },
+        {
+          "text": "growing",
+          "start": 297.16,
+          "end": 297.44
+        },
+        {
+          "text": "in",
+          "start": 297.44,
+          "end": 297.72
+        },
+        {
+          "text": "intensity.",
+          "start": 297.72,
+          "end": 298.0
+        }
+      ]
+    },
+    {
+      "id": "cue-90",
+      "start": 298.0,
+      "end": 302.24,
+      "text": "I'm taking off my glasses, which by the way, are just frames.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 298.0,
+          "end": 298.35
+        },
+        {
+          "text": "taking",
+          "start": 298.35,
+          "end": 298.7
+        },
+        {
+          "text": "off",
+          "start": 298.7,
+          "end": 299.05
+        },
+        {
+          "text": "my",
+          "start": 299.05,
+          "end": 299.4
+        },
+        {
+          "text": "glasses,",
+          "start": 299.4,
+          "end": 299.75
+        },
+        {
+          "text": "which",
+          "start": 299.75,
+          "end": 300.1
+        },
+        {
+          "text": "by",
+          "start": 300.1,
+          "end": 300.45
+        },
+        {
+          "text": "the",
+          "start": 300.45,
+          "end": 300.8
+        },
+        {
+          "text": "way,",
+          "start": 300.8,
+          "end": 301.15
+        },
+        {
+          "text": "are",
+          "start": 301.15,
+          "end": 301.5
+        },
+        {
+          "text": "just",
+          "start": 301.5,
+          "end": 301.85
+        },
+        {
+          "text": "frames.",
+          "start": 301.85,
+          "end": 302.2
+        }
+      ]
+    },
+    {
+      "id": "cue-91",
+      "start": 304.72,
+      "end": 306.46,
+      "text": "I wore them to look smart,",
+      "words": [
+        {
+          "text": "I",
+          "start": 304.72,
+          "end": 305.01
+        },
+        {
+          "text": "wore",
+          "start": 305.01,
+          "end": 305.3
+        },
+        {
+          "text": "them",
+          "start": 305.3,
+          "end": 305.59
+        },
+        {
+          "text": "to",
+          "start": 305.59,
+          "end": 305.88
+        },
+        {
+          "text": "look",
+          "start": 305.88,
+          "end": 306.17
+        },
+        {
+          "text": "smart,",
+          "start": 306.17,
+          "end": 306.46
+        }
+      ]
+    },
+    {
+      "id": "cue-92",
+      "start": 307.36,
+      "end": 309.28,
+      "text": "even though my vision is perfect.",
+      "words": [
+        {
+          "text": "even",
+          "start": 307.36,
+          "end": 307.68
+        },
+        {
+          "text": "though",
+          "start": 307.68,
+          "end": 308.0
+        },
+        {
+          "text": "my",
+          "start": 308.0,
+          "end": 308.32
+        },
+        {
+          "text": "vision",
+          "start": 308.32,
+          "end": 308.64
+        },
+        {
+          "text": "is",
+          "start": 308.64,
+          "end": 308.96
+        },
+        {
+          "text": "perfect.",
+          "start": 308.96,
+          "end": 309.28
+        }
+      ]
+    },
+    {
+      "id": "cue-93",
+      "start": 311.2,
+      "end": 312.44,
+      "text": "And now I'm going to slow things down a little bit.",
+      "words": [
+        {
+          "text": "And",
+          "start": 311.2,
+          "end": 311.31
+        },
+        {
+          "text": "now",
+          "start": 311.31,
+          "end": 311.42
+        },
+        {
+          "text": "I'm",
+          "start": 311.42,
+          "end": 311.53
+        },
+        {
+          "text": "going",
+          "start": 311.53,
+          "end": 311.64
+        },
+        {
+          "text": "to",
+          "start": 311.64,
+          "end": 311.75
+        },
+        {
+          "text": "slow",
+          "start": 311.75,
+          "end": 311.86
+        },
+        {
+          "text": "things",
+          "start": 311.86,
+          "end": 311.97
+        },
+        {
+          "text": "down",
+          "start": 311.97,
+          "end": 312.08
+        },
+        {
+          "text": "a",
+          "start": 312.08,
+          "end": 312.19
+        },
+        {
+          "text": "little",
+          "start": 312.19,
+          "end": 312.3
+        },
+        {
+          "text": "bit.",
+          "start": 312.3,
+          "end": 312.41
+        }
+      ]
+    },
+    {
+      "id": "cue-94",
+      "start": 313.36,
+      "end": 314.52,
+      "text": "I'm going to change the tone.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 313.36,
+          "end": 313.55
+        },
+        {
+          "text": "going",
+          "start": 313.55,
+          "end": 313.74
+        },
+        {
+          "text": "to",
+          "start": 313.74,
+          "end": 313.93
+        },
+        {
+          "text": "change",
+          "start": 313.93,
+          "end": 314.12
+        },
+        {
+          "text": "the",
+          "start": 314.12,
+          "end": 314.31
+        },
+        {
+          "text": "tone.",
+          "start": 314.31,
+          "end": 314.5
+        }
+      ]
+    },
+    {
+      "id": "cue-95",
+      "start": 316.56,
+      "end": 318.96,
+      "text": "I'm going to make it seem like I'm building to a moment.",
+      "words": [
+        {
+          "text": "I'm",
+          "start": 316.56,
+          "end": 316.76
+        },
+        {
+          "text": "going",
+          "start": 316.76,
+          "end": 316.96
+        },
+        {
+          "text": "to",
+          "start": 316.96,
+          "end": 317.16
+        },
+        {
+          "text": "make",
+          "start": 317.16,
+          "end": 317.36
+        },
+        {
+          "text": "it",
+          "start": 317.36,
+          "end": 317.56
+        },
+        {
+          "text": "seem",
+          "start": 317.56,
+          "end": 317.76
+        },
+        {
+          "text": "like",
+          "start": 317.76,
+          "end": 317.96
+        },
+        {
+          "text": "I'm",
+          "start": 317.96,
+          "end": 318.16
+        },
+        {
+          "text": "building",
+          "start": 318.16,
+          "end": 318.36
+        },
+        {
+          "text": "to",
+          "start": 318.36,
+          "end": 318.56
+        },
+        {
+          "text": "a",
+          "start": 318.56,
+          "end": 318.76
+        },
+        {
+          "text": "moment.",
+          "start": 318.76,
+          "end": 318.96
+        }
+      ]
+    },
+    {
+      "id": "cue-96",
+      "start": 321.44,
+      "end": 322.44,
+      "text": "And what if I was?",
+      "words": [
+        {
+          "text": "And",
+          "start": 321.44,
+          "end": 321.64
+        },
+        {
+          "text": "what",
+          "start": 321.64,
+          "end": 321.84
+        },
+        {
+          "text": "if",
+          "start": 321.84,
+          "end": 322.04
+        },
+        {
+          "text": "I",
+          "start": 322.04,
+          "end": 322.24
+        },
+        {
+          "text": "was?",
+          "start": 322.24,
+          "end": 322.44
+        }
+      ]
+    },
+    {
+      "id": "cue-97",
+      "start": 324.96,
+      "end": 325.84,
+      "text": "Amazing, isn't it?",
+      "words": [
+        {
+          "text": "Amazing,",
+          "start": 324.96,
+          "end": 325.25
+        },
+        {
+          "text": "isn't",
+          "start": 325.25,
+          "end": 325.54
+        },
+        {
+          "text": "it?",
+          "start": 325.54,
+          "end": 325.83
+        }
+      ]
+    },
+    {
+      "id": "cue-98",
+      "start": 326.16,
+      "end": 326.8,
+      "text": "What can you do?",
+      "words": [
+        {
+          "text": "What",
+          "start": 326.16,
+          "end": 326.32
+        },
+        {
+          "text": "can",
+          "start": 326.32,
+          "end": 326.48
+        },
+        {
+          "text": "you",
+          "start": 326.48,
+          "end": 326.64
+        },
+        {
+          "text": "do?",
+          "start": 326.64,
+          "end": 326.8
+        }
+      ]
+    },
+    {
+      "id": "cue-99",
+      "start": 327.24,
+      "end": 328.08,
+      "text": "Life's a roller coaster.",
+      "words": [
+        {
+          "text": "Life's",
+          "start": 327.24,
+          "end": 327.45
+        },
+        {
+          "text": "a",
+          "start": 327.45,
+          "end": 327.66
+        },
+        {
+          "text": "roller",
+          "start": 327.66,
+          "end": 327.87
+        },
+        {
+          "text": "coaster.",
+          "start": 327.87,
+          "end": 328.08
+        }
+      ]
+    },
+    {
+      "id": "cue-100",
+      "start": 333.16,
+      "end": 339.16,
+      "text": "You know, if there's one thing you take away from my talk, I'd like you to think about what you heard at the beginning,",
+      "words": [
+        {
+          "text": "You",
+          "start": 333.16,
+          "end": 333.41
+        },
+        {
+          "text": "know,",
+          "start": 333.41,
+          "end": 333.66
+        },
+        {
+          "text": "if",
+          "start": 333.66,
+          "end": 333.91
+        },
+        {
+          "text": "there's",
+          "start": 333.91,
+          "end": 334.16
+        },
+        {
+          "text": "one",
+          "start": 334.16,
+          "end": 334.41
+        },
+        {
+          "text": "thing",
+          "start": 334.41,
+          "end": 334.66
+        },
+        {
+          "text": "you",
+          "start": 334.66,
+          "end": 334.91
+        },
+        {
+          "text": "take",
+          "start": 334.91,
+          "end": 335.16
+        },
+        {
+          "text": "away",
+          "start": 335.16,
+          "end": 335.41
+        },
+        {
+          "text": "from",
+          "start": 335.41,
+          "end": 335.66
+        },
+        {
+          "text": "my",
+          "start": 335.66,
+          "end": 335.91
+        },
+        {
+          "text": "talk,",
+          "start": 335.91,
+          "end": 336.16
+        },
+        {
+          "text": "I'd",
+          "start": 336.16,
+          "end": 336.41
+        },
+        {
+          "text": "like",
+          "start": 336.41,
+          "end": 336.66
+        },
+        {
+          "text": "you",
+          "start": 336.66,
+          "end": 336.91
+        },
+        {
+          "text": "to",
+          "start": 336.91,
+          "end": 337.16
+        },
+        {
+          "text": "think",
+          "start": 337.16,
+          "end": 337.41
+        },
+        {
+          "text": "about",
+          "start": 337.41,
+          "end": 337.66
+        },
+        {
+          "text": "what",
+          "start": 337.66,
+          "end": 337.91
+        },
+        {
+          "text": "you",
+          "start": 337.91,
+          "end": 338.16
+        },
+        {
+          "text": "heard",
+          "start": 338.16,
+          "end": 338.41
+        },
+        {
+          "text": "at",
+          "start": 338.41,
+          "end": 338.66
+        },
+        {
+          "text": "the",
+          "start": 338.66,
+          "end": 338.91
+        },
+        {
+          "text": "beginning,",
+          "start": 338.91,
+          "end": 339.16
+        }
+      ]
+    },
+    {
+      "id": "cue-101",
+      "start": 339.88,
+      "end": 341.68,
+      "text": "and I'd like you to think about what you hear now.",
+      "words": [
+        {
+          "text": "and",
+          "start": 339.88,
+          "end": 340.04
+        },
+        {
+          "text": "I'd",
+          "start": 340.04,
+          "end": 340.2
+        },
+        {
+          "text": "like",
+          "start": 340.2,
+          "end": 340.36
+        },
+        {
+          "text": "you",
+          "start": 340.36,
+          "end": 340.52
+        },
+        {
+          "text": "to",
+          "start": 340.52,
+          "end": 340.68
+        },
+        {
+          "text": "think",
+          "start": 340.68,
+          "end": 340.84
+        },
+        {
+          "text": "about",
+          "start": 340.84,
+          "end": 341.0
+        },
+        {
+          "text": "what",
+          "start": 341.0,
+          "end": 341.16
+        },
+        {
+          "text": "you",
+          "start": 341.16,
+          "end": 341.32
+        },
+        {
+          "text": "hear",
+          "start": 341.32,
+          "end": 341.48
+        },
+        {
+          "text": "now.",
+          "start": 341.48,
+          "end": 341.64
+        }
+      ]
+    },
+    {
+      "id": "cue-102",
+      "start": 343.32,
+      "end": 347.16,
+      "text": "Because it was nothing and it's still nothing.",
+      "words": [
+        {
+          "text": "Because",
+          "start": 343.32,
+          "end": 343.8
+        },
+        {
+          "text": "it",
+          "start": 343.8,
+          "end": 344.28
+        },
+        {
+          "text": "was",
+          "start": 344.28,
+          "end": 344.76
+        },
+        {
+          "text": "nothing",
+          "start": 344.76,
+          "end": 345.24
+        },
+        {
+          "text": "and",
+          "start": 345.24,
+          "end": 345.72
+        },
+        {
+          "text": "it's",
+          "start": 345.72,
+          "end": 346.2
+        },
+        {
+          "text": "still",
+          "start": 346.2,
+          "end": 346.68
+        },
+        {
+          "text": "nothing.",
+          "start": 346.68,
+          "end": 347.16
+        }
+      ]
+    },
+    {
+      "id": "cue-103",
+      "start": 347.16,
+      "end": 347.88,
+      "text": "Think about that.",
+      "words": [
+        {
+          "text": "Think",
+          "start": 347.16,
+          "end": 347.4
+        },
+        {
+          "text": "about",
+          "start": 347.4,
+          "end": 347.64
+        },
+        {
+          "text": "that.",
+          "start": 347.64,
+          "end": 347.88
+        }
+      ]
+    },
+    {
+      "id": "cue-104",
+      "start": 348.64,
+      "end": 349.52,
+      "text": "Or don't. That's fine.",
+      "words": [
+        {
+          "text": "Or",
+          "start": 348.64,
+          "end": 348.86
+        },
+        {
+          "text": "don't.",
+          "start": 348.86,
+          "end": 349.08
+        },
+        {
+          "text": "That's",
+          "start": 349.08,
+          "end": 349.3
+        },
+        {
+          "text": "fine.",
+          "start": 349.3,
+          "end": 349.52
+        }
+      ]
+    },
+    {
+      "id": "cue-105",
+      "start": 350.56,
+      "end": 352.31,
+      "text": "And now, I'm going to stop talking.",
+      "words": [
+        {
+          "text": "And",
+          "start": 350.56,
+          "end": 350.81
+        },
+        {
+          "text": "now,",
+          "start": 350.81,
+          "end": 351.06
+        },
+        {
+          "text": "I'm",
+          "start": 351.06,
+          "end": 351.31
+        },
+        {
+          "text": "going",
+          "start": 351.31,
+          "end": 351.56
+        },
+        {
+          "text": "to",
+          "start": 351.56,
+          "end": 351.81
+        },
+        {
+          "text": "stop",
+          "start": 351.81,
+          "end": 352.06
+        },
+        {
+          "text": "talking.",
+          "start": 352.06,
+          "end": 352.31
+        }
+      ]
+    },
+    {
+      "id": "cue-106",
+      "start": 352.88,
+      "end": 353.48,
+      "text": "Thank you.",
+      "words": [
+        {
+          "text": "Thank",
+          "start": 352.88,
+          "end": 353.18
+        },
+        {
+          "text": "you.",
+          "start": 353.18,
+          "end": 353.48
+        }
+      ]
+    }
+  ]
+}
