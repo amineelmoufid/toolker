@@ -31,31 +31,63 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install dependencies
+      - name: Install Python dependencies and yt-dlp PO Token plugin
         run: |
           python -m pip install --upgrade pip
-          pip install --upgrade youtube-transcript-api yt-dlp curl_cffi
+          pip install --upgrade youtube-transcript-api yt-dlp curl_cffi bgutil-ytdlp-pot-provider
+
+      - name: Start bgutil-ytdlp-pot-provider PO Token server
+        run: |
+          started=false
+          if command -v docker >/dev/null 2>&1; then
+            if docker run --name bgutil-provider -d --init -p 127.0.0.1:4416:4416 brainicism/bgutil-ytdlp-pot-provider:2.0.2; then
+              started=true
+            fi
+          fi
+          if [ "$started" = false ]; then
+            echo "Docker unavailable or pull failed; building bgutil-ytdlp-pot-provider 2.0.2 natively on Node $(node -v)..."
+            git clone --depth 1 --single-branch --branch 2.0.2 https://github.com/Brainicism/bgutil-ytdlp-pot-provider.git /tmp/bgutil-pot
+            (cd /tmp/bgutil-pot/server && npm ci && npx tsc)
+            nohup node /tmp/bgutil-pot/server/build/main.js --port 4416 --host 127.0.0.1 >/tmp/bgutil.log 2>&1 &
+          fi
+          for i in $(seq 1 20); do
+            if curl -sf http://127.0.0.1:4416/ping; then
+              echo ""
+              echo "PO Token server listening on http://127.0.0.1:4416"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::warning::bgutil-ytdlp-pot-provider failed to respond on 127.0.0.1:4416; continuing with InnerTube/Gemini fallbacks."
+          cat /tmp/bgutil.log 2>/dev/null || true
 
       - name: Extract Transcript
         env:
           YT_COOKIES: ${{ secrets.YOUTUBE_COOKIES }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_PROXY: ${{ secrets.YT_PROXY }}
         run: |
+          trap 'rm -f cookies.txt temp_clean_cookies_*.txt temp_sub_*.json3' EXIT
           VIDEO_ID="${{ github.event.client_payload.videoId || github.event.inputs.videoId }}"
           LANG="${{ github.event.client_payload.lang || github.event.inputs.lang }}"
           echo "Extracting transcript for videoId: $VIDEO_ID (lang: $LANG)"
           if [ -n "$YT_COOKIES" ]; then
-            echo "$YT_COOKIES" > cookies.txt
-            echo "Loaded authenticated session cookies from GitHub Secrets"
+            printf '%s\n' "$YT_COOKIES" > cookies.txt
+            echo "Loaded optional session cookies from GitHub Secrets"
           fi
           python scripts/extract_transcript.py "$VIDEO_ID" "$LANG"
-          rm -f cookies.txt
+
+      - name: Cleanup Sensitive Files
+        if: always()
+        run: |
+          rm -f cookies.txt temp_clean_cookies_*.txt temp_sub_*.json3
 
       - name: Commit and Push Transcript
         run: |
