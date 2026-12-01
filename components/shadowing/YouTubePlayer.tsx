@@ -206,8 +206,12 @@ const YouTubePlayer = forwardRef<YouTubePlayerRef, YouTubePlayerProps>(({
 
         // Interpolate smoothly forward between the 250ms postMessage ticks
         const elapsed = (now - lastReportedPerfRef.current) / 1000;
-        const clampedElapsed = Math.min(Math.max(elapsed, 0), 0.35);
-        const continuousTime = lastReportedTimeRef.current + (clampedElapsed * (playbackRate || 1));
+        const clampedElapsed = Math.min(Math.max(elapsed, 0), 0.08);
+        const rawContinuousTime = lastReportedTimeRef.current + (clampedElapsed * (playbackRate || 1));
+        const duration = typeof playerRef.current.getDuration === 'function'
+          ? playerRef.current.getDuration()
+          : 0;
+        const continuousTime = duration > 0 ? Math.min(rawContinuousTime, duration) : rawContinuousTime;
 
         // Throttle React state updates to 15 Hz (~66ms) to prevent UI/video stuttering
         if (now - lastEmitTimeRef.current >= 66) {

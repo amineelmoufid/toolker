@@ -883,6 +883,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   // Sync activeSentenceIndex with currentTime in Continuous mode
   useEffect(() => {
     if (lineByLine || isDictationMode || !isPlaying || !cleanSubtitles.length) return;
+    if (isWaitingForNextLineRef.current || isAtLineEndRef.current) return;
     const idx = cleanSubtitles.findIndex((l, i) => {
       const next = cleanSubtitles[i + 1];
       const endThreshold = next ? next.start : l.end;
@@ -910,8 +911,14 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       }
     }
 
-    // Strict boundary pause at target sentence end (+0.12s natural speech tail)
-    if (currentTime >= targetSentence.end + 0.12 && lastPausedLineIdRef.current !== targetSentence.id) {
+    const nextStart = cleanSubtitles[activeSentenceIndex + 1]?.start ?? Infinity;
+    let effectiveEnd = Math.min(targetSentence.end + 0.25, nextStart - 0.05);
+    if (duration > 0) {
+      effectiveEnd = Math.min(effectiveEnd, duration - 0.05);
+    }
+
+    // Strict boundary pause at target sentence end
+    if (currentTime >= effectiveEnd && lastPausedLineIdRef.current !== targetSentence.id) {
       lastPausedLineIdRef.current = targetSentence.id;
       isAtLineEndRef.current = targetSentence;
       justCompletedLineRef.current = targetSentence;
@@ -934,7 +941,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       }
       showToast(`⏸️ SENTENCE ${activeSentenceIndex + 1} COMPLETE // SPACE: REPLAY | ->: NEXT`);
     }
-  }, [currentTime, isPlaying, lineByLine, isDictationMode, cleanSubtitles, activeSentenceIndex, isConnected]);
+  }, [currentTime, isPlaying, lineByLine, isDictationMode, cleanSubtitles, activeSentenceIndex, isConnected, duration]);
 
   const handleToggleLineByLine = () => {
     const next = !lineByLine;
@@ -1023,7 +1030,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       if ((lineByLine || isDictationMode) && cleanSubtitles.length > 0) {
         const targetSentence = cleanSubtitles[activeSentenceIndex] || cleanSubtitles[0];
         // If parked at sentence completion or waiting for next line, Spacebar / Play REPLAYS this sentence!
-        if (isWaitingForNextLineRef.current || isAtLineEndRef.current || currentTime >= targetSentence.end - 0.1) {
+        if (isWaitingForNextLineRef.current || isAtLineEndRef.current) {
           isWaitingForNextLineRef.current = false;
           isAtLineEndRef.current = null;
           lastPausedLineIdRef.current = null;
