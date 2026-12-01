@@ -1435,8 +1435,13 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
           </div>
 
           <div className="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
-            {/* Active Users Indicator Pill with Toggle Dropdown */}
-            <div ref={membersDropdownRef} className="relative">
+            {/* Active Users Indicator Pill with Hover / Tap Dropdown */}
+            <div 
+              ref={membersDropdownRef} 
+              className="relative"
+              onMouseEnter={() => setShowMembersDropdown(true)}
+              onMouseLeave={() => setShowMembersDropdown(false)}
+            >
               <button
                 type="button"
                 onClick={() => setShowMembersDropdown(prev => !prev)}
@@ -1507,7 +1512,15 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
                   playbackRate={playbackMode === 'slow' ? 0.75 : 1}
                   initialTime={currentTime}
                   onTimeUpdate={(time) => setCurrentTime(time)}
-                  onStateChange={(playing) => setIsPlaying(playing)}
+                  onStateChange={(playing) => {
+                    if (playing && isVideoPlayLocked) {
+                      playerRef.current?.pause();
+                      setIsPlaying(false);
+                      showToast(isPartnerRecording ? "⚠️ PARTNER IS RECORDING // VIDEO LOCKED" : "⚠️ RECORDING IN PROGRESS // VIDEO LOCKED");
+                      return;
+                    }
+                    setIsPlaying(playing);
+                  }}
                   onDurationChange={(d) => setDuration(d)}
                   onOpenLibrary={() => setIsLibraryOpen(true)}
                 />

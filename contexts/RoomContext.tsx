@@ -742,8 +742,8 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const activeUserCount = useMemo(() => {
     if (!roomId) return 1;
-    return Math.max(roomMembers.length, isConnected ? 2 : 1);
-  }, [roomId, roomMembers.length, isConnected]);
+    return Math.max(roomMembers.length, isPeerConnected ? 2 : 1);
+  }, [roomId, roomMembers.length, isPeerConnected]);
 
   return (
     <RoomContext.Provider value={{ 
