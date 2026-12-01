@@ -1522,6 +1522,13 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
                   onDurationChange={(d) => setDuration(d)}
                   onOpenLibrary={() => setIsLibraryOpen(true)}
                 />
+                {isVideoPlayLocked && (
+                  <div
+                    onClick={() => showToast(isPartnerRecording ? "⚠️ PARTNER IS RECORDING // VIDEO LOCKED" : "⚠️ RECORDING IN PROGRESS // VIDEO LOCKED")}
+                    className="absolute inset-0 z-20 cursor-not-allowed bg-transparent"
+                    title={isPartnerRecording ? "Partner is recording — video locked" : "Recording in progress — video locked"}
+                  />
+                )}
               </div>
               <CustomTimeline 
                 currentTime={currentTime}
