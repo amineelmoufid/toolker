@@ -673,7 +673,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     } else if (lastAction.type === 'LINE_BOUNDARY_PAUSE' && lastAction.payload) {
       playerRef.current?.pause();
       isWaitingForNextLineRef.current = true;
-      if (typeof lastAction.payload.time === 'number') {
+      if (typeof lastAction.payload.time === 'number' && Math.abs(currentTime - lastAction.payload.time) > 1.0) {
         playerRef.current?.seekTo(lastAction.payload.time);
         setCurrentTime(lastAction.payload.time);
       }
@@ -698,14 +698,14 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       const lag = Math.max(0, (Date.now() - remoteTimestamp) / 1000);
       const targetTime = typeof remoteTime === 'number' ? (remoteTime + lag) : undefined;
       
-      if (typeof targetTime === 'number') {
+      if (typeof targetTime === 'number' && Math.abs(currentTime - targetTime) > 1.0) {
         playerRef.current?.seekTo(targetTime);
         setCurrentTime(targetTime);
       }
       playerRef.current?.play();
     } else if (lastAction.type === 'PAUSE') {
       playerRef.current?.pause();
-      if (typeof lastAction.payload?.time === 'number') {
+      if (typeof lastAction.payload?.time === 'number' && Math.abs(currentTime - lastAction.payload.time) > 1.0) {
         playerRef.current?.seekTo(lastAction.payload.time);
         setCurrentTime(lastAction.payload.time);
       }
@@ -732,7 +732,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
         const remoteTimestamp = lastAction.payload.timestamp || Date.now();
         const lag = Math.max(0, (Date.now() - remoteTimestamp) / 1000);
         const expected = remoteTime + lag;
-        if (Math.abs(currentTime - expected) > 0.4) {
+        if (Math.abs(currentTime - expected) > 2.0) {
           playerRef.current?.seekTo(expected);
           setCurrentTime(expected);
         }
@@ -911,11 +911,9 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       }
     }
 
-    const nextStart = cleanSubtitles[activeSentenceIndex + 1]?.start ?? Infinity;
-    let effectiveEnd = Math.min(targetSentence.end + 0.25, nextStart - 0.05);
-    if (duration > 0) {
-      effectiveEnd = Math.min(effectiveEnd, duration - 0.05);
-    }
+    const nextStart = cleanSubtitles[activeSentenceIndex + 1]?.start;
+    let effectiveEnd = nextStart !== undefined ? nextStart - 0.05 : targetSentence.end + 0.25;
+    if (duration > 0) effectiveEnd = Math.min(effectiveEnd, duration - 0.05);
 
     // Strict boundary pause at target sentence end
     if (currentTime >= effectiveEnd && lastPausedLineIdRef.current !== targetSentence.id) {
