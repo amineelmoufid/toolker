@@ -409,9 +409,9 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     }
   }, [syncedClip]);
 
-  // Host seeds initial clip to room; guests adopt room clip
+  // Host seeds initial clip to room; guest also seeds if room has no clip yet
   useEffect(() => {
-    if (isHost && roomId && currentClip && isConnected) {
+    if (roomId && currentClip && isConnected && (isHost || !syncedClip)) {
       syncClip(currentClip);
     }
   }, [isHost, roomId, isConnected]);
