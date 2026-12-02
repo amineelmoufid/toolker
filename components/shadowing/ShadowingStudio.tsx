@@ -697,9 +697,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       isRemotePlayPauseRef.current = true;
       setTimeout(() => { isRemotePlayPauseRef.current = false; }, 600);
       const remoteTime = lastAction.payload?.time;
-      const remoteTimestamp = lastAction.payload?.timestamp || Date.now();
-      const lag = Math.max(0, (Date.now() - remoteTimestamp) / 1000);
-      const targetTime = typeof remoteTime === 'number' ? (remoteTime + lag) : undefined;
+      const targetTime = typeof remoteTime === 'number' ? remoteTime : undefined;
       
       if (typeof targetTime === 'number' && Math.abs(currentTime - targetTime) > 1.0) {
         playerRef.current?.seekTo(targetTime);
