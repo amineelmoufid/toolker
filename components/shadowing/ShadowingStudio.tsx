@@ -672,6 +672,10 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       try { localStorage.setItem('toolker_yt_dictation_mode', String(enabled)); } catch (e) {}
       showToast(enabled ? "🤝 DICTATION: ON (SYNCED)" : "🤝 DICTATION: OFF (SYNCED)");
     } else if (lastAction.type === 'LINE_BOUNDARY_PAUSE' && lastAction.payload) {
+      // If we are actively playing in line-by-line/dictation mode, let our own local boundary pause finish the caption cleanly
+      if (isPlaying && (lineByLine || isDictationMode)) {
+        return;
+      }
       playerRef.current?.pause();
       isWaitingForNextLineRef.current = true;
       if (typeof lastAction.payload.time === 'number' && Math.abs(currentTime - lastAction.payload.time) > 1.0) {
