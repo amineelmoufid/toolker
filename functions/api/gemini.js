@@ -329,6 +329,142 @@ function normalizeGameData(data) {
   };
 }
 
+async function handleTranslateCuesMode(context, body, apiKey) {
+  const videoId = extractVideoId(body.videoId || body.v || '');
+  const targetLang = body.targetLang === 'fr' ? 'fr' : body.targetLang === 'en' ? 'en' : null;
+  const cues = Array.isArray(body.cues) ? body.cues : [];
+
+  if (!targetLang || cues.length === 0) {
+    return new Response(JSON.stringify({
+      ok: false,
+      error: 'Valid targetLang ("fr" | "en") and non-empty cues array are required'
+    }), {
+      status: 400,
+      headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+    });
+  }
+
+  const kv = context.env?.TRANSCRIPTS_KV;
+  const cacheKey = videoId ? `translations:${videoId}:${targetLang}` : null;
+  let existingMap = {};
+
+  if (kv && cacheKey && !body.force) {
+    try {
+      const raw = await kv.get(cacheKey);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          existingMap = parsed;
+          const allCached = cues.every((c) => typeof existingMap[c.id] === 'string' && existingMap[c.id].trim().length > 0);
+          if (allCached) {
+            return new Response(JSON.stringify({
+              ok: true,
+              cached: true,
+              targetLang,
+              translations: existingMap
+            }), {
+              status: 200,
+              headers: { ...CORS_HEADERS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+            });
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  const missingCues = cues.filter((c) => c && c.id && typeof c.text === 'string' && c.text.trim() && !existingMap[c.id]);
+  if (missingCues.length === 0) {
+    return new Response(JSON.stringify({
+      ok: true,
+      cached: true,
+      targetLang,
+      translations: existingMap
+    }), {
+      status: 200,
+      headers: { ...CORS_HEADERS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+    });
+  }
+
+  const targetName = targetLang === 'fr' ? 'natural French' : 'natural English';
+  const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+  const merged = { ...existingMap };
+  const chunkSize = 50;
+
+  for (let start = 0; start < missingCues.length; start += chunkSize) {
+    const chunk = missingCues.slice(start, start + chunkSize).map((c) => ({
+      id: String(c.id),
+      text: String(c.text).trim()
+    }));
+
+    const prompt = `Translate each subtitle cue into ${targetName}.
+If a cue is already in ${targetName}, return it cleanly with proper punctuation and capitalization.
+Return ONLY a valid JSON object mapping each exact cue "id" to its translated string. Do not merge or skip any IDs.
+
+Input cues:
+${JSON.stringify(chunk)}`;
+
+    let chunkResult = null;
+    for (const model of modelsToTry) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                temperature: 0.1,
+                responseMimeType: 'application/json'
+              }
+            })
+          });
+
+          if ((res.status === 503 || res.status === 429) && attempt === 0) {
+            await new Promise((r) => setTimeout(r, 1200));
+            continue;
+          }
+          if (!res.ok) break;
+
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const parsed = repairAndParseJson(rawText);
+          if (parsed && typeof parsed === 'object') {
+            chunkResult = parsed;
+            break;
+          }
+        } catch (_) {}
+      }
+      if (chunkResult) break;
+    }
+
+    if (chunkResult) {
+      for (const c of chunk) {
+        const val = chunkResult[c.id];
+        if (typeof val === 'string' && val.trim()) {
+          merged[c.id] = val.trim();
+        }
+      }
+    }
+  }
+
+  if (kv && cacheKey && Object.keys(merged).length > Object.keys(existingMap).length) {
+    const savePromise = kv.put(cacheKey, JSON.stringify(merged), { expirationTtl: 60 * 60 * 24 * 90 }).catch(() => {});
+    if (context.waitUntil) context.waitUntil(savePromise);
+    else await savePromise;
+  }
+
+  return new Response(JSON.stringify({
+    ok: true,
+    cached: false,
+    targetLang,
+    translations: merged
+  }), {
+    status: 200,
+    headers: { ...CORS_HEADERS, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }
+  });
+}
+
 async function handleTranscribeMode(context, body, apiKey) {
   const videoId = extractVideoId(body.videoId || body.v || body.youtubeUrl || body.url);
   if (!videoId) {
@@ -438,6 +574,10 @@ export async function onRequestPost(context) {
 
     if (body.mode === 'transcribe') {
       return await handleTranscribeMode(context, body, apiKey);
+    }
+
+    if (body.mode === 'translate_cues') {
+      return await handleTranslateCuesMode(context, body, apiKey);
     }
 
     const inputText = (body.text || '').trim();

@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { SubtitleLine } from '../../types';
+import { CaptionDisplayLang, SubtitleLine } from '../../types';
 import VideoDictationInput, { DictationMaskMode } from './VideoDictationInput';
 
 interface SubtitleStageProps {
@@ -15,6 +15,11 @@ interface SubtitleStageProps {
   onToggleMaskMode: () => void;
   showTranslation: boolean;
   onToggleTranslation: () => void;
+  captionLang?: CaptionDisplayLang;
+  onSelectCaptionLang?: (lang: CaptionDisplayLang) => void;
+  isTranslatingCaption?: boolean;
+  translatingTargetLang?: CaptionDisplayLang | null;
+  captionTranslations?: { fr?: Record<string, string>; en?: Record<string, string> };
   onLineCompleted: (line: SubtitleLine) => void;
   onReplayLine: () => void;
   isSyncing?: boolean;
@@ -35,6 +40,11 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
   onToggleMaskMode,
   showTranslation,
   onToggleTranslation,
+  captionLang = 'orig',
+  onSelectCaptionLang,
+  isTranslatingCaption = false,
+  translatingTargetLang = null,
+  captionTranslations,
   onLineCompleted,
   onReplayLine,
   isSyncing = false,
@@ -126,6 +136,20 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
 
   const activeLine = currentIndex !== -1 ? subtitles[currentIndex] : null;
 
+  const getTranslatedText = (line: SubtitleLine | null, lang: CaptionDisplayLang): string | null => {
+    if (!line || lang === 'orig') return null;
+    const fromMap = captionTranslations?.[lang]?.[line.id];
+    if (fromMap && fromMap.trim()) return fromMap.trim();
+    const fromLine = line.translations?.[lang];
+    return fromLine && fromLine.trim() ? fromLine.trim() : null;
+  };
+
+  const getDisplayLineText = (line: SubtitleLine): string => {
+    return getTranslatedText(line, captionLang) || line.text;
+  };
+
+  const activeTranslatedText = getTranslatedText(activeLine, captionLang);
+
   // Upcoming lines after the active line (rendered in continuous mode)
   const upcomingLines = currentIndex !== -1 ? subtitles.slice(currentIndex + 1, currentIndex + 4) : [];
 
@@ -153,8 +177,42 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
             </span>
           </div>
 
-          {/* Dictation Mode Controls Strip */}
-          <div className="flex items-center gap-1 sm:gap-1.5">
+          {/* Dictation & Caption Language Controls Strip */}
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
+            {/* 3-Way Caption Language Switcher (ORIG | FR | EN) */}
+            {onSelectCaptionLang && (
+              <div
+                className="inline-flex items-center rounded border border-[#3e4049] bg-[#24252a] overflow-hidden"
+                role="group"
+                aria-label="Caption Language Switcher"
+              >
+                {([
+                  { id: 'orig', label: 'ORIG', title: 'Original Spoken Language (Karaoke)' },
+                  { id: 'fr', label: 'FR', title: 'French Captions' },
+                  { id: 'en', label: 'EN', title: 'English Captions' }
+                ] as Array<{ id: CaptionDisplayLang; label: string; title: string }>).map((opt) => {
+                  const isActive = captionLang === opt.id;
+                  const isLoadingThis = isTranslatingCaption && translatingTargetLang === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => onSelectCaptionLang(opt.id)}
+                      disabled={isTranslatingCaption && !isActive && translatingTargetLang !== opt.id}
+                      title={opt.title}
+                      className={`text-[8.5px] sm:text-[9px] font-mono font-bold uppercase px-1.5 sm:px-2 py-0.5 transition-all active:scale-95 ${
+                        isActive
+                          ? 'bg-[#cf573c] text-white'
+                          : 'text-[#a09c91] hover:text-[#ebe6d8] hover:bg-[#2d2f36]'
+                      } ${isLoadingThis ? 'animate-pulse' : ''}`}
+                    >
+                      {isLoadingThis ? `${opt.label}…` : opt.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             {/* 1-Click Export Subtitles to Reader */}
             {onExportToReader && (
               <button
@@ -208,8 +266,12 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
                 onSuccess={() => onLineCompleted(activeLine)}
                 onReplayRequest={onReplayLine}
               />
-
-
+              {captionLang !== 'orig' && activeTranslatedText && (
+                <p className="mt-2 text-center font-mono text-[11px] sm:text-xs text-[#a09c91] leading-relaxed">
+                  <span className="uppercase font-bold text-[#cf573c] mr-1">{captionLang}:</span>
+                  {activeTranslatedText}
+                </p>
+              )}
             </div>
           ) : (
             <div 
@@ -217,32 +279,43 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
               className="w-full flex-1 flex flex-col justify-center cursor-pointer group"
               title="Tap to replay this sentence"
             >
-              <div className="flex flex-wrap justify-center items-center gap-x-1 gap-y-1 sm:gap-y-1.5 font-mono text-base sm:text-xl font-bold tracking-wide leading-relaxed sm:leading-loose">
-                {activeLine.words && activeLine.words.length > 0 ? (
-                  activeLine.words.map((w, idx) => {
-                    const nextWord = activeLine.words![idx + 1];
-                    const wordEnd = nextWord 
-                      ? nextWord.start 
-                      : w.end + 0.35;
-                    const isWordActive = currentTime >= (w.start - 0.08) && currentTime < wordEnd;
+              {captionLang !== 'orig' && activeTranslatedText ? (
+                <div className="flex flex-col items-center justify-center text-center px-1.5 sm:px-2">
+                  <span className="font-mono text-base sm:text-xl font-bold tracking-wide leading-relaxed sm:leading-loose text-[#ebe8de]">
+                    {activeTranslatedText}
+                  </span>
+                  <span className="mt-1.5 font-mono text-[11px] sm:text-xs text-[#a09c91] leading-relaxed">
+                    {activeLine.text}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex flex-wrap justify-center items-center gap-x-1 gap-y-1 sm:gap-y-1.5 font-mono text-base sm:text-xl font-bold tracking-wide leading-relaxed sm:leading-loose">
+                  {activeLine.words && activeLine.words.length > 0 ? (
+                    activeLine.words.map((w, idx) => {
+                      const nextWord = activeLine.words![idx + 1];
+                      const wordEnd = nextWord 
+                        ? nextWord.start 
+                        : w.end + 0.35;
+                      const isWordActive = currentTime >= (w.start - 0.08) && currentTime < wordEnd;
 
-                    return (
-                      <span
-                        key={idx}
-                        className={`transition-colors duration-75 inline-block px-1.5 sm:px-2 py-0.5 rounded-sm ${
-                          isWordActive
-                            ? 'bg-[#cf573c] text-white shadow-[0_0_8px_rgba(207,87,60,0.8)]'
-                            : 'text-[#ebe8de] bg-transparent'
-                        }`}
-                      >
-                        {w.text}
-                      </span>
-                    );
-                  })
-                ) : (
-                  <span className="text-[#ebe8de] px-1.5 sm:px-2 py-0.5">{activeLine.text}</span>
-                )}
-              </div>
+                      return (
+                        <span
+                          key={idx}
+                          className={`transition-colors duration-75 inline-block px-1.5 sm:px-2 py-0.5 rounded-sm ${
+                            isWordActive
+                              ? 'bg-[#cf573c] text-white shadow-[0_0_8px_rgba(207,87,60,0.8)]'
+                              : 'text-[#ebe8de] bg-transparent'
+                          }`}
+                        >
+                          {w.text}
+                        </span>
+                      );
+                    })
+                  ) : (
+                    <span className="text-[#ebe8de] px-1.5 sm:px-2 py-0.5">{activeLine.text}</span>
+                  )}
+                </div>
+              )}
 
 
             </div>
@@ -289,7 +362,7 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
               >
                 <div className="flex flex-col">
                   <p className="leading-relaxed group-hover:translate-x-1 transition-transform">
-                    {line.text}
+                    {getDisplayLineText(line)}
                   </p>
                 </div>
                 <span className="text-[8.5px] sm:text-[9px] font-mono font-bold text-[#cf573c] opacity-0 group-hover:opacity-100 transition-opacity shrink-0 ml-2">

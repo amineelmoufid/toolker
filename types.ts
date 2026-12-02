@@ -61,6 +61,8 @@ export interface SubtitleWord {
   end: number;   // in seconds
 }
 
+export type CaptionDisplayLang = 'orig' | 'fr' | 'en';
+
 export interface SubtitleLine {
   id: string;
   start: number;
@@ -68,6 +70,10 @@ export interface SubtitleLine {
   text: string;
   words?: SubtitleWord[];
   translation?: string;
+  translations?: {
+    fr?: string;
+    en?: string;
+  };
 }
 
 export interface ShadowingClip {
@@ -123,6 +129,36 @@ export interface DictationAchievementBadge {
   unlockedAt: number | null;
 }
 
+export interface DictationGameWord {
+  word: string;
+  pronunciation: string;
+  stressedSyllable?: string;
+  definition: string;
+  translation: string;
+  icon?: string;
+}
+
+export interface DictationGame {
+  id: string;
+  gameNumber: number;
+  totalWords: number;
+  words: DictationGameWord[];
+}
+
+export interface DictationLevelData {
+  language: AppLanguage;
+  level: string;
+  categories: Record<string, DictationGame[]>;
+}
+
+export interface GameProgressRecord {
+  gameId: string;
+  completedAt: number;
+  score: number;
+  total: number;
+  perfect: boolean;
+}
+
 export interface DictationUserStats {
   totalMasteredWords: number;
   totalSessionsCompleted: number;
@@ -132,4 +168,5 @@ export interface DictationUserStats {
   lastPracticeDate: string;
   masteredWords: Record<string, WordMasteryRecord>; // key: `${lang}_${word.toLowerCase()}`
   badges: Record<string, number>; // badgeId -> timestamp
+  gameProgress?: Record<string, GameProgressRecord>; // gameId -> progress
 }

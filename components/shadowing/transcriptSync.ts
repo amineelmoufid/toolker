@@ -656,3 +656,67 @@ export async function fetchSubtitlesWithDiagnostics(
     attempts
   };
 }
+
+const translationMemoryCache = new Map<string, Record<string, string>>();
+
+/**
+ * Lazily translates subtitle cues into 'fr' or 'en' via /api/gemini (mode: 'translate_cues')
+ * while keeping original cue IDs and timestamps intact.
+ */
+export async function fetchCueTranslations(
+  videoId: string,
+  targetLang: 'fr' | 'en',
+  cues: SubtitleLine[]
+): Promise<Record<string, string>> {
+  if (!cues || cues.length === 0) return {};
+
+  const cacheKey = `${videoId || 'custom'}:${targetLang}`;
+  const memCached = translationMemoryCache.get(cacheKey);
+  if (memCached && cues.every(c => Boolean(memCached[c.id]))) {
+    return memCached;
+  }
+
+  const merged: Record<string, string> = { ...(memCached || {}) };
+  const chunkSize = 80;
+
+  for (let i = 0; i < cues.length; i += chunkSize) {
+    const slice = cues
+      .slice(i, i + chunkSize)
+      .filter(c => c.id && c.text && !merged[c.id])
+      .map(c => ({ id: c.id, text: c.text }));
+
+    if (slice.length === 0) continue;
+
+    const res = await fetch('/api/gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'translate_cues',
+        videoId,
+        targetLang,
+        cues: slice
+      })
+    });
+
+    if (!res.ok) {
+      throw new Error(`Translation request failed (HTTP ${res.status})`);
+    }
+
+    const data: any = await res.json();
+    if (!data?.ok || !data?.translations || typeof data.translations !== 'object') {
+      throw new Error(data?.error || 'Translation response was empty');
+    }
+
+    for (const [id, text] of Object.entries(data.translations)) {
+      if (typeof text === 'string' && text.trim()) {
+        merged[id] = text.trim();
+      }
+    }
+  }
+
+  if (Object.keys(merged).length > 0) {
+    translationMemoryCache.set(cacheKey, merged);
+  }
+
+  return merged;
+}

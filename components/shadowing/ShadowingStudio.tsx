@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { ShadowingClip, SubtitleLine, AppMode } from '../../types';
+import { CaptionDisplayLang, ShadowingClip, SubtitleLine, AppMode } from '../../types';
 import { reconstructSubtitlesSemantically, parseTranscriptXml } from './mockClips';
 import {
+  fetchCueTranslations,
   fetchSubtitlesWithDiagnostics,
   inferLanguageHint,
   seedEdgeCache
@@ -114,6 +115,22 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       return true;
     }
   });
+
+  const [captionLang, setCaptionLang] = useState<CaptionDisplayLang>(() => {
+    try {
+      const stored = localStorage.getItem('toolker_yt_caption_lang');
+      return (stored === 'fr' || stored === 'en' || stored === 'orig') ? stored : 'orig';
+    } catch (e) {
+      return 'orig';
+    }
+  });
+  const [captionTranslations, setCaptionTranslations] = useState<{
+    fr?: Record<string, string>;
+    en?: Record<string, string>;
+  }>({});
+  const [isTranslatingCaption, setIsTranslatingCaption] = useState<boolean>(false);
+  const [translatingTargetLang, setTranslatingTargetLang] = useState<CaptionDisplayLang | null>(null);
+  const captionTranslateReqRef = useRef<number>(0);
   
   const [isLibraryOpen, setIsLibraryOpen] = useState<boolean>(currentClip === null);
   const [isAutoHealingSubtitles, setIsAutoHealingSubtitles] = useState<boolean>(false);
@@ -998,6 +1015,63 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     showToast(next ? "🇫🇷 TRADUCTION VISIBLE" : "TRADUCTION MASQUÉE");
   };
 
+  useEffect(() => {
+    captionTranslateReqRef.current += 1;
+    setCaptionTranslations({});
+    setIsTranslatingCaption(false);
+    setTranslatingTargetLang(null);
+  }, [currentClip?.youtubeId]);
+
+  const handleSelectCaptionLang = async (lang: CaptionDisplayLang) => {
+    if (lang === 'orig') {
+      setCaptionLang('orig');
+      try { localStorage.setItem('toolker_yt_caption_lang', 'orig'); } catch (e) {}
+      showToast('🎙️ ORIGINAL CAPTIONS');
+      return;
+    }
+
+    if (!currentClip || cleanSubtitles.length === 0) {
+      showToast('⚠️ Wait for subtitles to load first');
+      return;
+    }
+
+    const existing = captionTranslations[lang];
+    if (existing && cleanSubtitles.every(c => Boolean(existing[c.id]))) {
+      setCaptionLang(lang);
+      try { localStorage.setItem('toolker_yt_caption_lang', lang); } catch (e) {}
+      showToast(lang === 'fr' ? '🇫🇷 FRENCH CAPTIONS' : '🇬🇧 ENGLISH CAPTIONS');
+      return;
+    }
+
+    const reqId = ++captionTranslateReqRef.current;
+    setIsTranslatingCaption(true);
+    setTranslatingTargetLang(lang);
+    try {
+      const translatedMap = await fetchCueTranslations(currentClip.youtubeId, lang, cleanSubtitles);
+      if (captionTranslateReqRef.current !== reqId) return;
+      setCaptionTranslations(prev => ({ ...prev, [lang]: translatedMap }));
+      setCaptionLang(lang);
+      try { localStorage.setItem('toolker_yt_caption_lang', lang); } catch (e) {}
+      showToast(lang === 'fr' ? '🇫🇷 FRENCH CAPTIONS READY' : '🇬🇧 ENGLISH CAPTIONS READY');
+    } catch (err: any) {
+      if (captionTranslateReqRef.current !== reqId) return;
+      console.warn('[Caption Switcher] Translation failed:', err);
+      showToast('⚠️ Translation unavailable right now — staying on Original');
+    } finally {
+      if (captionTranslateReqRef.current === reqId) {
+        setIsTranslatingCaption(false);
+        setTranslatingTargetLang(null);
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (captionLang === 'orig' || !currentClip || cleanSubtitles.length === 0) return;
+    const existing = captionTranslations[captionLang];
+    if (existing && cleanSubtitles.every(c => Boolean(existing[c.id]))) return;
+    handleSelectCaptionLang(captionLang);
+  }, [currentClip?.youtubeId, cleanSubtitles.length]);
+
   const handleReplayActiveLine = () => {
     if (!currentClip?.subtitles) return;
     const subs = currentClip.subtitles;
@@ -1585,6 +1659,11 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
               onToggleMaskMode={handleToggleMaskMode}
               showTranslation={showTranslation}
               onToggleTranslation={handleToggleTranslation}
+              captionLang={captionLang}
+              onSelectCaptionLang={handleSelectCaptionLang}
+              isTranslatingCaption={isTranslatingCaption}
+              translatingTargetLang={translatingTargetLang}
+              captionTranslations={captionTranslations}
               onLineCompleted={handleLineCompleted}
               onReplayLine={handleReplayActiveLine}
               isSyncing={isAutoHealingSubtitles}
