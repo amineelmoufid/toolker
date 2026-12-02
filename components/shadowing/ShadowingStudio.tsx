@@ -1521,21 +1521,6 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
                       return;
                     }
                     setIsPlaying(playing);
-                    if (!isRemotePlayPauseRef.current && isConnected) {
-                      if (playing) {
-                        broadcastAction({
-                          type: 'PLAY',
-                          payload: { time: currentTime, timestamp: Date.now() }
-                        });
-                        syncPlayback({ time: currentTime, isPlaying: true });
-                      } else if (!isWaitingForNextLineRef.current && !isAtLineEndRef.current) {
-                        broadcastAction({
-                          type: 'PAUSE',
-                          payload: { time: currentTime }
-                        });
-                        syncPlayback({ time: currentTime, isPlaying: false });
-                      }
-                    }
                   }}
                   onDurationChange={(d) => setDuration(d)}
                   onOpenLibrary={() => setIsLibraryOpen(true)}
