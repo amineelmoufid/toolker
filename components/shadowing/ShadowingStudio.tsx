@@ -309,6 +309,7 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
   const lastPausedLineIdRef = useRef<string | null>(null);
   const justCompletedLineRef = useRef<SubtitleLine | null>(null);
   const isRemoteUpdateRef = useRef<boolean>(false);
+  const isRemotePlayPauseRef = useRef<boolean>(false);
   const suppressOutboundUntilRef = useRef<number>(0);
   const isFirstPlaybackSyncRef = useRef<boolean>(true);
   const [showMembersDropdown, setShowMembersDropdown] = useState(false);
@@ -693,6 +694,8 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       if (isVideoPlayLocked) {
         return; // Ignore remote play command while recording is locked
       }
+      isRemotePlayPauseRef.current = true;
+      setTimeout(() => { isRemotePlayPauseRef.current = false; }, 600);
       const remoteTime = lastAction.payload?.time;
       const remoteTimestamp = lastAction.payload?.timestamp || Date.now();
       const lag = Math.max(0, (Date.now() - remoteTimestamp) / 1000);
@@ -704,6 +707,8 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       }
       playerRef.current?.play();
     } else if (lastAction.type === 'PAUSE') {
+      isRemotePlayPauseRef.current = true;
+      setTimeout(() => { isRemotePlayPauseRef.current = false; }, 600);
       playerRef.current?.pause();
       if (typeof lastAction.payload?.time === 'number' && Math.abs(currentTime - lastAction.payload.time) > 1.0) {
         playerRef.current?.seekTo(lastAction.payload.time);
@@ -1518,6 +1523,21 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
                       return;
                     }
                     setIsPlaying(playing);
+                    if (!isRemotePlayPauseRef.current && isConnected) {
+                      if (playing) {
+                        broadcastAction({
+                          type: 'PLAY',
+                          payload: { time: currentTime, timestamp: Date.now() }
+                        });
+                        syncPlayback({ time: currentTime, isPlaying: true });
+                      } else if (!isWaitingForNextLineRef.current && !isAtLineEndRef.current) {
+                        broadcastAction({
+                          type: 'PAUSE',
+                          payload: { time: currentTime }
+                        });
+                        syncPlayback({ time: currentTime, isPlaying: false });
+                      }
+                    }
                   }}
                   onDurationChange={(d) => setDuration(d)}
                   onOpenLibrary={() => setIsLibraryOpen(true)}
