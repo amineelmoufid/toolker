@@ -42,6 +42,7 @@ const YouTubePlayer = forwardRef<YouTubePlayerRef, YouTubePlayerProps>(({
   const isFallbackHostRef = useRef(false);
   const animFrameRef = useRef<number | null>(null);
   const [playerError, setPlayerError] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   // Load YouTube IFrame API script once
   useEffect(() => {
@@ -53,9 +54,10 @@ const YouTubePlayer = forwardRef<YouTubePlayerRef, YouTubePlayerProps>(({
     }
   }, []);
 
-  // Initialize or re-create player when videoId changes
+  // Initialize or re-create player when videoId or retryNonce changes
   useEffect(() => {
     let checkInterval: any = null;
+    isFallbackHostRef.current = false;
     setPlayerError(null);
 
     const checkAndEmitDuration = (event: any) => {
@@ -139,10 +141,18 @@ const YouTubePlayer = forwardRef<YouTubePlayerRef, YouTubePlayerProps>(({
             },
             onError: (event: any) => {
               console.warn("YouTube Player error event:", event.data);
+              if (event.data === 5 && !isFallbackHostRef.current) {
+                isFallbackHostRef.current = true;
+                console.warn("YouTube HTML5 Error 5 — retrying via youtube-nocookie.com...");
+                initPlayer(true);
+                return;
+              }
               if (event.data === 101 || event.data === 150) {
                 setPlayerError("RESTRICTED_150");
               } else if (event.data === 100) {
                 setPlayerError("This YouTube video could not be found or has been removed.");
+              } else if (event.data === 5) {
+                setPlayerError("HTML5 player error (Error 5). If an ad-blocker or privacy shield is active, try pausing it for this site or click Retry.");
               } else {
                 setPlayerError("Video playback error. Please try another clip or open directly in YouTube.");
               }
@@ -169,7 +179,7 @@ const YouTubePlayer = forwardRef<YouTubePlayerRef, YouTubePlayerProps>(({
       if (checkInterval) clearInterval(checkInterval);
       stopTracking();
     };
-  }, [videoId]);
+  }, [videoId, retryNonce]);
 
   // Sync playback rate changes
   useEffect(() => {
@@ -350,6 +360,16 @@ const YouTubePlayer = forwardRef<YouTubePlayerRef, YouTubePlayerProps>(({
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3">
+            {playerError !== 'RESTRICTED_150' && (
+              <button
+                type="button"
+                onClick={() => setRetryNonce((n) => n + 1)}
+                className="bg-[#386b52] hover:bg-[#2e5743] text-white border-2 border-[#1c1d20] shadow-[2px_2px_0px_#1c1d20] px-4 py-2.5 rounded-xl font-mono text-xs font-bold uppercase flex items-center gap-1.5 transition-all active:translate-y-0.5 active:shadow-none"
+              >
+                <span>↻ RETRY PLAYER</span>
+              </button>
+            )}
+
             {playerError === 'RESTRICTED_150' && (
               <button
                 type="button"
