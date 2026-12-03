@@ -1035,11 +1035,12 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       return;
     }
 
-    const existing = captionTranslations[lang];
-    if (existing && cleanSubtitles.every(c => Boolean(existing[c.id]))) {
+    const hasFr = captionTranslations.fr && cleanSubtitles.every(c => Boolean(captionTranslations.fr![c.id]));
+    const hasEn = captionTranslations.en && cleanSubtitles.every(c => Boolean(captionTranslations.en![c.id]));
+    if (hasFr && hasEn) {
       setCaptionLang(lang);
       try { localStorage.setItem('toolker_yt_caption_lang', lang); } catch (e) {}
-      showToast(lang === 'fr' ? '🇫🇷 FRENCH CAPTIONS' : '🇬🇧 ENGLISH CAPTIONS');
+      showToast('🇫🇷/🇬🇧 BILINGUAL FR/EN CAPTIONS');
       return;
     }
 
@@ -1047,12 +1048,15 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     setIsTranslatingCaption(true);
     setTranslatingTargetLang(lang);
     try {
-      const translatedMap = await fetchCueTranslations(currentClip.youtubeId, lang, cleanSubtitles);
+      const [frMap, enMap] = await Promise.all([
+        hasFr ? Promise.resolve(captionTranslations.fr!) : fetchCueTranslations(currentClip.youtubeId, 'fr', cleanSubtitles),
+        hasEn ? Promise.resolve(captionTranslations.en!) : fetchCueTranslations(currentClip.youtubeId, 'en', cleanSubtitles)
+      ]);
       if (captionTranslateReqRef.current !== reqId) return;
-      setCaptionTranslations(prev => ({ ...prev, [lang]: translatedMap }));
+      setCaptionTranslations(prev => ({ ...prev, fr: frMap, en: enMap }));
       setCaptionLang(lang);
       try { localStorage.setItem('toolker_yt_caption_lang', lang); } catch (e) {}
-      showToast(lang === 'fr' ? '🇫🇷 FRENCH CAPTIONS READY' : '🇬🇧 ENGLISH CAPTIONS READY');
+      showToast('🇫🇷/🇬🇧 BILINGUAL FR/EN CAPTIONS READY');
     } catch (err: any) {
       if (captionTranslateReqRef.current !== reqId) return;
       console.warn('[Caption Switcher] Translation failed:', err);

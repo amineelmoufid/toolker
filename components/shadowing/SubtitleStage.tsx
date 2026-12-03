@@ -217,37 +217,39 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
 
           {/* Dictation & Caption Language Controls Strip */}
           <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
-            {/* 3-Way Caption Language Switcher (ORIG | FR | EN) */}
+            {/* 2-Way Caption Language Switcher (ORIG | FR/EN) */}
             {onSelectCaptionLang && (
               <div
                 className="inline-flex items-center rounded border border-[#3e4049] bg-[#24252a] overflow-hidden"
                 role="group"
                 aria-label="Caption Language Switcher"
               >
-                {([
-                  { id: 'orig', label: 'ORIG', title: 'Original Spoken Language (Karaoke)' },
-                  { id: 'fr', label: 'FR', title: 'French Captions' },
-                  { id: 'en', label: 'EN', title: 'English Captions' }
-                ] as Array<{ id: CaptionDisplayLang; label: string; title: string }>).map((opt) => {
-                  const isActive = captionLang === opt.id;
-                  const isLoadingThis = isTranslatingCaption && translatingTargetLang === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => onSelectCaptionLang(opt.id)}
-                      disabled={isTranslatingCaption && !isActive && translatingTargetLang !== opt.id}
-                      title={opt.title}
-                      className={`text-[8.5px] sm:text-[9px] font-mono font-bold uppercase px-1.5 sm:px-2 py-0.5 transition-all active:scale-95 ${
-                        isActive
-                          ? 'bg-[#cf573c] text-white'
-                          : 'text-[#a09c91] hover:text-[#ebe6d8] hover:bg-[#2d2f36]'
-                      } ${isLoadingThis ? 'animate-pulse' : ''}`}
-                    >
-                      {isLoadingThis ? `${opt.label}…` : opt.label}
-                    </button>
-                  );
-                })}
+                <button
+                  type="button"
+                  onClick={() => onSelectCaptionLang('orig')}
+                  disabled={isTranslatingCaption && captionLang !== 'orig'}
+                  title="Original Spoken Language (Karaoke)"
+                  className={`text-[8.5px] sm:text-[9px] font-mono font-bold uppercase px-1.5 sm:px-2 py-0.5 transition-all active:scale-95 ${
+                    captionLang === 'orig'
+                      ? 'bg-[#cf573c] text-white'
+                      : 'text-[#a09c91] hover:text-[#ebe6d8] hover:bg-[#2d2f36]'
+                  }`}
+                >
+                  ORIG
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectCaptionLang('en')}
+                  disabled={isTranslatingCaption && captionLang === 'orig'}
+                  title="Bilingual French & English Captions"
+                  className={`text-[8.5px] sm:text-[9px] font-mono font-bold uppercase px-1.5 sm:px-2 py-0.5 transition-all active:scale-95 ${
+                    captionLang !== 'orig'
+                      ? 'bg-[#cf573c] text-white'
+                      : 'text-[#a09c91] hover:text-[#ebe6d8] hover:bg-[#2d2f36]'
+                  } ${isTranslatingCaption ? 'animate-pulse' : ''}`}
+                >
+                  {isTranslatingCaption ? 'FR/EN…' : 'FR/EN'}
+                </button>
               </div>
             )}
 
@@ -317,16 +319,16 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
               className="w-full flex-1 flex flex-col justify-center cursor-pointer group"
               title="Tap to replay this sentence"
             >
-              {captionLang !== 'orig' && activeTranslatedText ? (
+              {captionLang !== 'orig' && (captionTranslations?.fr?.[activeLine.id] || captionTranslations?.en?.[activeLine.id] || activeTranslatedText) ? (
                 <div className="flex flex-col items-center justify-center text-center px-1.5 sm:px-2">
                   <div className="inline-flex items-center justify-center gap-2 flex-wrap">
                     <span className="font-mono text-base sm:text-xl font-bold tracking-wide leading-relaxed sm:leading-loose text-[#ebe8de]">
-                      {activeTranslatedText}
+                      {captionTranslations?.fr?.[activeLine.id] || activeLine.text}
                     </span>
                     <button
                       type="button"
-                      onClick={(e) => handlePlayTts(e, activeTranslatedText, captionLang === 'fr' ? 'fr' : 'en', 'primary')}
-                      title={`Listen (${captionLang.toUpperCase()})`}
+                      onClick={(e) => handlePlayTts(e, captionTranslations?.fr?.[activeLine.id] || activeLine.text, 'fr', 'primary')}
+                      title="Listen (FR)"
                       className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[9px] font-mono font-bold uppercase transition-all active:scale-95 ${
                         playingTtsKey === 'primary'
                           ? 'bg-[#cf573c] text-white border-[#cf573c] animate-pulse'
@@ -334,17 +336,17 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
                       }`}
                     >
                       <span>{playingTtsKey === 'primary' ? '⏹' : '🔊'}</span>
-                      <span>{captionLang.toUpperCase()}</span>
+                      <span>FR</span>
                     </button>
                   </div>
                   <div className="mt-1.5 inline-flex items-center justify-center gap-1.5 flex-wrap">
                     <span className="font-mono text-[11px] sm:text-xs text-[#a09c91] leading-relaxed">
-                      {activeLine.text}
+                      {captionTranslations?.en?.[activeLine.id] || activeTranslatedText || activeLine.text}
                     </span>
                     <button
                       type="button"
-                      onClick={(e) => handlePlayTts(e, activeLine.text, captionLang === 'fr' ? 'en' : 'fr', 'secondary')}
-                      title={`Listen (${captionLang === 'fr' ? 'EN' : 'FR'})`}
+                      onClick={(e) => handlePlayTts(e, captionTranslations?.en?.[activeLine.id] || activeTranslatedText || activeLine.text, 'en', 'secondary')}
+                      title="Listen (EN)"
                       className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full border text-[8.5px] font-mono font-bold uppercase transition-all active:scale-95 ${
                         playingTtsKey === 'secondary'
                           ? 'bg-[#3d7a4d] text-white border-[#3d7a4d] animate-pulse'
@@ -352,7 +354,7 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
                       }`}
                     >
                       <span>{playingTtsKey === 'secondary' ? '⏹' : '🔊'}</span>
-                      <span>{captionLang === 'fr' ? 'EN' : 'FR'}</span>
+                      <span>EN</span>
                     </button>
                   </div>
                 </div>
