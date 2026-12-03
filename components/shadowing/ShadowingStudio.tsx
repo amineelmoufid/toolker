@@ -688,6 +688,8 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
       setIsDictationMode(enabled);
       try { localStorage.setItem('toolker_yt_dictation_mode', String(enabled)); } catch (e) {}
       showToast(enabled ? "🤝 DICTATION: ON (SYNCED)" : "🤝 DICTATION: OFF (SYNCED)");
+    } else if (lastAction.type === 'SYNC_CAPTION_LANG' && lastAction.payload?.lang) {
+      handleSelectCaptionLang(lastAction.payload.lang, true);
     } else if (lastAction.type === 'LINE_BOUNDARY_PAUSE' && lastAction.payload) {
       // If we are actively playing in line-by-line/dictation mode, let our own local boundary pause finish the caption cleanly
       if (isPlaying && (lineByLine || isDictationMode)) {
@@ -1022,11 +1024,14 @@ const ShadowingStudio: React.FC<ShadowingStudioProps> = ({ onBack, onNavigate })
     setTranslatingTargetLang(null);
   }, [currentClip?.youtubeId]);
 
-  const handleSelectCaptionLang = async (lang: CaptionDisplayLang) => {
+  const handleSelectCaptionLang = async (lang: CaptionDisplayLang, isRemote: boolean = false) => {
+    if (!isRemote && isConnected) {
+      broadcastAction({ type: 'SYNC_CAPTION_LANG', payload: { lang } });
+    }
     if (lang === 'orig') {
       setCaptionLang('orig');
       try { localStorage.setItem('toolker_yt_caption_lang', 'orig'); } catch (e) {}
-      showToast('🎙️ ORIGINAL CAPTIONS');
+      showToast(isRemote ? '🤝 CAPTION: ORIG (SYNCED)' : '🎙️ ORIGINAL CAPTIONS');
       return;
     }
 
