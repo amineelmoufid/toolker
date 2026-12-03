@@ -150,6 +150,27 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
 
   const activeTranslatedText = getTranslatedText(activeLine, captionLang);
 
+  const [speakingLang, setSpeakingLang] = React.useState<'fr' | 'en' | null>(null);
+
+  const speakSentence = (text: string, lang: 'fr' | 'en') => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text?.trim()) return;
+    window.speechSynthesis.cancel();
+    if (speakingLang === lang) {
+      setSpeakingLang(null);
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(text.trim());
+    utterance.lang = lang === 'fr' ? 'fr-FR' : 'en-US';
+    utterance.rate = 0.95;
+    utterance.onend = () => setSpeakingLang(null);
+    utterance.onerror = () => setSpeakingLang(null);
+    setSpeakingLang(lang);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const frText = getTranslatedText(activeLine, 'fr') || activeLine?.textFr?.trim();
+  const enText = getTranslatedText(activeLine, 'en') || activeLine?.textEn?.trim();
+
   // Upcoming lines after the active line (rendered in continuous mode)
   const upcomingLines = currentIndex !== -1 ? subtitles.slice(currentIndex + 1, currentIndex + 4) : [];
 
@@ -211,6 +232,38 @@ const SubtitleStage: React.FC<SubtitleStageProps> = ({
                   );
                 })}
               </div>
+            )}
+
+            {/* Separate Sentence TTS Buttons (FR & EN when available) */}
+            {frText && (
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); speakSentence(frText, 'fr'); }}
+                title="Listen to French sentence (TTS)"
+                className={`text-[8.5px] sm:text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded border transition-all active:scale-95 flex items-center gap-1 ${
+                  speakingLang === 'fr'
+                    ? 'bg-[#3d7a4d] text-white border-[#3d7a4d] shadow-[0_0_8px_rgba(61,122,77,0.7)]'
+                    : 'bg-[#24252a] text-[#a09c91] border-[#3e4049] hover:text-[#ebe6d8] hover:border-[#3d7a4d]'
+                }`}
+              >
+                <span>🔊</span>
+                <span>FR</span>
+              </button>
+            )}
+            {enText && (
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); speakSentence(enText, 'en'); }}
+                title="Listen to English sentence (TTS)"
+                className={`text-[8.5px] sm:text-[9px] font-mono font-bold uppercase px-2 py-0.5 rounded border transition-all active:scale-95 flex items-center gap-1 ${
+                  speakingLang === 'en'
+                    ? 'bg-[#476171] text-white border-[#476171] shadow-[0_0_8px_rgba(71,97,113,0.7)]'
+                    : 'bg-[#24252a] text-[#a09c91] border-[#3e4049] hover:text-[#ebe6d8] hover:border-[#476171]'
+                }`}
+              >
+                <span>🔊</span>
+                <span>EN</span>
+              </button>
             )}
 
             {/* 1-Click Export Subtitles to Reader */}
